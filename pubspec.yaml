@@ -71,7 +71,7 @@ dependencies:
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/app_icon/tripelco_logo.png"
+  image_path: "assets/app_icon/icon512x512.jpeg"
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
@@ -180,6 +180,6 @@ flutter:
 
 flutter_native_splash:
   color: "#FFFFFF"
-  image: assets/app_icon/tripelco_logo.png
+  image: assets/app_icon/icon512x512.jpeg
   android: true
   ios: true
