@@ -1,0 +1,101 @@
+import 'dart:io';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+bool emailValidation(String email, RxString emailError) {
+  if (email.isEmpty) {
+    emailError.value = "Email is required.";
+    return false;
+  }
+
+  // Validate email format
+  if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
+      .hasMatch(email)) {
+    emailError.value = "Please enter a valid email address.";
+    return false;
+  }
+
+  return true;
+}
+
+bool emailValidationWithOptional(String email, RxString emailError) {
+  if (email.isEmpty) {
+    return true;
+  }else{
+    // Validate email format
+    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
+        .hasMatch(email)) {
+      emailError.value = "Please enter a valid email address.";
+      return false;
+    }
+
+  }
+  return true;
+}
+
+
+bool mobileValidation(String mobileNumber, RxString mobileNumberError) {
+  if (mobileNumber.isEmpty) {
+    mobileNumberError.value = "Mobile number is required.";
+    return false;
+  }
+
+  // if (mobileNumber.length != 10) {
+  //   mobileNumberError.value = "Invalid Mobile number";
+  //   return false;
+  // }
+
+  // Validate mobile number format (10-digit numbers, optional country code)
+  if (!RegExp(r"^[0-9]{10}$").hasMatch(mobileNumber)) {
+    mobileNumberError.value = "Please enter a valid 10-digit mobile number.";
+    return false;
+  }
+
+  return true;
+}
+
+
+bool mobileValidationWithOptional(String mobileNumber, RxString mobileNumberError) {
+  if (mobileNumber.isEmpty) {
+    return true;
+  }
+
+  // Validate mobile number format (10-digit numbers, optional country code)
+  if (!RegExp(r"^[0-9]{10}$").hasMatch(mobileNumber)) {
+    mobileNumberError.value = "Please enter a valid 10-digit mobile number.";
+    return false;
+  }
+
+  return true;
+}
+
+
+Future<File?> pickImage() async {
+  final ImagePicker picker = ImagePicker();
+  final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+
+  if (image != null) {
+    return File(image.path); // Convert XFile to File
+  }
+  return null;
+}
+
+
+final String upiUri = 'upi://pay?pa=yespay.acfsATA089047@yesbankltd&pn=Ashwanikumar&am=10.00&cu=INR&tr=DGFN87c1d07';
+
+Future<void> launchUPI() async {
+  final uri = Uri.parse(upiUri);
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri, mode: LaunchMode.externalApplication); // Use external app
+  } else {
+    throw 'Could not launch UPI app';
+  }
+}
+
+
+String convertToDateOnly(String inputDateTime) {
+  final dateTime = DateTime.parse(inputDateTime);
+  final formattedDate = "${dateTime.year.toString().padLeft(4, '0')}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}";
+  return formattedDate;
+}

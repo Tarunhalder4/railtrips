@@ -1,0 +1,339 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:makeyourtripapp/BusScreens/show_bus_list.dart';
+import 'package:makeyourtripapp/BusScreens/bus_depot_search_screen.dart';
+import 'package:makeyourtripapp/NetWork/ApiCalling/bus_api.dart';
+import 'package:makeyourtripapp/Constants/colors.dart';
+import 'package:makeyourtripapp/Constants/images.dart';
+import 'package:makeyourtripapp/Screens/Utills/UtillsFunction/utills.dart';
+import 'package:makeyourtripapp/Screens/Utills/common_button_widget.dart';
+import 'package:makeyourtripapp/Screens/Utills/common_text_widget.dart';
+import 'package:intl/intl.dart';
+import '../Model/BusModel/bus_city.dart';
+import '../Utils/shared_pref.dart';
+
+class BusSearchScreen extends StatefulWidget {
+  BusSearchScreen({Key? key}) : super(key: key);
+
+  @override
+  State<BusSearchScreen> createState() => _BusSearchScreenState();
+}
+
+class _BusSearchScreenState extends State<BusSearchScreen> {
+  int selectedIndex = 0;
+  DateTime selectedDate = DateTime.now().add(Duration(days: 2));
+
+  // Selected cities
+  Rx<BusCity?> selectedOriginCity =
+     // Rx<BusCity?>(BusCity(id: 27114, cityId: 7226, cityName: "Gwalior"));
+      Rx<BusCity?>(BusCity(id: 5345, cityId: 7485, cityName: "Hyderabad"));
+  Rx<BusCity?> selectedDestinationCity =
+     // Rx<BusCity?>(BusCity(id: 25385, cityId: 230, cityName: "Delhi"));
+      Rx<BusCity?>(BusCity(id: 1344, cityId: 6395, cityName: "Bangalore"));
+
+  String get formattedDate => DateFormat('dd MMM').format(selectedDate);
+
+  String get formattedDay => DateFormat('EEEE').format(selectedDate);
+
+  String get dayStatus {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final selected =
+        DateTime(selectedDate.year, selectedDate.month, selectedDate.day);
+
+    if (selected.isAtSameMomentAs(today)) {
+      return "Today, $formattedDay";
+    } else if (selected.isAtSameMomentAs(today.add(Duration(days: 1)))) {
+      return "Tomorrow, $formattedDay";
+    } else {
+      return "$formattedDay";
+    }
+  }
+
+  Future<void> _selectDate(BuildContext context) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: selectedDate,
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(Duration(days: 365)),
+      builder: (BuildContext context, Widget? child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: ColorScheme.light(
+              primary: redCA0,
+              onPrimary: white,
+              surface: white,
+              onSurface: black2E2,
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: redCA0,
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+    if (picked != null && picked != selectedDate) {
+      setState(() {
+        selectedDate = picked;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: white,
+      appBar: AppBar(
+        backgroundColor: redCA0,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: white),
+          onPressed: () {
+            Get.back();
+          },
+        ),
+        title: Text(
+          'Bus Search',
+          style: TextStyle(
+            color: white,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 40),
+                    Container(
+                      height: screenHeight(context) * 0.2,
+                      width: screenWidth(context),
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(busImage),
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 40),
+                    // FROM Section
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24),
+                      child: InkWell(
+                        onTap: () async {
+                          var value = await Get.to(
+                              () => BusDepotSearchScreen(isDeparture: true));
+                          if (value != null) {
+                            selectedOriginCity.value = value as BusCity;
+                          }
+                        },
+                        child: Obx(() => Container(
+                              width: screenWidth(context),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                color: grey9B9.withOpacity(0.15),
+                                border: Border.all(color: greyE2E, width: 1),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 15, vertical: 10),
+                                child: Row(
+                                  children: [
+                                    SvgPicture.asset(trainAndBusFromToIcon),
+                                    SizedBox(width: 15),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        CommonTextWidget.PoppinsMedium(
+                                          text: "FROM",
+                                          color: grey888,
+                                          fontSize: 14,
+                                        ),
+                                        Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            CommonTextWidget.PoppinsSemiBold(
+                                              text: selectedOriginCity
+                                                      .value?.cityName ??
+                                                  "Select City",
+                                              color: black2E2,
+                                              fontSize: 16,
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )),
+                      ),
+                    ),
+                    SizedBox(height: 15),
+                    // TO Section
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24),
+                      child: InkWell(
+                        onTap: () async {
+                          var value = await Get.to(
+                              () => BusDepotSearchScreen(isDeparture: false));
+                          if (value != null) {
+                            selectedDestinationCity.value = value as BusCity;
+                          }
+                        },
+                        child: Obx(() => Container(
+                              width: screenWidth(context),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                color: grey9B9.withOpacity(0.15),
+                                border: Border.all(color: greyE2E, width: 1),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 15, vertical: 10),
+                                child: Row(
+                                  children: [
+                                    SvgPicture.asset(trainAndBusFromToIcon),
+                                    SizedBox(width: 15),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        CommonTextWidget.PoppinsMedium(
+                                          text: "TO",
+                                          color: grey888,
+                                          fontSize: 14,
+                                        ),
+                                        Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            CommonTextWidget.PoppinsSemiBold(
+                                              text: selectedDestinationCity
+                                                      .value?.cityName ??
+                                                  "Select City",
+                                              color: black2E2,
+                                              fontSize: 16,
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )),
+                      ),
+                    ),
+                    SizedBox(height: 20),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24),
+                      child: InkWell(
+                        onTap: () => _selectDate(context),
+                        child: Container(
+                          width: screenWidth(context),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(5),
+                            color: grey9B9.withOpacity(0.15),
+                            border: Border.all(color: greyE2E, width: 1),
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 10),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.asset(calendarPlus),
+                                      SizedBox(width: 10),
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          CommonTextWidget.PoppinsMedium(
+                                            text: "DATE",
+                                            color: grey888,
+                                            fontSize: 14,
+                                          ),
+                                          CommonTextWidget.PoppinsSemiBold(
+                                            text: formattedDate,
+                                            color: black2E2,
+                                            fontSize: 14,
+                                          ),
+                                          CommonTextWidget.PoppinsRegular(
+                                            text: dayStatus,
+                                            color: black2E2,
+                                            fontSize: 12,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.arrow_forward_ios,
+                                  color: grey888,
+                                  size: 16,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 18),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24),
+                      child: CommonButtonWidget.button(
+                        text: "SEARCH",
+                        buttonColor: redCA0,
+                        onTap: () {
+                          if (selectedOriginCity.value == null ||
+                              selectedDestinationCity.value == null) {
+                            Get.snackbar(
+                              'Error',
+                              'Please select both origin and destination cities',
+                              backgroundColor: redCA0,
+                              colorText: Colors.white,
+                            );
+                            return;
+                          }
+
+                          Get.to(() => ShowBusList(
+                            agentId: SharedPref.agentId,
+                            journeyDate: selectedDate.toIso8601String().split('T')[0],
+                            // Format: YYYY-MM-DD
+                            originCityId: selectedOriginCity.value!.cityId.toString(),
+                            destinationCityId:
+                            selectedDestinationCity.value!.cityId.toString(),
+                            originName: selectedOriginCity.value!.cityName,
+                            destinationName: selectedDestinationCity.value!.cityName,
+                          ));
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 40),
+                  ],
+                ),
+              ),
+            ),
+
+          ],
+        ),
+      ),
+    );
+  }
+}

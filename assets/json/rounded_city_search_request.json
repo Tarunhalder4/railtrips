@@ -1,0 +1,54 @@
+{
+  "EndUserIp": "68.178.169.73",
+  "TokenId": "ad1c5b47-c700-4e2f-9925-1c410bc3a38a",
+  "AdultCount": "1",
+  "ChildCount": "0",
+  "InfantCount": "0",
+  "DirectFlight": "false",
+  "OneStopFlight": "false",
+  "JourneyType": "2",
+  "PreferredAirlines": null,
+  "Segments": [
+    {
+      "Origin": "DEL",
+      "Destination": "BOM",
+      "FlightCabinClass": "1",
+      "PreferredDepartureTime": "2025-08-08T00:00:00",
+      "PreferredArrivalTime": "2025-08-08T00:00:00"
+    },
+    {
+      "Origin": "BOM",
+      "Destination": "DEL",
+      "FlightCabinClass": "1",
+      "PreferredDepartureTime": "2025-08-10T00:00:00",
+      "PreferredArrivalTime": "2025-08-10T00:00:00"
+    }
+  ],
+  "Sources": [
+    "GDS",
+    "2T",
+    "SG",
+    "6E",
+    "G8",
+    "G9",
+    "FZ",
+    "IX",
+    "AK",
+    "LB",
+    "9W",
+    "AI",
+    "UK",
+    "LV",
+    "TBA",
+    "J9",
+    "3L",
+    "TZ",
+    "XY",
+    "OG",
+    "9I",
+    "PY",
+    "OV",
+    "S9",
+    "QP"
+  ]
+}
