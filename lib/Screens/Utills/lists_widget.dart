@@ -37,6 +37,7 @@ import 'package:makeyourtripapp/Screens/Utills/common_text_widget.dart';
 import 'package:makeyourtripapp/Screens/Where2GoScreen/international_screen.dart';
 import 'package:makeyourtripapp/Utils/shared_pref.dart';
 
+import '../../Utils/function.dart';
 import '../NavigationSCreen/navigation_screen.dart';
 import 'UtillsFunction/utills.dart';
 
@@ -1613,13 +1614,13 @@ class Lists {
         Get.to(() => MyWishListScreen());
       },
     },
-    {
-      "image": giftCardIcon,
-      "text": "My Gift Cards",
-      "onTap": () {
-        Get.to(() => MyGiftCardScreen());
-      },
-    },
+    // {
+    //   "image": giftCardIcon,
+    //   "text": "My Gift Cards",
+    //   "onTap": () {
+    //     Get.to(() => MyGiftCardScreen());
+    //   },
+    // },
     {
       "image": powerOffIcon,
       "text": "Logout",
@@ -1743,13 +1744,13 @@ class Lists {
         Get.to(() => MyWishListScreen());
       },
     },
-    {
-      "image": giftCardIcon,
-      "text": "My Gift Cards",
-      "onTap": () {
-        Get.to(() => MyGiftCardScreen());
-      },
-    },
+    // {
+    //   "image": giftCardIcon,
+    //   "text": "My Gift Cards",
+    //   "onTap": () {
+    //     Get.to(() => MyGiftCardScreen());
+    //   },
+    // },
     {
       "image": bellIcon,
       "text": "Notifactions",
@@ -1757,11 +1758,11 @@ class Lists {
         Get.to(() => NotificationScreen());
       },
     },
-    {
-      "image": starIcon,
-      "text": "Rate us",
-      "onTap": () {},
-    },
+    // {
+    //   "image": starIcon,
+    //   "text": "Rate us",
+    //   "onTap": () {},
+    // },
     {
       "image": settingIcon,
       "text": "Settings",
@@ -1773,14 +1774,14 @@ class Lists {
       "image": info,
       "text": "About Us",
       "onTap": () {
-        Get.to(() => AboutUsScreen());
+        openUrl("https://railtips.com/about");
       },
     },
     {
       "image": emailIcon,
       "text": "Contact Us",
       "onTap": () {
-        Get.to(() => ContactUsScreen());
+        openUrl("https://railtips.com/contact");
       },
     },
     {

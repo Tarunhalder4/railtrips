@@ -99,3 +99,14 @@ String convertToDateOnly(String inputDateTime) {
   final formattedDate = "${dateTime.year.toString().padLeft(4, '0')}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}";
   return formattedDate;
 }
+
+Future<void> openUrl(String url1) async {
+  final Uri url = Uri.parse(url1);
+
+  if (await canLaunchUrl(url)) {
+    await launchUrl(
+      url,
+      mode: LaunchMode.externalApplication,
+    );
+  }
+}
