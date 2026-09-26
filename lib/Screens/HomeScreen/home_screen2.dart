@@ -64,7 +64,9 @@ class _HomeScreen2State extends State<HomeScreen2> {
                         colorText: white,
                       );
                     },
-                    child: Container(
+                    child:
+
+                    Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(25),

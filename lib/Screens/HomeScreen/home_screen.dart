@@ -100,7 +100,7 @@ class HomeScreen extends StatelessWidget {
                       SizedBox(height: isTablet ? 30 : 20),
                       InkWell(
                         onTap: () {
-                          Get.to(() => HomeSearchSCreen());
+                         // Get.to(() => HomeSearchSCreen());
                         },
                         child: Container(
                           height: isTablet ? 56 : 44,

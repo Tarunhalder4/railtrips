@@ -14,6 +14,7 @@ import 'package:makeyourtripapp/Screens/Where2GoScreen/where_2_go_screen.dart';
 import '../../UserAccountScreens/email_phone_verify.dart';
 import '../HomeScreen/DrawerScreen/drawer_screen.dart';
 import '../HomeScreen/home_screen2.dart';
+import '../HomeScreen/home_screen3.dart';
 
 class NavigationScreen extends StatelessWidget {
   final NavigationController navigationController =
@@ -23,10 +24,12 @@ class NavigationScreen extends StatelessWidget {
 
   final pages = [
     //HomeScreen(),
-    HomeScreen2(),
-    HomeScreen2(),
+    // HomeScreen3(),
+    // HomeScreen3(),
+    TabScreen(),
+    TabScreen(),
    // MyTripScreen(),
-    Where2GoScreen(),
+    //HomeScreen3(),
     MyAccountScreen(),
   ];
 
