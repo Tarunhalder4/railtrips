@@ -25,6 +25,9 @@ class _BusSearchScreenState extends State<BusSearchScreen> {
   int selectedIndex = 0;
   DateTime selectedDate = DateTime.now().add(Duration(days: 2));
 
+  static final String _SELECT_BUS_ORIGIN_CITY = "select_origin_city";
+  static final String _SELECT_BUS_DESTINATION_CITY = "select_destination_city";
+
   // Selected cities
   Rx<BusCity?> selectedOriginCity =
   // Rx<BusCity?>(BusCity(id: 27114, cityId: 7226, cityName: "Gwalior"));
@@ -58,24 +61,24 @@ class _BusSearchScreenState extends State<BusSearchScreen> {
       initialDate: selectedDate,
       firstDate: DateTime.now(),
       lastDate: DateTime.now().add(Duration(days: 365)),
-      builder: (BuildContext context, Widget? child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: ColorScheme.light(
-              primary: redCA0,
-              onPrimary: white,
-              surface: white,
-              onSurface: black2E2,
-            ),
-            textButtonTheme: TextButtonThemeData(
-              style: TextButton.styleFrom(
-                foregroundColor: redCA0,
-              ),
-            ),
-          ),
-          child: child!,
-        );
-      },
+      // builder: (BuildContext context, Widget? child) {
+      //   return Theme(
+      //     data: Theme.of(context).copyWith(
+      //       colorScheme: ColorScheme.light(
+      //         primary: redCA0,
+      //         onPrimary: white,
+      //         surface: white,
+      //         onSurface: black2E2,
+      //       ),
+      //       textButtonTheme: TextButtonThemeData(
+      //         style: TextButton.styleFrom(
+      //           foregroundColor: redCA0,
+      //         ),
+      //       ),
+      //     ),
+      //     child: child!,
+      //   );
+      // },
     );
     if (picked != null && picked != selectedDate) {
       setState(() {
@@ -84,9 +87,26 @@ class _BusSearchScreenState extends State<BusSearchScreen> {
     }
   }
 
+
+  Future<void> loadCity() async {
+    final originCity =
+    await SharedPref.getBusCity(_SELECT_BUS_ORIGIN_CITY);
+
+    final destinationCity =
+    await SharedPref.getBusCity(_SELECT_BUS_DESTINATION_CITY);
+
+    if (originCity != null) {
+      selectedOriginCity.value = originCity;
+    }
+
+    if (destinationCity != null) {
+      selectedDestinationCity.value = destinationCity;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    print("Hello Flutter");
+    loadCity();
     return Scaffold(
       backgroundColor: white,
       // appBar: AppBar(
@@ -120,6 +140,7 @@ class _BusSearchScreenState extends State<BusSearchScreen> {
                       () => BusDepotSearchScreen(isDeparture: true));
               if (value != null) {
                 selectedOriginCity.value = value as BusCity;
+                await SharedPref.saveBusCity(value,_SELECT_BUS_ORIGIN_CITY);
               }
             }, title2 : selectedOriginCity.value?.cityName ?? "Select City", leftIcon: Icons.pin_drop_outlined,),),
             Obx(()=>  InfoRowCard(title1: "To",onTapLeft :() async {
@@ -127,6 +148,7 @@ class _BusSearchScreenState extends State<BusSearchScreen> {
                       () => BusDepotSearchScreen(isDeparture: false));
               if (value != null) {
                 selectedDestinationCity.value = value as BusCity;
+                await SharedPref.saveBusCity(value,_SELECT_BUS_DESTINATION_CITY);
               }
             }, leftIcon: Icons.pin_drop_outlined,title2: selectedDestinationCity.value?.cityName ?? "Select City",),),
             InfoRowCard(title1: "DATE",title2:formattedDate, title3 : dayStatus, leftIcon: Icons.calendar_month,onTapLeft: () => _selectDate(context),),

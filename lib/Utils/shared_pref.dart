@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../Model/BusModel/bus_city.dart';
+
 class SharedPref {
   static String USER_TOKEN = "user_token";
   static String USER_TOKEN_TIME = "user_token_time";
@@ -15,7 +17,7 @@ class SharedPref {
   static String _agentId = "";
 
   static String get agentId =>
-      _agentId.isNotEmpty ? _agentId : "XIX1001";
+      _agentId.isNotEmpty ? _agentId : "MAK101";
 
   static Future<void> saveAgentId(String id) async {
     _agentId = id;
@@ -97,4 +99,33 @@ class SharedPref {
     }
     return null; // Return null if no data found
   }
+
+
+  static Future<void> saveBusCity(BusCity? city, String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (city == null) {
+      return;
+    }
+    await prefs.setString(
+      key,
+      jsonEncode(city.toJson()),
+    );
+  }
+
+  static Future<BusCity?> getBusCity(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final data = prefs.getString(key);
+
+    if (data == null) return null;
+
+    final map = jsonDecode(data);
+
+    return BusCity(
+      id: map["id"],
+      cityId: map["cityId"],
+      cityName: map["cityName"],
+    );
+  }
+
 }

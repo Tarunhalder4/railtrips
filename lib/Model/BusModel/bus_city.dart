@@ -12,4 +12,7 @@ class BusCity {
       cityName: json['cityName'],
     );
   }
+
+  Map<String, dynamic> toJson() { return { 'id': id, 'cityId': cityId, 'cityName': cityName, }; }
+
 }
