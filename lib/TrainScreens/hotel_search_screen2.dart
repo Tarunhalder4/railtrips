@@ -13,38 +13,47 @@ class TrainSearchScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              InkWell(
-                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                        content: const Text("Coming Soon"),
-                        backgroundColor: Colors.green,
-                        duration: const Duration(seconds: 1),
-                        behavior: SnackBarBehavior.floating,
-                      )),
-                  child: InfoRowCard(
-                    title1: "From",
-                    title2: "Delhi",
-                    leftIcon: Icons.pin_drop_outlined,
-                  )),
-              InkWell(
-                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                        content: const Text("Coming Soon"),
-                        backgroundColor: Colors.green,
-                        duration: const Duration(seconds: 1),
-                        behavior: SnackBarBehavior.floating,
-                      )),
-                  child: InfoRowCard(
-                    title1: "To",
-                    leftIcon: Icons.pin_drop_outlined,
-                    title2: "Mumbai",
-                  )),
-              InkWell(
-                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                        content: const Text("Coming Soon"),
-                        backgroundColor: Colors.green,
-                        duration: const Duration(seconds: 1),
-                        behavior: SnackBarBehavior.floating,
-                      )),
-                  child: InfoRowCard(title1: "DATE", title2: "25/10/2026", title3: "SUNDAY", leftIcon: Icons.calendar_month)),
+
+              InfoRowCard(
+                onTapLeft: (){
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: const Text("Coming Soon"),
+                    backgroundColor: Colors.green,
+                    duration: const Duration(seconds: 1),
+                    behavior: SnackBarBehavior.floating,
+                  ));
+                },
+                title1: "From",
+                title2: "Delhi",
+                leftIcon: Icons.pin_drop_outlined,
+              ),
+
+
+              InfoRowCard(
+                onTapLeft: (){
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: const Text("Coming Soon"),
+                    backgroundColor: Colors.green,
+                    duration: const Duration(seconds: 1),
+                    behavior: SnackBarBehavior.floating,
+                  ));
+                },
+                title1: "To",
+                leftIcon: Icons.pin_drop_outlined,
+                title2: "Mumbai",
+              ),
+
+              InfoRowCard(
+                  onTapLeft: (){
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      content: const Text("Coming Soon"),
+                      backgroundColor: Colors.green,
+                      duration: const Duration(seconds: 1),
+                      behavior: SnackBarBehavior.floating,
+                    ));
+                  },
+                  title1: "DATE", title2: "25/10/2026", title3: "SUNDAY", leftIcon: Icons.calendar_month),
+
               SizedBox(height: 40),
               GradientButton(
                 onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(

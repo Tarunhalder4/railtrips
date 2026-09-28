@@ -10,7 +10,7 @@ class SharedPref {
   static String AGENT_ID_KEY = "agent_id";
   static String USER_PROFILE = "user_profile";
   static String RESPONSE_TYPE = "3";
-  static String HOTEL_AGENT_ID = SharedPref.agentId; /////////// gototrip
+  static String HOTEL_AGENT_ID =  SharedPref.agentId;   /////////// gototrip
 
   static String _agentId = "";
 
@@ -24,7 +24,6 @@ class SharedPref {
   static Future<void> loadAgentId() async {
     _agentId = await getDataString(AGENT_ID_KEY) ?? "";
   }
-
   //static String AGENT_ID = "LLF101";   /////////// bil payment
 
   // static String RAZORPAY_KEYS = "rzp_test_f2TCOBCw4SyMNh";
@@ -97,4 +96,33 @@ class SharedPref {
     }
     return null; // Return null if no data found
   }
+
+
+  static Future<void> saveBusCity(BusCity? city, String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (city == null) {
+      return;
+    }
+    await prefs.setString(
+      key,
+      jsonEncode(city.toJson()),
+    );
+  }
+
+  static Future<BusCity?> getBusCity(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final data = prefs.getString(key);
+
+    if (data == null) return null;
+
+    final map = jsonDecode(data);
+
+    return BusCity(
+      id: map["id"],
+      cityId: map["cityId"],
+      cityName: map["cityName"],
+    );
+  }
+
 }
