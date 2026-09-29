@@ -240,6 +240,10 @@ class _BusBookingReportState extends State<BusBookingReport> {
                         color: Colors.grey.shade500,
                       ),
                     ),
+
+                    SizedBox(height: 8),
+                    ElevatedButton(onPressed:() {controller.loadMoreBookings();}, child: Text("Retry"))
+
                   ],
                 ),
               );
@@ -253,7 +257,7 @@ class _BusBookingReportState extends State<BusBookingReport> {
               //             controller.allBookings.isNotEmpty
               //         ? 1
               itemCount: data.length +
-                  (controller.isLoadingMore.value ? 1 : 0) +
+                  (controller.isLoading.value ? 1 : 0) +
                   (!controller.hasMoreData.value &&
                           controller.allBookings.isNotEmpty
                       ? 1
@@ -261,7 +265,7 @@ class _BusBookingReportState extends State<BusBookingReport> {
               itemBuilder: (context, index) {
                 // Show loading indicator at the end
                 if (index == data.length) {
-                  if (controller.isLoadingMore.value) {
+                  if (controller.isLoading.value) {
                     return Container(
                       padding: EdgeInsets.all(16),
                       child: Center(

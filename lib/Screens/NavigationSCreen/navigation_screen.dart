@@ -27,8 +27,9 @@ class NavigationScreen extends StatelessWidget {
     // HomeScreen3(),
     // HomeScreen3(),
     TabScreen(),
-    TabScreen(),
-   // MyTripScreen(),
+   // TabScreen(),
+    MyTripScreen(),
+    Where2GoScreen(),
     //HomeScreen3(),
     MyAccountScreen(),
   ];
@@ -51,7 +52,9 @@ class NavigationScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            /////////////////   home
+
+
+            /////////////////   Home
             InkWell(
               enableFeedback: false,
               onTap: () {
@@ -78,43 +81,46 @@ class NavigationScreen extends StatelessWidget {
               ),
             ),
 
-            //////////////////   my trip
+            /////////////////  My Trip
             InkWell(
               enableFeedback: false,
               onTap: () {
                 navigationController.pageIndex.value = 1;
-                if (userProfileController.userId.isNotEmpty) {
-                  Get.to(() => MyTripScreen());
-                } else {
-                  Get.to(() => EmailPhoneVerifyScreen());
-                }
               },
-              child: Column(
-                children: [
-                  SvgPicture.asset(suitcaseIcon),
-                  SizedBox(height: 6),
-                  CommonTextWidget.PoppinsMedium(
-                    text: "My Trips",
-                    color: greyAAA,
-                    fontSize: 12,
-                  ),
-                ],
+              child: Obx(
+                    () => Column(
+                  children: [
+                    SvgPicture.asset(
+                      navigationController.pageIndex.value == 1
+                          ? suitcaseSelectedIcon
+                          : suitcaseUnselectedIcon,
+                    ),
+                    SizedBox(height: 6),
+                    CommonTextWidget.PoppinsMedium(
+                      text: "My Trip",
+                      color: navigationController.pageIndex.value == 1
+                          ? redCA0
+                          : greyAAA,
+                      fontSize: 12,
+                    ),
+                  ],
+                ),
               ),
             ),
 
-            ////////////////////   where2go
+            /////////////////   Where2Go
             InkWell(
               enableFeedback: false,
               onTap: () {
                 navigationController.pageIndex.value = 2;
               },
               child: Obx(
-                () => Column(
+                    () => Column(
                   children: [
                     SvgPicture.asset(
                       navigationController.pageIndex.value == 2
-                          ? selectedRightArrow
-                          : unSelectedRightArrow,
+                          ? rightArrowSelectedIcon
+                          : rightArrowUnSelectedIcon,
                     ),
                     SizedBox(height: 6),
                     CommonTextWidget.PoppinsMedium(
@@ -129,27 +135,110 @@ class NavigationScreen extends StatelessWidget {
               ),
             ),
 
-            /////////////////////// my account
+            /////////////////   My Account
             InkWell(
+              enableFeedback: false,
               onTap: () {
-                if (userProfileController.userId.isNotEmpty) {
-                  Get.to(() => MyAccountScreen());
-                } else {
-                  Get.to(() => EmailPhoneVerifyScreen());
-                }
+                navigationController.pageIndex.value = 3;
               },
-              child: Column(
-                children: [
-                  SvgPicture.asset(userIcon),
-                  SizedBox(height: 6),
-                  CommonTextWidget.PoppinsMedium(
-                    text: "MY Account",
-                    color: greyAAA,
-                    fontSize: 12,
-                  ),
-                ],
+              child: Obx(
+                    () => Column(
+                  children: [
+                    SvgPicture.asset(
+                      navigationController.pageIndex.value == 3
+                          ? userSelectedIcon
+                          : userUnselectedIcon,
+                    ),
+                    SizedBox(height: 6),
+                    CommonTextWidget.PoppinsMedium(
+                      text: "My Account",
+                      color: navigationController.pageIndex.value == 3
+                          ? redCA0
+                          : greyAAA,
+                      fontSize: 12,
+                    ),
+                  ],
+                ),
               ),
             ),
+
+
+            // //////////////////   my trip
+            // InkWell(
+            //   enableFeedback: false,
+            //   onTap: () {
+            //     navigationController.pageIndex.value = 1;
+            //     if (userProfileController.userId.isNotEmpty) {
+            //       Get.to(() => MyTripScreen());
+            //     } else {
+            //       Get.to(() => EmailPhoneVerifyScreen());
+            //     }
+            //   },
+            //   child: Column(
+            //     children: [
+            //       SvgPicture.asset(suitcaseUnselectedIcon),
+            //       SizedBox(height: 6),
+            //       CommonTextWidget.PoppinsMedium(
+            //         text: "My Trips",
+            //         color: greyAAA,
+            //         fontSize: 12,
+            //       ),
+            //     ],
+            //   ),
+            // ),
+            //
+            // ////////////////////   where2go
+            // InkWell(
+            //   enableFeedback: false,
+            //   onTap: () {
+            //     navigationController.pageIndex.value = 2;
+            //   },
+            //   child: Obx(
+            //     () => Column(
+            //       children: [
+            //         SvgPicture.asset(
+            //           navigationController.pageIndex.value == 2
+            //               ? rightArrowSelectedIcon
+            //               : rightArrowUnSelectedIcon,
+            //         ),
+            //         SizedBox(height: 6),
+            //         CommonTextWidget.PoppinsMedium(
+            //           text: "Where2Go",
+            //           color: navigationController.pageIndex.value == 2
+            //               ? redCA0
+            //               : greyAAA,
+            //           fontSize: 12,
+            //         ),
+            //       ],
+            //     ),
+            //   ),
+            // ),
+            //
+            // /////////////////////// my account
+            // InkWell(
+            //   onTap: () {
+            //     if (userProfileController.userId.isNotEmpty) {
+            //       Get.to(() => MyAccountScreen());
+            //     } else {
+            //       Get.to(() => EmailPhoneVerifyScreen());
+            //     }
+            //   },
+            //   child: Column(
+            //     children: [
+            //       SvgPicture.asset(userUnselectedIcon),
+            //       SizedBox(height: 6),
+            //       CommonTextWidget.PoppinsMedium(
+            //         text: "MY Account",
+            //         color: greyAAA,
+            //         fontSize: 12,
+            //       ),
+            //     ],
+            //   ),
+            // ),
+
+
+
+
           ],
         ),
       ),

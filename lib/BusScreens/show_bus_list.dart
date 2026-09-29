@@ -72,23 +72,20 @@ class _ShowBusListState extends State<ShowBusList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: whiteF2F,
       appBar: AppBar(
-        backgroundColor: redCA0,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => Get.back(),
         ),
         title: Obx(() => CommonTextWidget.PoppinsBold(
               text:
                   '${controller.origin.value} to ${controller.destination.value}',
-              color: Colors.white,
               fontSize: 16,
             )),
         actions: [
           IconButton(
-            icon: const Icon(Icons.filter_list, color: Colors.white),
+            icon: const Icon(Icons.filter_list),
             onPressed: _showFilterBottomSheet,
           ),
         ],
@@ -107,7 +104,6 @@ class _ShowBusListState extends State<ShowBusList> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      color: Colors.white,
       child: Obx(() => Column(
             children: [
               Row(
@@ -139,7 +135,6 @@ class _ShowBusListState extends State<ShowBusList> {
                   Obx(() => CommonTextWidget.PoppinsMedium(
                         text: selectedSortOption.value,
                         fontSize: 12,
-                        color: redCA0,
                       )),
                 ],
               ),

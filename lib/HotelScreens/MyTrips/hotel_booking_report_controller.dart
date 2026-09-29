@@ -67,7 +67,7 @@ class HotelBookingReportController extends BaseBookingReportController {
     } catch (e) {
       print("Error loading bookings: $e");
       isLoading.value = false;
-      isLoadingMore.value = false;
+      isLoading.value = false;
     }
   }
 
@@ -78,10 +78,10 @@ class HotelBookingReportController extends BaseBookingReportController {
     String? refNum,
     String? txnStatus,
   }) async {
-    if (isLoadingMore.value || !hasMoreData.value) return;
+    if (isLoading.value || !hasMoreData.value) return;
 
     try {
-      isLoadingMore.value = true;
+      isLoading.value = true;
       currentPage++;
 
       // Create API request with default or provided parameters
@@ -109,18 +109,18 @@ class HotelBookingReportController extends BaseBookingReportController {
       // Check if there's more data
       hasMoreData.value = allBookings.length < totalRecords;
 
-      isLoadingMore.value = false;
+      isLoading.value = false;
     } catch (e) {
       print("Error loading more bookings: $e");
-      isLoadingMore.value = false;
+      isLoading.value = false;
       currentPage--; // Revert page increment on error
-      Get.snackbar(
-        'Error',
-        'Failed to load more bookings: ${e.toString()}',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red.shade400,
-        colorText: Colors.white,
-      );
+      // Get.snackbar(
+      //   'Error',
+      //   'Failed to load more bookings: ${e.toString()}',
+      //   snackPosition: SnackPosition.BOTTOM,
+      //   backgroundColor: Colors.red.shade400,
+      //   colorText: Colors.white,
+      // );
     }
   }
 }

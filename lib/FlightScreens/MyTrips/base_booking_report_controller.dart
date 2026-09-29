@@ -8,7 +8,7 @@ import '../../Utils/shared_pref.dart';
 abstract class BaseBookingReportController extends GetxController {
   RxList<BookingData> allBookings = <BookingData>[].obs;
   RxBool isLoading = true.obs;
-  RxBool isLoadingMore = false.obs;
+  //RxBool isLoadingMore = false.obs;
   RxBool hasMoreData = true.obs;
   int currentPage = 1;
   int totalRecords = 0;
@@ -80,7 +80,7 @@ abstract class BaseBookingReportController extends GetxController {
     } catch (e) {
       print("Error loading bookings: $e");
       isLoading.value = false;
-      isLoadingMore.value = false;
+      isLoading.value = false;
       // Show error message to user
       // Get.snackbar(
       //   'Error',
@@ -117,10 +117,10 @@ abstract class BaseBookingReportController extends GetxController {
     String? refNum,
     String? txnStatus,
   }) async {
-    if (isLoadingMore.value || !hasMoreData.value) return;
+    if (isLoading.value || !hasMoreData.value) return;
 
     try {
-      isLoadingMore.value = true;
+      isLoading.value = true;
       currentPage++;
 
       // Create API request with default or provided parameters
@@ -148,19 +148,19 @@ abstract class BaseBookingReportController extends GetxController {
       // Check if there's more data
       hasMoreData.value = allBookings.length < totalRecords;
 
-      isLoadingMore.value = false;
+      isLoading.value = false;
     } catch (e) {
       print("Error loading more bookings: $e");
-      isLoadingMore.value = false;
+      isLoading.value = false;
       currentPage--; // Revert page increment on error
       // Show error message to user
-      Get.snackbar(
-        'Error',
-        'Failed to load more bookings: ${e.toString()}',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red.shade400,
-        colorText: Colors.white,
-      );
+      // Get.snackbar(
+      //   'Error',
+      //   'Failed to load more bookings: ${e.toString()}',
+      //   snackPosition: SnackPosition.BOTTOM,
+      //   backgroundColor: Colors.red.shade400,
+      //   colorText: Colors.white,
+      // );
     }
   }
 

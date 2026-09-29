@@ -78,10 +78,6 @@ class HotelBookingReport extends StatefulWidget {
 
       return RxList<BookingData>.from(completedList);
     } else if (statusFilter == MyTripScreen.CONFIRMED) {
-      for (var book in allBookings) {
-        print("tarun1: ${book.departureDate}");
-      }
-
       return RxList<BookingData>.from(allBookings);
     } else {
       return allBookings;
@@ -170,12 +166,9 @@ class _HotelBookingReportState extends State<HotelBookingReport> {
 
         // Results count (reactive)
         Obx(() {
-          print(
-              "tarun1 controller.allBookings ${controller.allBookings.length}");
           List<BookingData> data = [];
           data.addAll(HotelBookingReport.filter(
               controller.allBookings, widget.statusFilter, true));
-          print("tarun1 data ${data.length}");
 
           final int currentLength = data.length;
 
@@ -232,6 +225,9 @@ class _HotelBookingReportState extends State<HotelBookingReport> {
                         color: Colors.grey.shade500,
                       ),
                     ),
+
+                    SizedBox(height: 8),
+                    ElevatedButton(onPressed:() {controller.loadMoreBookings();}, child: Text("Retry"))
                   ],
                 ),
               );
@@ -240,7 +236,7 @@ class _HotelBookingReportState extends State<HotelBookingReport> {
               controller: _scrollController,
               shrinkWrap: true,
               itemCount: data.length +
-                  (controller.isLoadingMore.value ? 1 : 0) +
+                  (controller.isLoading.value ? 1 : 0) +
                   (!controller.hasMoreData.value &&
                           controller.allBookings.isNotEmpty
                       ? 1
@@ -248,7 +244,7 @@ class _HotelBookingReportState extends State<HotelBookingReport> {
               itemBuilder: (context, index) {
                 // Show loading indicator at the end
                 if (index == data.length) {
-                  if (controller.isLoadingMore.value) {
+                  if (controller.isLoading.value) {
                     return Container(
                       padding: EdgeInsets.all(16),
                       child: Center(

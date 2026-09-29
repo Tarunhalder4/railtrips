@@ -61,21 +61,18 @@ class MyAccountScreen extends StatelessWidget {
           }
 
           return Scaffold(
-            backgroundColor: white,
             appBar: AppBar(
-              backgroundColor: Theme.of(context).primaryColor,
               automaticallyImplyLeading: false,
               elevation: 0,
               centerTitle: true,
-              leading: InkWell(
-                onTap: () {
-                  Get.back();
-                },
-                child: Icon(Icons.arrow_back, color: white, size: 20),
-              ),
+              // leading: InkWell(
+              //   onTap: () {
+              //     Get.back();
+              //   },
+              //   child: Icon(Icons.arrow_back, size: 20),
+              // ),
               title: CommonTextWidget.PoppinsSemiBold(
                 text: "My Account",
-                color: white,
                 fontSize: 18,
               ),
             ),
