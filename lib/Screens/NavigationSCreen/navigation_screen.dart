@@ -255,6 +255,7 @@ class NavigationScreen extends StatelessWidget {
           backgroundColor: white,
           child: DrawerScreen(),
         ),
+        bottomNavigationBar:  buildMyNavBar(context),
         body: Stack(
           children: [
             Obx(
@@ -262,7 +263,7 @@ class NavigationScreen extends StatelessWidget {
                 alignment: Alignment.bottomCenter,
                 children: [
                   pages[navigationController.pageIndex.value],
-                  buildMyNavBar(context),
+//                  buildMyNavBar(context),
                 ],
               ),
             ),
