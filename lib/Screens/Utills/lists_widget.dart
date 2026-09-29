@@ -1600,7 +1600,7 @@ class Lists {
 
   static List<Map> myAccountList = [
     {
-      "image": suitcaseIcon,
+      "image": suitcaseUnselectedIcon,
       "text": "My Trip",
       "onTap": () {
         Get.to(() => MyTripScreen());
@@ -1730,7 +1730,7 @@ class Lists {
 
   static List<Map> homeDrawerList = [
     {
-      "image": suitcaseIcon,
+      "image": suitcaseUnselectedIcon,
       "text": "Manage Trips",
       "onTap": () {
         Get.to(() => MyTripScreen());

@@ -631,21 +631,19 @@ class HotelSearchResult extends StatelessWidget {
         return Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
-            backgroundColor: redCA0,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Colors.white),
+              icon: const Icon(Icons.arrow_back,),
               onPressed: () => Get.back(),
             ),
             title: CommonTextWidget.PoppinsBold(
               text: "Hotel Search Results",
-              color: Colors.white,
               fontSize: 16,
             ),
             centerTitle: true,
             actions: [
               IconButton(
-                icon: const Icon(Icons.filter_list, color: Colors.white),
+                icon: const Icon(Icons.filter_list),
                 onPressed: () => _showFilterDialog(context, controller),
               ),
             ],

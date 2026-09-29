@@ -6,11 +6,6 @@ const String welcomeImage2 = "assets/images/welcomeImage2.svg";
 const String welcomeImage3 = "assets/images/welcomeImage3.svg";
 const String selectedIcon = "assets/images/selectedIcon.svg";
 const String unSelectedIcon = "assets/images/unSelectedIcon.svg";
-const String homeSelectedIcon = "assets/images/homeSelectedIcon.svg";
-const String homeUnSelectedIcon = "assets/images/homeUnSelectedIcon.svg";
-const String suitcaseIcon = "assets/images/suitcaseIcon.svg";
-const String unSelectedRightArrow = "assets/images/UnSelectedRightArrow.svg";
-const String selectedRightArrow = "assets/images/selectedRightArrow.svg";
 const String offerIcon = "assets/images/offerIcon.svg";
 const String selfDrive = "assets/images/selfDrive.svg";
 const String visaServices = "assets/images/visaServices.svg";
@@ -64,7 +59,6 @@ const String internationalDetailSearchImage =
     "assets/images/internationalDetailSearchImage.svg";
 const String internationalDetail2ShareImage =
     "assets/images/internationalDetail2ShareImage.svg";
-const String userIcon = "assets/images/userIcon.svg";
 const String heartIcon = "assets/images/heartIcon.svg";
 const String giftCardIcon = "assets/images/giftCardIcon.svg";
 const String padlockIcon = "assets/images/padlockIcon.svg";
@@ -442,3 +436,13 @@ const String SBuses = "assets/images/SImage/SBuses.jpeg";
 const String SHotels = "assets/images/SImage/SHotels.jpeg";
 const String STo = "assets/images/SImage/STo.jpeg";
 const String SFrom = "assets/images/SImage/SFrom.jpeg";
+
+////////////// Bottom Navigation Icon
+const String homeSelectedIcon = "assets/images/BottomNavigationIcons/homeSelectedIcon.svg";
+const String homeUnSelectedIcon = "assets/images/BottomNavigationIcons/homeUnSelectedIcon.svg";
+const String rightArrowSelectedIcon = "assets/images/BottomNavigationIcons/rightArrowSelectedIcon.svg";
+const String rightArrowUnSelectedIcon = "assets/images/BottomNavigationIcons/rightArrowUnSelectedIcon.svg";
+const String suitcaseSelectedIcon = "assets/images/BottomNavigationIcons/suitcaseSelectedIcon.svg";
+const String suitcaseUnselectedIcon = "assets/images/BottomNavigationIcons/suitcaseUnselectedIcon.svg";
+const String userSelectedIcon = "assets/images/BottomNavigationIcons/userSelectedIcon.svg";
+const String userUnselectedIcon = "assets/images/BottomNavigationIcons/userUnselectedIcon.svg";

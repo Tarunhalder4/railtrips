@@ -329,7 +329,11 @@ class TabScreen extends StatelessWidget {
       length: 4,
       child: Scaffold(
         appBar: AppBar(
-          title: Center(child: const Text("Home",)),
+          title: Center(child: CommonTextWidget.PoppinsSemiBold(
+            text: "Home",
+            color: black2E2,
+            fontSize: 18,
+          ),),
           // backgroundColor: Colors.blue,
           // foregroundColor: Colors.white,
 

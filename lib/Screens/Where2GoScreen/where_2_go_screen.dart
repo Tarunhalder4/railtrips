@@ -70,7 +70,7 @@ class Where2GoScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset(selectedRightArrow, color: white),
+                    SvgPicture.asset(rightArrowUnSelectedIcon, color: white),
                     SizedBox(width: 5),
                     CommonTextWidget.PoppinsSemiBold(
                       text: "Where2Go",

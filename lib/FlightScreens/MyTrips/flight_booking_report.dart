@@ -49,24 +49,45 @@ class _FlightBookingReportState extends State<FlightBookingReport> {
         // Filter Header
         Container(
           padding: EdgeInsets.all(8),
-          decoration: BoxDecoration(
+          decoration:
+          // BoxDecoration(
+          //   boxShadow: [
+          //     BoxShadow(
+          //       //color: Theme.of(context).primaryColor,
+          //       blurRadius: 4,
+          //       offset: Offset(0, 2),
+          //     ),
+          //   ],
+          // ),
+
+          BoxDecoration(
+            color: Colors.white,
             boxShadow: [
               BoxShadow(
-                color: Theme.of(context).primaryColor,
+                color: Colors.grey.withOpacity(0.1),
                 blurRadius: 4,
                 offset: Offset(0, 2),
               ),
             ],
           ),
+
           child: Row(
             children: [
+              SizedBox(width: 8),
+              Icon(
+                Icons.flight,
+                color: Colors.blue.shade700,
+                size: 24,
+              ),
+              SizedBox(width: 8),
+
               Expanded(
                 child: Text(
                   'Booking Reports',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onPrimary,
+                    color: Colors.blue.shade700,
                   ),
                 ),
               ),
@@ -77,7 +98,7 @@ class _FlightBookingReportState extends State<FlightBookingReport> {
                 },
                 icon: Icon(
                   Icons.filter_list,
-                  color: Theme.of(context).colorScheme.onPrimary,
+                  color: Colors.blue.shade700,
                   size: 24,
                 ),
                 tooltip: 'Filter Bookings',
@@ -88,19 +109,15 @@ class _FlightBookingReportState extends State<FlightBookingReport> {
 
         // Results count (reactive)
         Obx(() {
-
-          print("tarun1 controller.allBookings ${controller.allBookings.length}");
           List<BookingData> data = [];
           // data = filter(controller.allBookings, widget.statusFilter);
           data.addAll(BusBookingReport.filter(controller.allBookings, widget.statusFilter, false));
-          print("tarun1 data ${data.length}");
-
           //final int currentLength = controller.allBookings.length;
           final int currentLength = data.length;
 
-          if (controller.isLoading.value) {
-            return Center(child: CircularProgressIndicator());
-          }
+          // if (controller.isLoading.value) {
+          //   return Center(child: CircularProgressIndicator());
+          // }
 
          // final int currentLength = controller.allBookings.length;
          // return (currentLength != controller.allBookingLength)
@@ -132,9 +149,6 @@ class _FlightBookingReportState extends State<FlightBookingReport> {
               return Center(child: CircularProgressIndicator());
             }
 
-            if (controller.isLoading.value) {
-              return Center(child: CircularProgressIndicator());
-            }
            // if (controller.allBookings.isEmpty) {
             if (data.isEmpty) {
               return Center(
@@ -163,6 +177,10 @@ class _FlightBookingReportState extends State<FlightBookingReport> {
                         color: Colors.grey.shade500,
                       ),
                     ),
+
+                    SizedBox(height: 8),
+                    ElevatedButton(onPressed:() {controller.loadMoreBookings();}, child: Text("Retry"))
+
                   ],
                 ),
               );
@@ -171,7 +189,7 @@ class _FlightBookingReportState extends State<FlightBookingReport> {
               controller: _scrollController,
               shrinkWrap: true,
               itemCount: data.length +
-                  (controller.isLoadingMore.value ? 1 : 0) +
+                  (controller.isLoading.value ? 1 : 0) +
                   (!controller.hasMoreData.value &&
                           controller.allBookings.isNotEmpty
                       ? 1
@@ -187,7 +205,7 @@ class _FlightBookingReportState extends State<FlightBookingReport> {
                 // Show loading indicator at the end
                // if (index == controller.allBookings.length) {
                 if (index == data.length) {
-                  if (controller.isLoadingMore.value) {
+                  if (controller.isLoading.value) {
                     return Container(
                       padding: EdgeInsets.all(16),
                       child: Center(

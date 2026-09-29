@@ -17,8 +17,7 @@ class MyTripScreen extends StatelessWidget {
   static final String COMPLETED = "COMPLETED";
   static final String UNSUCCESSFUL = "Failed";
 
-  final MyTripTabController myTripTabController =
-      Get.put(MyTripTabController());
+  final MyTripTabController myTripTabController = Get.put(MyTripTabController());
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +28,13 @@ class MyTripScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         elevation: 0,
         centerTitle: true,
-        leading: IconButton(
-          onPressed: () {
-            Get.back();
-          },
-          icon: Icon(Icons.arrow_back, color: black2E2, size: 24),
-          padding: EdgeInsets.all(8),
-        ),
+        // leading: IconButton(
+        //   onPressed: () {
+        //     Get.back();
+        //   },
+        //   icon: Icon(Icons.arrow_back, color: black2E2, size: 24),
+        //   padding: EdgeInsets.all(8),
+        // ),
         title: CommonTextWidget.PoppinsSemiBold(
           text: "My Trips",
           color: black2E2,
@@ -68,10 +67,8 @@ class MyTripScreen extends StatelessWidget {
               padding: EdgeInsets.only(left: 24, right: 24),
               tabs: myTripTabController.vehicleTabs,
               unselectedLabelColor: grey5F5,
-              labelStyle:
-                  TextStyle(fontFamily: "PoppinsSemiBold", fontSize: 16),
-              unselectedLabelStyle:
-                  TextStyle(fontFamily: "PoppinsMedium", fontSize: 16),
+              labelStyle: TextStyle(fontFamily: "PoppinsSemiBold", fontSize: 16),
+              unselectedLabelStyle: TextStyle(fontFamily: "PoppinsMedium", fontSize: 16),
               labelColor: redCA0,
               controller: myTripTabController.vehicleController,
               indicatorColor: redCA0,
@@ -97,10 +94,8 @@ class MyTripScreen extends StatelessWidget {
               padding: EdgeInsets.only(left: 24, bottom: 7, right: 10),
               tabs: myTripTabController.myTabs,
               unselectedLabelColor: grey5F5,
-              labelStyle:
-                  TextStyle(fontFamily: "PoppinsSemiBold", fontSize: 14),
-              unselectedLabelStyle:
-                  TextStyle(fontFamily: "PoppinsMedium", fontSize: 14),
+              labelStyle: TextStyle(fontFamily: "PoppinsSemiBold", fontSize: 14),
+              unselectedLabelStyle: TextStyle(fontFamily: "PoppinsMedium", fontSize: 14),
               labelColor: redCA0,
               controller: myTripTabController.controller,
               indicatorColor: redCA0,
@@ -134,19 +129,17 @@ class MyTripScreen extends StatelessWidget {
                 return TabBarView(
                   key: ValueKey(tabKey),
                   controller: myTripTabController.controller,
-                  children: filters
-                      .map(
-                        (status) {
-                          if (isFlightTab) {
-                            return FlightBookingReport(statusFilter: status);
-                          } else if (isBusTab) {
-                            return BusBookingReport(statusFilter: status);
-                          } else {
-                            return HotelBookingReport(statusFilter: status);
-                          }
-                        },
-                      )
-                      .toList(),
+                  children: filters.map(
+                    (status) {
+                      if (isFlightTab) {
+                        return FlightBookingReport(statusFilter: status);
+                      } else if (isBusTab) {
+                        return BusBookingReport(statusFilter: status);
+                      } else {
+                        return HotelBookingReport(statusFilter: status);
+                      }
+                    },
+                  ).toList(),
                 );
               },
             ),

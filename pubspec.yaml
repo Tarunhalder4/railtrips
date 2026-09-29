@@ -108,6 +108,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/SelectCountryScreenImages/
+    - assets/images/BottomNavigationIcons/
     - assets/images/SImage/
     - assets/json/data.json
     - assets/json/fare_quote_response.json
