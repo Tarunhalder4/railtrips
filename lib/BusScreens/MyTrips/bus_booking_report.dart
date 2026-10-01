@@ -126,7 +126,7 @@ class _BusBookingReportState extends State<BusBookingReport> {
       children: [
         // Filter Header
         Container(
-          padding: EdgeInsets.all(16),
+          padding: EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: Colors.white,
             boxShadow: [

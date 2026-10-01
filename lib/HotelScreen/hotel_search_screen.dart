@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/Model/HotelModel/ResponseModel/hotel_suggestion.dart';
-import 'package:makeyourtripapp/Screens/Utills/UtillsFunction/utills.dart';
+import 'package:makeyourtripapp/Screens/Utills/UtillsFunction/utills.dart' hide formatDate;
 import '../Constants/images.dart';
-import '../Model/HotelModel/ResponseModel/city_model.dart';
 import 'hotel_search_city_screen.dart';
 import 'hotel_search_result.dart';
+import '../../Utils/function.dart';
 
 class HotelSearchController extends GetxController {
   final RxString city = 'Delhi NRC'.obs;
@@ -21,15 +21,11 @@ class HotelSearchController extends GetxController {
 
   void updateDates(DateTime newCheckIn, DateTime newCheckOut) {
     checkIn.value = newCheckIn;
-    checkOut.value = newCheckOut.isAfter(newCheckIn)
-        ? newCheckOut
-        : newCheckIn.add(const Duration(days: 1));
+    checkOut.value = newCheckOut.isAfter(newCheckIn) ? newCheckOut : newCheckIn.add(const Duration(days: 1));
   }
 
   void updateCity(Data cityModel) {
-    city.value = cityModel.type == "city"
-        ? cityModel.cityName ?? ""
-        : cityModel.hotelName ?? "";
+    city.value = cityModel.type == "city" ? cityModel.cityName ?? "" : cityModel.hotelName ?? "";
     cityCode.value = cityModel.cityCode ?? "";
   }
 }
@@ -58,21 +54,21 @@ class HotelSearchScreen extends GetView<HotelSearchController> {
                         borderRadius: BorderRadius.circular(12),
                         child: Image.asset(
                           hotelJaipur,
-                          height: screenHeight(context)*0.3,
+                          height: screenHeight(context) * 0.3,
                           width: double.infinity,
                           fit: BoxFit.cover,
                         ),
                       ),
-                      SizedBox(height: screenHeight(context)*0.03),
+                      SizedBox(height: screenHeight(context) * 0.03),
                       _LocationField(controller: controller),
-                      SizedBox(height: screenHeight(context)*0.03),
+                      SizedBox(height: screenHeight(context) * 0.03),
                       _DateRangeCard(controller: controller),
-                      SizedBox(height: screenHeight(context)*0.03),
+                      SizedBox(height: screenHeight(context) * 0.03),
                       _GuestCard(controller: controller),
-                      SizedBox(height: screenHeight(context)*0.1),
+                      SizedBox(height: screenHeight(context) * 0.1),
 
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: screenWidth(context)*0.1),
+                        padding: EdgeInsets.symmetric(horizontal: screenWidth(context) * 0.1),
                         child: ElevatedButton(
                           onPressed: () {
                             // Validate inputs
@@ -135,9 +131,9 @@ class _LocationField extends StatelessWidget {
           var result = await Get.to(() => const HotelSearchCityScreen());
           if (result != null && result is Data) {
             controller.updateCity(result);
-            if(result.type == "hotel") {
+            if (result.type == "hotel") {
               HotelSearchController.searchHotelCode = result.hotelCode ?? "";
-            }else{
+            } else {
               HotelSearchController.searchHotelCode = "";
             }
           }
@@ -157,17 +153,11 @@ class _LocationField extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      controller.city.value.isEmpty
-                          ? 'City'
-                          : controller.city.value,
+                      controller.city.value.isEmpty ? 'City' : controller.city.value,
                       style: TextStyle(
-                        fontWeight: controller.city.value.isEmpty
-                            ? FontWeight.normal
-                            : FontWeight.w600,
+                        fontWeight: controller.city.value.isEmpty ? FontWeight.normal : FontWeight.w600,
                         fontSize: controller.city.value.isEmpty ? 14 : 16,
-                        color: controller.city.value.isEmpty
-                            ? Colors.grey
-                            : Colors.black,
+                        color: controller.city.value.isEmpty ? Colors.grey : Colors.black,
                       ),
                     ),
                     if (controller.city.value.isNotEmpty)
@@ -212,71 +202,40 @@ class _DateRangeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      final DateTime inDate = controller.checkIn.value;
-      final DateTime outDate = controller.checkOut.value;
-      return InkWell(
-        onTap: () => _pickDates(context),
-        child: Container(
+    return InkWell(
+      onTap: () => _pickDates(context),
+      child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.black12),
           ),
-          child: Row(
-            children: [
-              const Icon(Icons.calendar_today_outlined),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _formatDate(inDate),
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    Text('${controller.nights} NIGHTS',
-                        style: const TextStyle(color: Colors.black54)),
-                  ],
+          child: Obx(
+            () => Row(
+              children: [
+                const Icon(Icons.calendar_today_outlined),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        formatDate(controller.checkIn.value),
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      Text('${controller.nights} NIGHTS', style: const TextStyle(color: Colors.black54)),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                _formatDate(outDate),
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-            ],
-          ),
-        ),
-      );
-    });
-  }
-
-  String _dowShort(int weekday) {
-    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    return days[(weekday + 5) % 7];
-  }
-
-  String _monthShort(int month) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec'
-    ];
-    return months[month - 1];
-  }
-
-  String _formatDate(DateTime d) {
-    return '${d.day} ${_monthShort(d.month)} \'${d.year % 100}, ${_dowShort(d.weekday)}';
+                const SizedBox(width: 12),
+                Text(
+                  formatDate(controller.checkOut.value),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+          )),
+    );
   }
 }
 
@@ -369,17 +328,14 @@ class _StepperRow extends StatelessWidget {
   final RxInt value;
   final int minValue;
 
-  const _StepperRow(
-      {required this.title, required this.value, required this.minValue});
+  const _StepperRow({required this.title, required this.value, required this.minValue});
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       return Row(
         children: [
-          Expanded(
-              child: Text(title,
-                  style: const TextStyle(fontWeight: FontWeight.w600))),
+          Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.w600))),
           IconButton(
             onPressed: value.value > minValue ? () => value.value-- : null,
             icon: const Icon(Icons.remove_circle_outline),

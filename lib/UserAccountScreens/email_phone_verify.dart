@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import '../Controller/navigation_controller.dart';
 import '../NetWork/ApiCalling/b2c_user_account_api.dart';
 import '../Utils/shared_pref.dart';
 import '../Controller/FlightController/user_profile_data_controller.dart';
@@ -15,6 +16,8 @@ class EmailPhoneVerifyScreen extends StatefulWidget {
 class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _otpController = TextEditingController();
+  final NavigationController navigationController =
+  Get.find<NavigationController>();
 
   final RxString _emailError = "".obs;
   final RxString _otpError = "".obs;
@@ -99,9 +102,9 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
           colorText: Colors.white,
           duration: const Duration(seconds: 3),
         );
-        //setState(() {
-        _isOTPGenerated.value = true;
-        // });
+        setState(() {
+          _isOTPGenerated.value = true;
+        });
       } else {
         Get.snackbar(
           'Error',
@@ -186,12 +189,11 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
                 duration: const Duration(seconds: 1),
               );
 
-              print("tarun get back1");
               // Wait a moment for snackbar to show, then go back
               await Future.delayed(const Duration(milliseconds: 500));
               // Go back to previous screen, closing any overlays
-              Get.back(closeOverlays: true);
-              print("tarun get back2");
+              //Get.back(closeOverlays: true);
+              // navigationController.pageIndex.value = 0;
             } catch (e) {
               // Even if profile fetch fails, still go back
               // The profile will be loaded when user opens My Account
@@ -238,7 +240,9 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
         );
       }
     } catch (e) {
-      _isLoading.value = false;
+      setState(() {
+        _isLoading.value = false;
+      });
       Get.snackbar(
         'Error',
         e.toString().replaceAll("Exception: ", ""),

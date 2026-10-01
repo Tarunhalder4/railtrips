@@ -49,18 +49,7 @@ class _FlightBookingReportState extends State<FlightBookingReport> {
         // Filter Header
         Container(
           padding: EdgeInsets.all(8),
-          decoration:
-          // BoxDecoration(
-          //   boxShadow: [
-          //     BoxShadow(
-          //       //color: Theme.of(context).primaryColor,
-          //       blurRadius: 4,
-          //       offset: Offset(0, 2),
-          //     ),
-          //   ],
-          // ),
-
-          BoxDecoration(
+          decoration: BoxDecoration(
             color: Colors.white,
             boxShadow: [
               BoxShadow(

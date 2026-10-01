@@ -22,17 +22,19 @@ class NavigationScreen extends StatelessWidget {
   final UserProfileDataController userProfileController =
       Get.find<UserProfileDataController>();
 
-  final pages = [
-    //HomeScreen(),
-    // HomeScreen3(),
-    // HomeScreen3(),
-    TabScreen(),
-   // TabScreen(),
-    MyTripScreen(),
-    Where2GoScreen(),
-    //HomeScreen3(),
-    MyAccountScreen(),
-  ];
+  // late final pages = [
+  //   //HomeScreen(),
+  //   // HomeScreen3(),
+  //   // HomeScreen3(),
+  //   TabScreen(),
+  //  // TabScreen(),
+  //   MyTripScreen(),
+  //   Where2GoScreen(),
+  //   //HomeScreen3(),
+  //   userProfileController.userId.isNotEmpty
+  //       ? MyAccountScreen()
+  //       : EmailPhoneVerifyScreen(),
+  // ];
 
   buildMyNavBar(BuildContext context) {
     return Container(
@@ -262,8 +264,9 @@ class NavigationScreen extends StatelessWidget {
               () => Stack(
                 alignment: Alignment.bottomCenter,
                 children: [
-                  pages[navigationController.pageIndex.value],
+                  // pages[navigationController.pageIndex.value],
 //                  buildMyNavBar(context),
+                getCurrentPage()
                 ],
               ),
             ),
@@ -285,5 +288,26 @@ class NavigationScreen extends StatelessWidget {
             // }),
           ],
         ));
+  }
+
+  Widget getCurrentPage() {
+    switch (navigationController.pageIndex.value) {
+      case 0:
+        return TabScreen();
+
+      case 1:
+        return MyTripScreen();
+
+      case 2:
+        return Where2GoScreen();
+
+      case 3:
+        return userProfileController.userId.isNotEmpty
+            ? MyAccountScreen()
+            : EmailPhoneVerifyScreen();
+
+      default:
+        return TabScreen();
+    }
   }
 }

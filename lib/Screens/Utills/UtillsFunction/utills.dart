@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:makeyourtripapp/Model/ResponseModel/token_response.dart';
+import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/user_account_api.dart';
 import 'package:makeyourtripapp/Utils/shared_pref.dart';
 import '../../../NetWork/url.dart';
@@ -177,6 +178,21 @@ Future<void> checkAndSaveUserAccountToken() async {
     SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, currentTime);
   }
 }
+
+Future<void> checkAndSaveTrainToken() async {
+  var currentTime = DateTime.now().millisecondsSinceEpoch;
+  var time = await SharedPref.getDataInt(SharedPref.USER_TOKEN_TIME);
+  var duration = (currentTime - (time ?? 0));
+
+  if (Url.user_account_token_expiry_duration < duration) {
+    var token = await TrainApi.getGetToken();
+    _saveFlightTokenData(token ?? TokenResponse(token: '', agentId: '', expires: ''));
+    SharedPref.saveAgentId(token?.agentId ?? "");
+    SharedPref.saveDataInString(SharedPref.TRAIN_TOKEN, token?.token ?? "");
+    SharedPref.saveDataInt(SharedPref.TRAIN_TOKEN_TIME, currentTime);
+  }
+}
+
 
 String formatTime(String time) {
   return time.substring(0, 5); // Get the first 5 characters (HH:mm)
