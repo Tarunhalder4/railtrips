@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:makeyourtripapp/Constants/colors.dart';
 import 'package:makeyourtripapp/Constants/images.dart';
 import 'package:makeyourtripapp/Controller/FlightController/user_profile_data_controller.dart';
+import 'package:makeyourtripapp/NetWork/url.dart';
 import 'package:makeyourtripapp/Screens/MyAccountScreen/edit_profile_screen.dart';
 import 'package:makeyourtripapp/Screens/Utills/common_text_widget.dart';
 import 'package:makeyourtripapp/Screens/Utills/lists_widget.dart';
@@ -14,8 +15,7 @@ import '../../NetWork/ApiCalling/b2c_user_account_api.dart';
 class MyAccountScreen extends StatelessWidget {
   MyAccountScreen({Key? key}) : super(key: key);
 
-  final UserProfileDataController userProfileController =
-      Get.find<UserProfileDataController>();
+  final UserProfileDataController userProfileController = Get.find<UserProfileDataController>();
 
   Future<void> loadUserProfile() async {
     try {
@@ -23,7 +23,7 @@ class MyAccountScreen extends StatelessWidget {
       if (customerId != null && customerId.isNotEmpty) {
         // Get customer profile model
         final profileModel = await B2cUserAccountApi.getCustomerProfile(customerId);
-        
+
         // Convert model to Map for controller and SharedPref
         final profileResponse = profileModel.toJson();
         userProfileController.updateFromResponse(profileResponse);
@@ -37,9 +37,9 @@ class MyAccountScreen extends StatelessWidget {
     } catch (e) {
       print("Error loading user profile: $e");
       // Fallback to old method on error
-    Map<String, dynamic>? userData = await SharedPref.getUserData();
-    if (userData != null) {
-      userProfileController.updateFromResponse(userData);
+      Map<String, dynamic>? userData = await SharedPref.getUserData();
+      if (userData != null) {
+        userProfileController.updateFromResponse(userData);
       }
     }
   }
@@ -85,30 +85,25 @@ class MyAccountScreen extends StatelessWidget {
                     SizedBox(height: 20),
                     Obx(
                       () => ListTile(
-                        onTap: () {
-                          Get.to(() => EditProfileScreen());
-                        },
-                        leading: userProfileController.userId.isNotEmpty &&
-                                userProfileController.userImage.value.isNotEmpty
+                        leading: userProfileController.userId.isNotEmpty && userProfileController.userImage.value.isNotEmpty
                             ? Image.network(
-                                "https://flight.go2trip.in/ProfileImages/${userProfileController.userImage.value}",
+                                "${Url.customerProfileImage}${userProfileController.userImage.value}",
                                 height: 70,
                                 width: 70,
                                 fit: BoxFit.cover,
                                 errorBuilder: (context, error, stackTrace) {
                                   return Image.asset(
-                                    myAccountImage,
-                                height: 70,
-                                width: 70,
+                                    userUnselectedIcon,
+                                    height: 70,
+                                    width: 70,
                                     fit: BoxFit.cover,
                                   );
                                 },
                               )
-                            : Image.asset(
-                                myAccountImage,
+                            : SvgPicture.asset(
+                                userUnselectedIcon,
                                 height: 70,
                                 width: 70,
-                                fit: BoxFit.cover,
                               ),
                         title: CommonTextWidget.PoppinsMedium(
                           text: userProfileController.name.value,
@@ -120,6 +115,7 @@ class MyAccountScreen extends StatelessWidget {
                           color: redCA0,
                           fontSize: 12,
                         ),
+                        trailing: ElevatedButton(onPressed:() => { Get.to(() => EditProfileScreen())}, child: Text("Update")),
                       ),
                     ),
                     SizedBox(height: 18),
@@ -132,48 +128,46 @@ class MyAccountScreen extends StatelessWidget {
                       physics: NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         // Skip logout and My Trip if user is not logged in
-                        if ((Lists.myAccountList[index]["text"] == "Logout" || 
-                             Lists.myAccountList[index]["text"] == "My Trip") && 
-                            userProfileController.userId.isEmpty) {
+                        if ((Lists.myAccountList[index]["text"] == "Logout" || Lists.myAccountList[index]["text"] == "My Trip") && userProfileController.userId.isEmpty) {
                           return SizedBox.shrink();
                         }
                         return Padding(
-                        padding: EdgeInsets.only(bottom: 30),
-                        child: InkWell(
-                          onTap: Lists.myAccountList[index]["onTap"],
-                          child: Row(
-                            children: [
-                              Container(
-                                height: 52,
-                                width: 52,
-                                decoration: BoxDecoration(
-                                  boxShadow: [
-                                    BoxShadow(
-                                      offset: Offset(0, 1),
-                                      blurRadius: 4,
-                                      color: black262.withOpacity(0.25),
+                          padding: EdgeInsets.only(bottom: 30),
+                          child: InkWell(
+                            onTap: Lists.myAccountList[index]["onTap"],
+                            child: Row(
+                              children: [
+                                Container(
+                                  height: 52,
+                                  width: 52,
+                                  decoration: BoxDecoration(
+                                    boxShadow: [
+                                      BoxShadow(
+                                        offset: Offset(0, 1),
+                                        blurRadius: 4,
+                                        color: black262.withOpacity(0.25),
+                                      ),
+                                    ],
+                                    color: white,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: SvgPicture.asset(
+                                      Lists.myAccountList[index]["image"],
+                                      color: Theme.of(context).primaryColor,
                                     ),
-                                  ],
-                                  color: white,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Center(
-                                  child: SvgPicture.asset(
-                                    Lists.myAccountList[index]["image"],
-                                    color: Theme.of(context).primaryColor,
                                   ),
                                 ),
-                              ),
-                              SizedBox(width: 20),
-                              CommonTextWidget.PoppinsRegular(
-                                text: Lists.myAccountList[index]["text"],
-                                color: black2E2,
-                                fontSize: 18,
-                              ),
-                            ],
+                                SizedBox(width: 20),
+                                CommonTextWidget.PoppinsRegular(
+                                  text: Lists.myAccountList[index]["text"],
+                                  color: black2E2,
+                                  fontSize: 18,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      );
+                        );
                       },
                     ),
                   ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import '../Controller/navigation_controller.dart';
 import '../NetWork/ApiCalling/b2c_user_account_api.dart';
 import '../Utils/shared_pref.dart';
 import '../Controller/FlightController/user_profile_data_controller.dart';
@@ -15,6 +16,8 @@ class EmailPhoneVerifyScreen extends StatefulWidget {
 class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
   final TextEditingController _mobileController = TextEditingController();
   final TextEditingController _otpController = TextEditingController();
+  final NavigationController navigationController =
+  Get.find<NavigationController>();
 
   final RxString _mobileError = "".obs;
   final RxString _otpError = "".obs;
@@ -182,12 +185,11 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
                 duration: const Duration(seconds: 1),
               );
 
-              print("tarun get back1");
               // Wait a moment for snackbar to show, then go back
               await Future.delayed(const Duration(milliseconds: 500));
               // Go back to previous screen, closing any overlays
-              Get.back(closeOverlays: true);
-              print("tarun get back2");
+              //Get.back(closeOverlays: true);
+              // navigationController.pageIndex.value = 0;
             } catch (e) {
               // Even if profile fetch fails, still go back
               // The profile will be loaded when user opens My Account
@@ -253,8 +255,8 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Phone Verification"),
-        backgroundColor: Theme.of(context).primaryColor,
-        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+        // backgroundColor: Theme.of(context).primaryColor,
+        // foregroundColor: Theme.of(context).colorScheme.onPrimary,
       ),
       body: Obx(() => SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -311,7 +313,7 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
                           width: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                           // valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                           ),
                         )
                       : Text(

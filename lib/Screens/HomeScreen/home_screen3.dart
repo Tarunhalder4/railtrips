@@ -9,7 +9,7 @@ import '../../BusScreens/bus_search_screen2.dart';
 import '../../FlightScreens/flight_search_screen2.dart';
 import '../../HotelScreen/hotel_search_screen2.dart';
 //import 'FlightBookScreen/FlightSearchScreen/flight_search_screen2.dart';
-import '../../TrainScreens/hotel_search_screen2.dart';
+import '../../TrainScreens/train_search_screen.dart';
 import 'home_screen2.dart';
 import 'home_search_screen.dart';
 

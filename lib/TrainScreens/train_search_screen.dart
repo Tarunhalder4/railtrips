@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:makeyourtripapp/Model/TrainModel/train_station.dart';
+import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
+import 'package:makeyourtripapp/TrainScreens/search_station_screen.dart';
+import '../Constants/colors.dart';
+import '../FlightScreens/flight_search_screen2.dart';
+import '../Screens/Utills/common_button_widget.dart';
+import '../Utils/function.dart';
+
+class TrainSearchScreen extends StatelessWidget {
+  TrainSearchScreen({super.key});
+
+  final Rx<TrainStation> rxAirportArr = TrainStation(
+    code: "DLI",
+    name: "Delhi"
+  ).obs;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        backgroundColor: white,
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              // Obx(
+              //   () =>
+                    InfoRowCard(
+                  onTapLeft: () async {
+                    var value = await Get.to(
+                      () => SearchStationScreen(
+                        isDeparture: false,
+                      ),
+                      transition: Transition.rightToLeft,
+                      duration: const Duration(milliseconds: 500),
+                    );
+                  },
+                  title1: "From",
+                  title2: "Delhi",
+                  leftIcon: Icons.pin_drop_outlined,
+                ),
+  //            ),
+  //             Obx(
+  //               () =>
+                    InfoRowCard(
+                  onTapLeft: () async {
+                    var value = await Get.to(
+                      () => SearchStationScreen(
+                        isDeparture: false,
+                      ),
+                      transition: Transition.rightToLeft,
+                      duration: const Duration(milliseconds: 500),
+                    );
+                  },
+                  title1: "To",
+                  leftIcon: Icons.pin_drop_outlined,
+                  title2: "Mumbai",
+                ),
+//              ),
+              Obx(
+                () =>
+                    InfoRowCard(
+                    onTapLeft: () {
+                      CommonButtonWidget.pickDate(context);
+                    },
+                    title1: "DATE",
+                    title2: "${CommonButtonWidget.selectedDate.value.day.toString()}/${CommonButtonWidget.selectedDate.value.month.toString()}/${CommonButtonWidget.selectedDate.value.year.toString()}",
+                   // title3: dowShort(CommonButtonWidget.selectedDate.value.weekday),
+                    title3: formatDate(CommonButtonWidget.selectedDate.value),
+                    leftIcon: Icons.calendar_month),
+              ),
+              SizedBox(height: 40),
+              GradientButton(
+                onPressed: () => {
+
+                  TrainApi.getStation("DEL")
+                }
+
+                //     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                //   content: const Text("Coming Soon"),
+                //   backgroundColor: Colors.green,
+                //   duration: const Duration(seconds: 1),
+                //   behavior: SnackBarBehavior.floating,
+                // ))
+                ,
+                text: "SEARCH",
+              ),
+            ],
+          ),
+        ));
+  }
+}

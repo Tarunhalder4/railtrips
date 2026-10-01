@@ -10,12 +10,13 @@ class Url {
   static final String _flight_base_url = _base_url;
   static final String _bus_base_url = _base_url;
   static final String _hotel_base_url = "${_base_url}v2/Hotel/";
+  static final String train_base_url = "https://railapi.railtips.com";
 
   // static final String _pg_base_url = "https://flight.go2trip.in/api/";
   static final String _pg_base_url = "https://flights.xixtrips.com/api/";
 
   // B2c for mobile Customer API base url
-  static final String _b2c_user_account_base_url = "https://flights.xixtrips.com/api/";
+  static final String _b2c_user_account_base_url =  "https://travelapi.makeontrips.com/api/";
 
   // web Customer API base url
   static final String _web_user_account_base_url = "https://appservices.go2trip.in/api/";
@@ -61,6 +62,9 @@ class Url {
   static String hotel_list = "${_hotel_base_url}HotelList";
   // hotel API endpoints end
 
+  // train Api
+  static String station = "$train_base_url/api/stations";
+
   // web Customer API endpoints start
   static String userAccountTokenUrl = "${_web_user_account_base_url}Login";
   static String sendOtp = "${_web_user_account_base_url}User/CustomerLogin";
@@ -78,6 +82,7 @@ class Url {
   static String customerUploadProfilePic = "${_b2c_user_account_base_url}Customer/upload-profile-pic";
   static String customerUpdateMobileEmail = "${_b2c_user_account_base_url}Customer/UpdateMobileEmail";
   static String customerImageBaseUrl = "${_b2c_user_account_base_url}Customer/image/";
+  static String customerProfileImage = "${_b2c_user_account_base_url}ProfileImages/";
   // B2c for mobile Customer API endpoints end
 
   // Razorpay API endpoints start
@@ -118,6 +123,13 @@ class Url {
   static final String password = "Tech8878";
   /////// token generate credentials end
 
-  static int user_account_token_expiry_duration = 20 * 60 * 1000; // 20 min.
+
+  /////// train token generate credentials start
+  static final String tarin_user_name = "railtips";
+  static final String train_password = "rlEYwXAYZucGkjf9DaKdKUkG";
+  /////// train token generate credentials end
+
+
+  static int user_account_token_expiry_duration = 0 * 60 * 1000; // 20 min.
 
 }

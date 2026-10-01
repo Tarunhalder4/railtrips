@@ -120,7 +120,7 @@ class _HotelBookingReportState extends State<HotelBookingReport> {
       children: [
         // Filter Header
         Container(
-          padding: EdgeInsets.all(16),
+          padding: EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: Colors.white,
             boxShadow: [
