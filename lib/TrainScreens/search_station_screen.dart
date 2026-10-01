@@ -29,26 +29,22 @@ class SearchStationScreen extends StatefulWidget {
 }
 
 class _TrainSearchScreenState extends State<SearchStationScreen> {
-  static const String _kRecentStationsKey =
-      'train_recent_station_search';
+  static const String _kRecentStationsKey = 'train_recent_station_search';
 
-  static const int _kMaxRecentStations =  10;
+  static const int _kMaxRecentStations = 10;
   TextEditingController _controller = TextEditingController();
 
-  final RxList<TrainStation> _filteredStations =
-      <TrainStation>[].obs;
+  final RxList<TrainStation> _filteredStations = <TrainStation>[].obs;
+  final RxBool isLoading = true.obs;
 
   List<TrainStation> _recentStations = [];
 
-  TrainStation station = TrainStation(
-    code: "",
-    name: ""
-  );
+  TrainStation station = TrainStation(code: "", name: "");
 
   InputDecoration _fieldDecoration(
-      String hint,
-      IconData icon,
-      ) {
+    String hint,
+    IconData icon,
+  ) {
     return InputDecoration(
       hintText: hint,
       prefixIcon: Icon(icon),
@@ -69,28 +65,27 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
     );
   }
 
-  Widget _readOnlyStationRow({
-    required String hint,
-    required IconData icon,
-    required String text,
-  }) {
-    final display =
-    text.trim().isEmpty ? '—' : text.trim();
-
-    return InputDecorator(
-      decoration: _fieldDecoration(hint, icon),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Text(
-          display,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget _readOnlyStationRow({
+  //   required String hint,
+  //   required IconData icon,
+  //   required String text,
+  // }) {
+  //   final display = text.trim().isEmpty ? '—' : text.trim();
+  //
+  //   return InputDecorator(
+  //     decoration: _fieldDecoration(hint, icon),
+  //     child: Padding(
+  //       padding: const EdgeInsets.symmetric(vertical: 4),
+  //       child: Text(
+  //         display,
+  //         style: const TextStyle(
+  //           fontSize: 16,
+  //           fontWeight: FontWeight.w500,
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _searchStationRow({
     required String hint,
@@ -98,7 +93,7 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
   }) {
     return TextField(
       controller: _controller,
-      onChanged: _filterStations,
+      onChanged: (query) => _filterStations(query, isLoading),
       autofocus: true,
       decoration: _fieldDecoration(
         hint,
@@ -146,10 +141,9 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
   }
 
   Future<void> _recordRecentSearch(
-      TrainStation selected,
-      ) async {
-    final code =
-    (selected.code ?? '').trim();
+    TrainStation selected,
+  ) async {
+    final code = (selected.code ?? '').trim();
 
     if (code.isEmpty) {
       return;
@@ -157,8 +151,7 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
 
     // Remove duplicate station
     _recentStations.removeWhere(
-          (item) =>
-      (item.code ?? '').trim() == code,
+      (item) => (item.code ?? '').trim() == code,
     );
 
     // Add latest search at top
@@ -171,22 +164,18 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
     );
 
     // Keep maximum 10
-    if (_recentStations.length >
-        _kMaxRecentStations) {
-      _recentStations =
-          _recentStations.sublist(
-            0,
-            _kMaxRecentStations,
-          );
+    if (_recentStations.length > _kMaxRecentStations) {
+      _recentStations = _recentStations.sublist(
+        0,
+        _kMaxRecentStations,
+      );
     }
 
     try {
       await SharedPref.saveDataInString(
         _kRecentStationsKey,
         jsonEncode(
-          _recentStations
-              .map((e) => e.toJson())
-              .toList(),
+          _recentStations.map((e) => e.toJson()).toList(),
         ),
       );
     } catch (_) {}
@@ -197,16 +186,13 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
   }
 
   Future<void> _selectStationAndPop(
-      TrainStation selected,
-      ) async {
+    TrainStation selected,
+  ) async {
     await _recordRecentSearch(selected);
 
-    station.code =
-        selected.code;
+    station.code = selected.code;
 
-    station.name =
-        selected.name;
-
+    station.name = selected.name;
 
     Get.back(
       result: station,
@@ -219,18 +205,14 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
 
     _loadRecentFromStorage();
 
-    final initial =
-        widget.initialActiveFieldText
-            ?.trim() ??
-            '';
+    final initial = widget.initialActiveFieldText?.trim() ?? '';
 
     if (initial.isNotEmpty) {
       _controller.text = initial;
 
-      WidgetsBinding.instance
-          .addPostFrameCallback((_) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-          _filterStations(initial);
+          _filterStations(initial,isLoading);
         }
       });
     }
@@ -248,7 +230,7 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
     super.dispose();
   }
 
-  void _filterStations(String query) async {
+  void _filterStations(String query, RxBool isLoading) async {
     final search = query.trim();
 
     if (search.isEmpty) {
@@ -257,6 +239,7 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
       return;
     }
 
+    isLoading.value = true;
     // Small debounce
     await Future.delayed(
       const Duration(milliseconds: 300),
@@ -265,26 +248,29 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
     // TODO:
     // Apne actual TrainApi method ke according
     // is method ko change karein.
-    final List<TrainStation> list =
-    await TrainApi.getStation(search);
+    final List<TrainStation> list = await TrainApi.getStation(search);
 
     _filteredStations
       ..clear()
       ..addAll(list);
 
     _filteredStations.refresh();
+
+    isLoading.value = false;
   }
 
   @override
   Widget build(BuildContext context) {
-    final bool showSuggestions =
-        _controller.text.trim().isEmpty;
+    final bool showSuggestions = _controller.text.trim().isEmpty;
 
     final popularStations = [
-      TrainStation(
-        code:"DEL",
-        name: "Delhi"
-      ),
+      TrainStation(code: "NDLS", name: "New Delhi"),
+      TrainStation(code: "DLE", name: "Delhi"),
+      TrainStation(code: "DEC", name: "Delhi Cantt"),
+      TrainStation(code: "MMCT", name: "Mumbai Central"),
+      TrainStation(code: "BCL", name: "Mumbai Central Local"),
+      TrainStation(code: "PNVL", name: "Navi-Mumbai"),
+      TrainStation(code: "KOAA", name: "Kolkata"),
     ];
 
     return Scaffold(
@@ -298,7 +284,6 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
           ),
           child: Column(
             children: [
-
               // HEADER
               Row(
                 children: [
@@ -308,7 +293,6 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
                     ),
                     onPressed: () => Get.back(),
                   ),
-
                   const Expanded(
                     child: Text(
                       'Search railway station',
@@ -324,265 +308,142 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
               const SizedBox(height: 8),
 
               // FROM
-              widget.isDeparture
-                  ? _searchStationRow(
-                hint: 'FROM',
-                icon:
-                Icons.train,
-              )
-                  : _readOnlyStationRow(
-                hint: 'FROM',
-                icon:
-                Icons.train,
-                text: widget
-                    .otherStationDisplayText,
+              // widget.isDeparture
+              //     ?
+              _searchStationRow(
+                hint: 'Search for a station/city',
+                icon: Icons.train,
               ),
+              //     : _readOnlyStationRow(
+              //   hint: 'FROM',
+              //   icon:
+              //   Icons.train,
+              //   text: widget
+              //       .otherStationDisplayText,
+              // ),
 
               const SizedBox(height: 12),
 
-              // TO
-              widget.isDeparture
-                  ? _readOnlyStationRow(
-                hint: 'TO',
-                icon:
-                Icons.train,
-                text: widget
-                    .otherStationDisplayText,
-              )
-                  : _searchStationRow(
-                hint: 'TO',
-                icon:
-                Icons.train,
-              ),
-
-              const SizedBox(height: 12),
+              // // TO
+              // widget.isDeparture
+              //     ? _readOnlyStationRow(
+              //   hint: 'TO',
+              //   icon:
+              //   Icons.train,
+              //   text: widget
+              //       .otherStationDisplayText,
+              // )
+              //     : _searchStationRow(
+              //   hint: 'TO',
+              //   icon:
+              //   Icons.train,
+              // ),
+              //
+              // const SizedBox(height: 12),
 
               // SUGGESTIONS
               if (showSuggestions)
                 Expanded(
                   child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment:
-                      CrossAxisAlignment.start,
-                      children: [
-
-                        // RECENT
-                        const Text(
-                          'RECENT SEARCHES',
-                          style: TextStyle(
-                            fontWeight:
-                            FontWeight.bold,
-                            color:
-                            Colors.black87,
-                          ),
-                        ),
-
-                        const SizedBox(
-                          height: 12,
-                        ),
-
-                        if (_recentStations.isEmpty)
-                          Padding(
-                            padding:
-                            const EdgeInsets.only(
-                              bottom: 8,
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // RECENT
+                          const Text(
+                            'RECENT SEARCHES',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
                             ),
-                            child: Text(
-                              'No recent searches yet',
-                              style: TextStyle(
-                                color: Colors
-                                    .grey
-                                    .shade600,
-                                fontSize: 14,
+                          ),
+
+                          const SizedBox(
+                            height: 12,
+                          ),
+
+                          if (_recentStations.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: 8,
                               ),
+                              child: Text(
+                                'No recent searches yet',
+                                style: TextStyle(
+                                  color: Colors.grey.shade600,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            )
+                          else
+                            ..._recentStations.map(
+                              (recent) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(
+                                    bottom: 8,
+                                  ),
+                                   child: _StationChip(station: recent, onTap:() =>_selectStationAndPop(
+                                  recent,
+                                )),
+
+                                );
+                              },
                             ),
-                          )
-                        else
-                          ..._recentStations.map(
-                                (recent) {
-                              return Padding(
-                                padding:
-                                const EdgeInsets
-                                    .only(
-                                  bottom: 8,
-                                ),
-                                child: InkWell(
-                                  onTap: () =>
-                                      _selectStationAndPop(
-                                        recent,
-                                      ),
-                                  borderRadius:
-                                  BorderRadius
-                                      .circular(
-                                    12,
-                                  ),
-                                  child: Container(
-                                    padding:
-                                    const EdgeInsets
-                                        .all(12),
-                                    decoration:
-                                    BoxDecoration(
-                                      color:
-                                      Colors.white,
-                                      borderRadius:
-                                      BorderRadius
-                                          .circular(
-                                        12,
-                                      ),
-                                      border:
-                                      Border.all(
-                                        color: Colors
-                                            .grey
-                                            .shade200,
-                                      ),
-                                    ),
-                                    child: Row(
-                                      children: [
 
-                                        // CODE
-                                        Container(
-                                          padding:
-                                          const EdgeInsets
-                                              .symmetric(
-                                            horizontal:
-                                            10,
-                                            vertical:
-                                            8,
-                                          ),
-                                          decoration:
-                                          BoxDecoration(
-                                            color: Colors
-                                                .grey
-                                                .shade100,
-                                            borderRadius:
-                                            BorderRadius
-                                                .circular(
-                                              8,
-                                            ),
-                                            border:
-                                            Border.all(
-                                              color: Colors
-                                                  .grey
-                                                  .shade300,
-                                            ),
-                                          ),
-                                          child: Text(
-                                            recent
-                                                .code ??
-                                                '',
-                                            style:
-                                            const TextStyle(
-                                              fontWeight:
-                                              FontWeight
-                                                  .w600,
-                                            ),
-                                          ),
-                                        ),
-
-                                        const SizedBox(
-                                          width: 12,
-                                        ),
-
-                                        // NAME
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment
-                                                .start,
-                                            children: [
-
-                                              Text(
-                                                recent
-                                                    .name ??
-                                                    '',
-                                                style:
-                                                const TextStyle(
-                                                  fontWeight:
-                                                  FontWeight
-                                                      .w600,
-                                                ),
-                                              ),
-
-                                              Text(
-                                                recent
-                                                    .name ??
-                                                    '',
-                                                style:
-                                                TextStyle(
-                                                  color: Colors
-                                                      .grey
-                                                      .shade600,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-
-                                        const Icon(
-                                          Icons
-                                              .chevron_right,
-                                          color:
-                                          Colors.grey,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
+                          const SizedBox(
+                            height: 18,
                           ),
 
-                        const SizedBox(
-                          height: 18,
-                        ),
-
-                        // POPULAR
-                        const Text(
-                          'Popular Railway Stations',
-                          style: TextStyle(
-                            fontWeight:
-                            FontWeight.bold,
-                            color:
-                            Colors.black87,
+                          // POPULAR
+                          const Text(
+                            'Popular Railway Stations',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
+                            ),
                           ),
-                        ),
 
-                        const SizedBox(
-                          height: 10,
-                        ),
+                          const SizedBox(
+                            height: 10,
+                          ),
 
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 10,
-                          children:
-                          popularStations
-                              .map(
-                                (item) =>
-                                _StationChip(
-                                  station: item,
-                                  onTap: () =>
-                                      _selectStationAndPop(
-                                        item,
-                                      ),
-                                ),
-                          ).toList(),
-                        ),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
+                            children: popularStations
+                                .map(
+                                  (item) => _StationChip(
+                                    station: item,
+                                    onTap: () => _selectStationAndPop(
+                                      item,
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                          ),
 
-                        const SizedBox(
-                          height: 24,
-                        ),
-                      ],
+                          const SizedBox(
+                            height: 24,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 )
               else
-
-              // SEARCH RESULTS
+                // SEARCH RESULTS
                 Expanded(
                   child: Obx(
-                        () {
-                      if (_filteredStations
-                          .isEmpty) {
+                    () {
+
+                      if (isLoading.value) {
+                        return const Center(
+                          child: CircularProgressIndicator()
+                        );
+                      }
+
+                      if (_filteredStations.isEmpty) {
                         return const Center(
                           child: Text(
                             'No stations found',
@@ -591,48 +452,30 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
                       }
 
                       return ListView.builder(
-                        itemCount:
-                        _filteredStations
-                            .length,
-                        itemBuilder:
-                            (context, index) {
-
-                          final station =
-                          _filteredStations[
-                          index];
+                        itemCount: _filteredStations.length,
+                        itemBuilder: (context, index) {
+                          final station = _filteredStations[index];
 
                           return ListTile(
                             leading: const Icon(
                               Icons.train,
                             ),
-
                             title: Text(
-                              station
-                                  .code ??
-                                  '',
-                              style:
-                              const TextStyle(
-                                fontWeight:
-                                FontWeight.w600,
+                              station.code ?? '',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
-
-                            subtitle:
-                            Text(
+                            subtitle: Text(
                               '${station.name ?? ''}'
-                                  '${(station.name ?? '').isNotEmpty ? ' • ${station.name}' : ''}',
+                              '${(station.name ?? '').isNotEmpty ? ' • ${station.name}' : ''}',
                             ),
-
-                            trailing:
-                            const Icon(
-                              Icons
-                                  .chevron_right,
+                            trailing: const Icon(
+                              Icons.chevron_right,
                             ),
-
-                            onTap: () =>
-                                _selectStationAndPop(
-                                  station,
-                                ),
+                            onTap: () => _selectStationAndPop(
+                              station,
+                            ),
                           );
                         },
                       );
@@ -647,9 +490,7 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
   }
 }
 
-class _StationChip
-    extends StatelessWidget {
-
+class _StationChip extends StatelessWidget {
   final TrainStation station;
   final VoidCallback onTap;
 
@@ -660,55 +501,77 @@ class _StationChip
 
   @override
   Widget build(
-      BuildContext context,
-      ) {
+    BuildContext context,
+  ) {
     return InkWell(
       onTap: onTap,
-      borderRadius:
-      BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(10),
       child: Container(
-        padding:
-        const EdgeInsets.symmetric(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(
           horizontal: 14,
           vertical: 10,
         ),
-        decoration:
-        BoxDecoration(
+        decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius:
-          BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color:
-            Colors.grey.shade300,
+            color: Colors.grey.shade300,
           ),
         ),
-        child: Column(
-          crossAxisAlignment:
-          CrossAxisAlignment.start,
-          children: [
-
-            Text(
-              station.name ?? '',
-              style: const TextStyle(
-                fontWeight:
-                FontWeight.w600,
+        child: Container(
+          child: Row(
+            children: [
+              
+              Container(
+                height: 40,
+                  width: 40,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.outline,
+                    ),
+                  ),
+                child: Icon(Icons.train, size: 30,),
               ),
-            ),
 
-            const SizedBox(
-              height: 2,
-            ),
+              SizedBox(width: 20,),
 
-            Text(
-              station.code ?? '',
-              style: TextStyle(
-                fontSize: 12,
-                color:
-                Colors.grey.shade600,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      station.name ?? '',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 2,
+                    ),
+                    Text(
+                      station.code ?? '',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
+
+              const Icon(
+                Icons.chevron_right,
+                color: Colors.grey,
+              ),
+            ],
+          ),
+        ) 
+        
+        
+       
       ),
     );
   }
