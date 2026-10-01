@@ -15,24 +15,30 @@ import '../Utils/function.dart';
 class TrainSearchScreen extends StatelessWidget {
   TrainSearchScreen({super.key});
 
-  final Rx<TrainStation> rxAirportArr = TrainStation(
+  final Rx<TrainStation> selectedStationTo = TrainStation(
     code: "DLI",
     name: "Delhi"
   ).obs;
 
+  final Rx<TrainStation> selectedStationFrom = TrainStation(
+      code: "DLI",
+      name: "Delhi"
+  ).obs;
+
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
         backgroundColor: white,
         body: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              // Obx(
-              //   () =>
+              Obx(
+                () =>
                     InfoRowCard(
                   onTapLeft: () async {
-                    var value = await Get.to(
+                    selectedStationFrom.value = await Get.to(
                       () => SearchStationScreen(
                         isDeparture: false,
                       ),
@@ -41,15 +47,15 @@ class TrainSearchScreen extends StatelessWidget {
                     );
                   },
                   title1: "From",
-                  title2: "Delhi",
+                  title2: selectedStationFrom.value.name,
                   leftIcon: Icons.pin_drop_outlined,
                 ),
-  //            ),
-  //             Obx(
-  //               () =>
+              ),
+              Obx(
+                () =>
                     InfoRowCard(
                   onTapLeft: () async {
-                    var value = await Get.to(
+                    selectedStationTo.value = await Get.to(
                       () => SearchStationScreen(
                         isDeparture: false,
                       ),
@@ -59,9 +65,9 @@ class TrainSearchScreen extends StatelessWidget {
                   },
                   title1: "To",
                   leftIcon: Icons.pin_drop_outlined,
-                  title2: "Mumbai",
+                  title2: selectedStationTo.value.name,
                 ),
-//              ),
+              ),
               Obx(
                 () =>
                     InfoRowCard(
@@ -78,7 +84,7 @@ class TrainSearchScreen extends StatelessWidget {
               GradientButton(
                 onPressed: () => {
 
-                  TrainApi.getStation("DEL")
+                  //TrainApi.getStation("DEL")
                 }
 
                 //     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
