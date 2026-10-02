@@ -7,6 +7,7 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:makeyourtripapp/Model/TrainModel/train_station.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
 import 'package:makeyourtripapp/TrainScreens/search_station_screen.dart';
+import 'package:makeyourtripapp/TrainScreens/train_item.dart';
 import '../Constants/colors.dart';
 import '../FlightScreens/flight_search_screen2.dart';
 import '../Screens/Utills/common_button_widget.dart';
@@ -83,7 +84,7 @@ class TrainSearchScreen extends StatelessWidget {
               SizedBox(height: 40),
               GradientButton(
                 onPressed: () => {
-
+                  Get.to(TrainSearchItemScreen())
                   //TrainApi.getStation("DEL")
                 }
 

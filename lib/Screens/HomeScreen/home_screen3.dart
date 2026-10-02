@@ -9,6 +9,7 @@ import '../../BusScreens/bus_search_screen2.dart';
 import '../../FlightScreens/flight_search_screen2.dart';
 import '../../HotelScreen/hotel_search_screen2.dart';
 //import 'FlightBookScreen/FlightSearchScreen/flight_search_screen2.dart';
+import '../../TrainScreens/train_item.dart';
 import '../../TrainScreens/train_search_screen.dart';
 import 'home_screen2.dart';
 import 'home_search_screen.dart';
@@ -351,6 +352,7 @@ class TabScreen extends StatelessWidget {
         body: TabBarView(
           children: [
             Center(child: TrainSearchScreen()),
+            //Center(child: TrainSearchItemScreen()),
             Center(child: FlightSearchScreen()),
             Center(child: HotelSearchScreen()),
             Center(child: BusSearchScreen()),
