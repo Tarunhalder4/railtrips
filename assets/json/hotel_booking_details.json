@@ -1,0 +1,199 @@
+{
+  "GetBookingDetailResult": {
+    "TBOReferenceNo": "TBDVZASYKI",
+    "VoucherStatus": true,
+    "ResponseStatus": 1,
+    "Error": {
+      "ErrorCode": 0,
+      "ErrorMessage": ""
+    },
+    "TraceId": "53a48a90-c456-11f0-ab97-4a620032403f",
+    "Status": 1,
+    "HotelBookingStatus": "Confirmed",
+    "ConfirmationNo": "7052422240088",
+    "BookingRefNo": "356890918945662",
+    "BookingId": 2041269,
+    "IsPriceChanged": false,
+    "IsCancellationPolicyChanged": false,
+    "Rooms": [
+      {
+        "AdultCount": 1,
+        "AvailabilityType": "NotAvailable",
+        "ChildCount": 0,
+        "HotelPassenger": [
+          {
+            "Age": 0,
+            "Email": "rahul23@gmail.com",
+            "FileDocument": null,
+            "FirstName": "Rahul",
+            "GSTCompanyAddress": null,
+            "GSTCompanyContactNumber": null,
+            "GSTCompanyEmail": null,
+            "GSTCompanyName": null,
+            "GSTNumber": null,
+            "GuardianDetail": null,
+            "LastName": "Singh",
+            "LeadPassenger": true,
+            "MiddleName": null,
+            "PAN": null,
+            "PassportExpDate": null,
+            "PassportIssueDate": null,
+            "PassportNo": null,
+            "PaxId": 245501,
+            "PaxType": 1,
+            "Phoneno": "8548787878",
+            "Title": "Mr"
+          }
+        ],
+        "RequireAllPaxDetails": false,
+        "RoomId": 184092,
+        "RoomStatus": 0,
+        "RoomIndex": 1,
+        "RoomTypeCode": "202407637|",
+        "RoomDescription": "<p></p><p>226 sq feet </p><br/><p><b>Internet</b> - Free WiFi </p><p><b>Food and Drink</b> - Free bottled water</p><p><b>Bathroom</b> - Private bathroom, towels, and a shower</p><p><b>Practical</b> - Free newspaper and desk; rollaway beds (surcharge) available on request</p><p><b>Comfort</b> - Climate-controlled air conditioning and daily housekeeping</p><p>Smoking And Non-Smoking</p>",
+        "RoomTypeName": "Deluxe Double Room, 1 Double Bed",
+        "RatePlanCode": "202407637|212263159|37316|141",
+        "RatePlan": 0,
+        "IsPerStay": true,
+        "PriceBreakUp": {
+          "CurrencyCode": "INR",
+          "RoomRate": 3871.6,
+          "RoomTax": 193.24,
+          "RoomExtraGuestCharges": 0,
+          "RoomChildCharges": 0,
+          "ServiceFee": 0,
+          "AgentCommission": 32.84,
+          "TaxBreakup": [
+            {
+              "TaxType": "Tax_CGST",
+              "TaxAmount": 0
+            },
+            {
+              "TaxType": "Tax_IGST",
+              "TaxAmount": 0
+            },
+            {
+              "TaxType": "Tax_SGST",
+              "TaxAmount": 0
+            },
+            {
+              "TaxType": "Tax_TCS",
+              "TaxAmount": 0
+            },
+            {
+              "TaxType": "Tax_TDS",
+              "TaxAmount": 0.66
+            }
+          ]
+        },
+        "RoomPromotion": null,
+        "Amenities": [
+          "Towels provided",
+          "Ceiling fan",
+          "Daily housekeeping",
+          "Free WiFi",
+          "Rollaway/extra beds (surcharge)",
+          "Desk",
+          "Smoking and Non-Smoking",
+          "Free bottled water",
+          "Free newspaper",
+          "Shower only",
+          "In-room climate control (air conditioning)",
+          "Private bathroom"
+        ],
+        "SmokingPreference": "NoPreference",
+        "BedTypes": [],
+        "Supplements": [],
+        "LastCancellationDate": "2025-11-24T23:59:59",
+        "CancelPolicies": [
+          {
+            "CancellationCharge": 0,
+            "ChargeType": 1,
+            "Currency": "INR",
+            "FromDate": "17/11/2025 00:00:00",
+            "ToDate": "24/11/2025 23:59:59"
+          },
+          {
+            "CancellationCharge": 172257,
+            "ChargeType": 1,
+            "Currency": "INR",
+            "FromDate": "25/11/2025 00:00:00",
+            "ToDate": "25/11/2025 23:59:59"
+          },
+          {
+            "CancellationCharge": 100,
+            "ChargeType": 2,
+            "Currency": "INR",
+            "FromDate": "26/11/2025 00:00:00",
+            "ToDate": "26/11/2025 23:59:59"
+          }
+        ],
+        "CancellationPolicies": null,
+        "LastVoucherDate": "2025-11-24T23:59:59",
+        "CancellationPolicy": "Deluxe Double Room, 1 Double Bed#^#No cancellation charge, If cancelled between 17-Nov-2025 00:00:00 and 24-Nov-2025 23:59:59.|INR 172257.00 will be charged, If cancelled between 25-Nov-2025 00:00:00 and 25-Nov-2025 23:59:59.|100.00% of total amount will be charged, If cancelled between 26-Nov-2025 00:00:00 and 26-Nov-2025 23:59:59.|#!#",
+        "Inclusion": "Free breakfast,Free self parking Free breakfast"
+      }
+    ],
+    "NetAmount": 4032.66,
+    "NetTax": 193.9,
+    "RateConditions": [
+      "Early check out will attract full cancellation charge unless otherwise specified",
+      "CheckIn Time-Begin: 12:00 PM",
+      "CheckOut Time: 12:00 PM",
+      "CheckIn Instructions: &lt;ul&gt;  &lt;li&gt;Extra-person charges may apply and vary depending on property policy&lt;/li&gt;&lt;li&gt;Government-issued photo identification and a credit card, debit card, or cash deposit may be required at check-in for incidental charges&lt;/li&gt;&lt;li&gt;Special requests are subject to availability upon check-in and may incur additional charges; special requests cannot be guaranteed&lt;/li&gt;&lt;li&gt;This property accepts credit cards&lt;/li&gt;  &lt;/ul&gt; ",
+      " Special Instructions : Front desk staff will greet guests on arrival at the property.",
+      "Minimum CheckIn Age : 18",
+      "Optional Fees: &lt;ul&gt; &lt;li&gt;Rollaway bed fee: INR 1000.0 per day&lt;/li&gt;&lt;/ul&gt; &lt;p&gt;The above list may not be comprehensive. Fees and deposits may not include tax and are subject to change. &lt;/p&gt;",
+      "Cards Accepted: Visa,Diners Club,American Express,Mastercard",
+      "Pets not allowed,Professional property host/manager,No cribs (infant beds) available",
+      "Extra person charges may apply at check-in, as per the property's policy."
+    ],
+    "AgentRemarks": "",
+    "BookingSource": "EANPackage",
+    "CreditNoteGSTIN": null,
+    "GSTIN": null,
+    "GuestNationality": "IN",
+    "HotelItineraryTracking": {
+      "CampaignId": null,
+      "CampaignName": null,
+      "IsLovedByIndians": false,
+      "IsSelectedFromSimilar": false,
+      "ItineraryTrackingJson": null,
+      "SearchType": 1
+    },
+    "HotelPolicyDetail": null,
+    "IntHotelPassportDetails": null,
+    "InvoiceAmount": 4033,
+    "InvoiceCreatedOn": "2025-11-18T08:23:41",
+    "InvoiceNo": "MW/2526/17487",
+    "IsCorporate": false,
+    "LastCancellationDeadline": "2025-11-24T23:59:59",
+    "HotelConfirmationNo": null,
+    "HotelCode": "21961056",
+    "HotelId": 160345,
+    "HotelName": "Karni Niwas",
+    "TBOHotelCode": "1137328",
+    "StarRating": 3,
+    "AddressLine1": "Niti Marg Near Patel Stadium Taxi Stand Behind Collectorate Taxi Stand, Behind Collectorate, Near Pa",
+    "AddressLine2": "",
+    "CountryCode": "IN",
+    "Latitude": "26.468320",
+    "Longitude": "74.640170",
+    "City": "Ajmer",
+    "CityId": 100804,
+    "CheckInDate": "2025-11-27T00:00:00",
+    "InitialCheckInDate": "2025-11-27T00:00:00",
+    "CheckOutDate": "2025-11-29T00:00:00",
+    "InitialCheckOutDate": "2025-11-29T00:00:00",
+    "LastCancellationDate": "2025-11-24T23:59:59",
+    "LastVoucherDate": "2025-11-24T23:59:59",
+    "NoOfRooms": 1,
+    "BookingDate": "2025-11-18T08:23:41",
+    "SpecialRequest": "",
+    "IsDomestic": true,
+    "BookingAllowedForRoamer": true
+  },
+  "BookingStatus": "Confirm",
+  "DebitAmount": "4032.65",
+  "Commission": "0"
+}

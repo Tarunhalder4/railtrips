@@ -1,0 +1,21 @@
+{
+    "Response": {
+        "ResponseStatus": 1,
+        "TraceId": "73ce803d-5ab5-4ba9-a80e-b35888487608",
+        "RefundAmount": "Amount Error",
+        "CancellationCharge": "Amount Error",
+        "Currency": "INR",
+        "GST": {
+            "CGSTAmount": 0,
+            "CGSTRate": 0,
+            "CessAmount": 0,
+            "CessRate": 0,
+            "IGSTAmount": 9,
+            "IGSTRate": 18,
+            "SGSTAmount": 0,
+            "SGSTRate": 0,
+            "TaxableAmount": 50
+        },
+        "CancelChargeDetails": null
+    }
+}

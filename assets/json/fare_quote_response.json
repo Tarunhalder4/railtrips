@@ -1,0 +1,250 @@
+{
+  "Response": {
+    "Error": {
+      "ErrorCode": 0,
+      "ErrorMessage": ""
+    },
+    "FlightDetailChangeInfo": null,
+    "IsPriceChanged": false,
+    "ItineraryChangeList": [],
+    "ResponseStatus": 1,
+    "Results": {
+      "FareInclusions": [],
+      "FirstNameFormat": "Canada: If Given/First Name missing, put surname in Last Name and Given Name as \"FNU\" + title (e.g., SMITH/FNU MR).\r\nUAE: Single-name travel documents not allowed. Passports must have surname and given name separated by space.\r\nExamples:\r\n- Maryam (Given only): Not accepted\r\n- (No surname)/Maryam: Not accepted\r\n- Ali/Maryam: Accepted as Ali/Maryam MS\r\n- Maryam Ali (single field, space & MRZ): Accepted as Maryam Ali/FNU MS\r\nExemptions:\r\n- Parent/guardian name on passport\r\n- UAE ID with two names\r\n- UAE employment visa or visa with additional names\r\n- Government duty passport\r\nAustralia/NZ:\r\n1. Single name repeated as Last/First (e.g., JONES/JONES MR).\r\n2. Single-char surname repeated twice as Last Name; Given Name as First (e.g., OO/JOE MR).",
+      "IsBookableIfSeatNotAvailable": false,
+      "IsFreeMealAvailable": true,
+      "IsHoldAllowedWithSSR": true,
+      "IsHoldMandatoryWithSSR": false,
+      "LastNameFormat": "For Canada: If LastName is missing, set LastName as \"LNU\" and FirstName as \"Given Name(s) Title\" (e.g., LNU/JEREMY BROWN MR).\r\nFor UAE: If LastName is missing but full name exists in GivenName (e.g., \"Maryam Ali\"), set LastName as full name and FirstName as \"FNU Title\" (e.g., MARYAM ALI/FNU MS).\r\nFor Australia & New Zealand: If only one name exists on the passport, repeat the name as both LastName and FirstName (e.g., JONES/JONES MR).",
+      "ResultIndex": "OB10[TBO]YlcVENcgOwJvmdgHo5JrQfg9+tKnlqOyFdxw1vtC8xeiPk/ZZvA1m7GHN5ebea/CTpFyPATbQflZbc0K/hVS3RpNha/JTvG5rPr9yK/uf/UWTSkzdvqRcX8UzEOJNSRT10Z5UJojbrf6u8kG+e+rzWzfjnAV17bHqNjGj9gAyNVjovB6H9ucQBqkA81GyaGVQ3j7KhIAAcWwxhaBBE4BDhGvyvyCscb0O3mztbowNbXB5Cnn2JByRiM2mGO4yG/JJsrNt2jpkJSilaqyIGj4BlgjtSVf6hTEXBHYUP/Q1kW9rGeaiTtH5m0HXahAtYNd2oIwieGEHg13anUup3aHrl1nR0tsetPHVQTNqC2SAkuiF2LBknwnRz/747g0kJK8h2AxK9s7QLwBOEhwLjxQp7Igfwb000RMTVCnS7vwqhFZkEcMVxt2oO8IRlMvcs6LcGZn2/BfgUMDNLsc1eJAlK7oDxw00MppDXF6jPsIEEtM4dob0n+M8gDvjSxI9ESzDQTkzh4rSDFsCrv7jj/5RWmNQdUqkvgvtd337xOmOdFMKqURdewQhEXlEhI1DvN8TOOZlW9vzEc/qvdqjC0F9rtz6v6rUAL8wXAFUbZ9Nsg=",
+      "Source": 4,
+      "IsLCC": false,
+      "IsRefundable": true,
+      "IsPanRequiredAtBook": true,
+      "IsPanRequiredAtTicket": true,
+      "IsPassportRequiredAtBook": true,
+      "IsPassportRequiredAtTicket": true,
+      "GSTAllowed": true,
+      "IsCouponAppilcable": true,
+      "IsGSTMandatory": true,
+      "IsHoldAllowed": true,
+      "AirlineRemark": "We are testing Airline remark node.",
+      "IsPassportFullDetailRequiredAtBook": false,
+      "ResultFareType": "RegularFare",
+      "Fare": {
+        "ServiceFeeDisplayType": 0,
+        "Currency": "INR",
+        "BaseFare": 8470,
+        "Tax": 1736,
+        "TaxBreakup": [
+          {
+            "key": "K3",
+            "value": 442
+          },
+          {
+            "key": "YQTax",
+            "value": 0
+          },
+          {
+            "key": "YR",
+            "value": 340
+          },
+          {
+            "key": "PSF",
+            "value": 0
+          },
+          {
+            "key": "UDF",
+            "value": 0
+          },
+          {
+            "key": "INTax",
+            "value": 482
+          },
+          {
+            "key": "TransactionFee",
+            "value": 0
+          },
+          {
+            "key": "OtherTaxes",
+            "value": 472
+          }
+        ],
+        "YQTax": 0,
+        "AdditionalTxnFeeOfrd": 0,
+        "AdditionalTxnFeePub": 0,
+        "PGCharge": 0,
+        "OtherCharges": 0,
+        "ChargeBU": [
+          {
+            "key": "TBOMARKUP",
+            "value": 0
+          },
+          {
+            "key": "GLOBALPROCUREMENTCHARGE",
+            "value": 0
+          },
+          {
+            "key": "CONVENIENCECHARGE",
+            "value": 0
+          },
+          {
+            "key": "OTHERCHARGE",
+            "value": 0
+          }
+        ],
+        "Discount": 0,
+        "PublishedFare": 10206,
+        "CommissionEarned": 72.02,
+        "PLBEarned": 503.87,
+        "IncentiveEarned": 0,
+        "OfferedFare": 9860.47,
+        "TdsOnCommission": 28.81,
+        "TdsOnPLB": 201.55,
+        "TdsOnIncentive": 0,
+        "ServiceFee": 0,
+        "TotalBaggageCharges": 0,
+        "TotalMealCharges": 0,
+        "TotalSeatCharges": 0,
+        "TotalSpecialServiceCharges": 0
+      },
+      "FareBreakdown": [
+        {
+          "Currency": "INR",
+          "PassengerType": 1,
+          "PassengerCount": 2,
+          "BaseFare": 8470,
+          "Tax": 1736,
+          "TaxBreakUp": [
+            {
+              "key": "YR",
+              "value": 340
+            },
+            {
+              "key": "K3",
+              "value": 442
+            },
+            {
+              "key": "INTax",
+              "value": 482
+            },
+            {
+              "key": "OtherTaxes",
+              "value": 472
+            }
+          ],
+          "YQTax": 0,
+          "AdditionalTxnFeeOfrd": 0,
+          "AdditionalTxnFeePub": 0,
+          "PGCharge": 0,
+          "SupplierReissueCharges": 0
+        }
+      ],
+      "Segments": [
+        [
+          {
+            "Baggage": "15 KG",
+            "CabinBaggage": null,
+            "CabinClass": 2,
+            "SupplierFareClass": null,
+            "TripIndicator": 1,
+            "SegmentIndicator": 1,
+            "Airline": {
+              "AirlineCode": "AI",
+              "AirlineName": "Air India",
+              "FlightNumber": "2999",
+              "FareClass": "T2",
+              "OperatingCarrier": "AI"
+            },
+            "Origin": {
+              "Airport": {
+                "AirportCode": "DEL",
+                "AirportName": "Indira Gandhi Airport",
+                "Terminal": "3",
+                "CityCode": "DEL",
+                "CityName": "Delhi",
+                "CountryCode": "IN",
+                "CountryName": "India"
+              },
+              "DepTime": "2025-08-05T22:00:00"
+            },
+            "Destination": {
+              "Airport": {
+                "AirportCode": "BOM",
+                "AirportName": "Chhatrapati Shivaji International Airport",
+                "Terminal": "2",
+                "CityCode": "BOM",
+                "CityName": "Mumbai",
+                "CountryCode": "IN",
+                "CountryName": "India"
+              },
+              "ArrTime": "2025-08-06T00:25:00"
+            },
+            "AccumulatedDuration": 145,
+            "Duration": 145,
+            "GroundTime": 0,
+            "Mile": 0,
+            "StopOver": false,
+            "FlightInfoIndex": "",
+            "StopPoint": "",
+            "StopPointArrivalTime": "0001-01-01T00:00:00",
+            "StopPointDepartureTime": "0001-01-01T00:00:00",
+            "Craft": "32N",
+            "Remark": null,
+            "IsETicketEligible": true,
+            "FlightStatus": "Confirmed",
+            "Status": "",
+            "FareClassification": {
+              "Type": ""
+            }
+          }
+        ]
+      ],
+      "LastTicketDate": "2025-07-15T00:00:00",
+      "TicketAdvisory": null,
+      "FareRules": [
+        {
+          "Origin": "DEL",
+          "Destination": "BOM",
+          "Airline": "AI",
+          "FareBasisCode": "TU3YXNII",
+          "FareRuleDetail": "",
+          "FareRestriction": "Y",
+          "FareFamilyCode": "",
+          "FareRuleIndex": ""
+        }
+      ],
+      "AirlineCode": "AI",
+      "MiniFareRules": [
+        [
+          {
+            "JourneyPoints": "DEL-BOM",
+            "Type": "Reissue",
+            "From": "",
+            "To": "",
+            "Unit": "",
+            "Details": "INR 3000*",
+            "OnlineReissueAllowed": true,
+            "OnlineRefundAllowed": false
+          },
+          {
+            "JourneyPoints": "DEL-BOM",
+            "Type": "Cancellation",
+            "From": "",
+            "To": "",
+            "Unit": "",
+            "Details": "INR 4000*",
+            "OnlineReissueAllowed": false,
+            "OnlineRefundAllowed": true
+          }
+        ]
+      ],
+      "ValidatingAirline": "AI",
+      "FareClassification": {
+        "Color": "Blue",
+        "Type": "Private"
+      }
+    },
+    "TraceId": "ae7b5cb7-2a1c-4a44-9715-a58578a470c3"
+  }
+}

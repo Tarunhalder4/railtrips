@@ -1,0 +1,1659 @@
+{
+  "Status": {
+    "Code": 200,
+    "Description": "Successful"
+  },
+  "HotelResult": [
+    {
+      "HotelCode": "1569004",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Luxury Double Room, 1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569004!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 5909.95
+              }
+            ]
+          ],
+          "TotalFare": 6212.44,
+          "TotalTax": 302.49,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Luxury Double Room, 1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569004!TB!2!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Breakfast for 2,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 6331.94
+              }
+            ]
+          ],
+          "TotalFare": 6655.62,
+          "TotalTax": 323.68,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Breakfast_For_2",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Standard Room, 1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569004!TB!3!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 6458.31
+              }
+            ]
+          ],
+          "TotalFare": 6788.77,
+          "TotalTax": 330.46,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Standard Room, 1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569004!TB!4!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 6881.07
+              }
+            ]
+          ],
+          "TotalFare": 7233.56,
+          "TotalTax": 352.5,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Luxury Double Room, 1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569004!TB!5!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free dinner",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 7007.44
+              }
+            ]
+          ],
+          "TotalFare": 7365.95,
+          "TotalTax": 358.52,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Dinner",
+          "IsRefundable": false,
+          "WithTransfers": false
+        }
+      ]
+    },
+    {
+      "HotelCode": "1128916",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Luxury Room,1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1128916!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Breakfast buffet,Free valet parking,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 13580.93
+              }
+            ]
+          ],
+          "TotalFare": 16044.75,
+          "TotalTax": 2463.82,
+          "RoomPromotion": [
+            "15% off food and beverage"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Luxury Tent (with Sitout),1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1128916!TB!2!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Breakfast buffet,Free valet parking,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 13580.93
+              }
+            ]
+          ],
+          "TotalFare": 16044.75,
+          "TotalTax": 2463.82,
+          "RoomPromotion": [
+            "15% off food and beverage"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Grand Luxury Twin Bed Room,2 Twin Beds,NonSmoking"
+          ],
+          "BookingCode": "1128916!TB!3!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Breakfast buffet,Free valet parking,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 14033.43
+              }
+            ]
+          ],
+          "TotalFare": 16579.38,
+          "TotalTax": 2545.95,
+          "RoomPromotion": [
+            "15% off food and beverage"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Luxury Room,1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1128916!TB!4!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free dinner",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 15126.68
+              }
+            ]
+          ],
+          "TotalFare": 17918.5,
+          "TotalTax": 2791.82,
+          "RoomPromotion": [
+            "Free roundtrip airport transfer for 1 (on request)"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Dinner",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Luxury Tent (with Sitout),1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1128916!TB!5!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free dinner",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 15126.68
+              }
+            ]
+          ],
+          "TotalFare": 17918.5,
+          "TotalTax": 2791.82,
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Dinner",
+          "IsRefundable": false,
+          "WithTransfers": false
+        }
+      ]
+    },
+    {
+      "HotelCode": "1738459",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Deluxe Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1738459!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free valet parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 1832.83
+              }
+            ]
+          ],
+          "TotalFare": 1934.45,
+          "TotalTax": 101.63,
+          "RoomPromotion": [
+            "Save:11%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Deluxe Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1738459!TB!2!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Full Breakfast,Free valet parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 2537.65
+              }
+            ]
+          ],
+          "TotalFare": 2679.19,
+          "TotalTax": 141.55,
+          "RoomPromotion": [
+            "Save:11%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Executive Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1738459!TB!3!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free valet parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 3862.57
+              }
+            ]
+          ],
+          "TotalFare": 4077.77,
+          "TotalTax": 215.2,
+          "RoomPromotion": [
+            "Save:11%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Executive Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1738459!TB!4!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free valet parking,Free breakfast",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 4578.75
+              }
+            ]
+          ],
+          "TotalFare": 4833.78,
+          "TotalTax": 255.03,
+          "RoomPromotion": [
+            "Save:11%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Luxury Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1738459!TB!5!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free valet parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 5900.42
+              }
+            ]
+          ],
+          "TotalFare": 6229.18,
+          "TotalTax": 328.77,
+          "RoomPromotion": [
+            "Save:11%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        }
+      ]
+    },
+    {
+      "HotelCode": "1737014",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Double or Twin Room,1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1737014!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 6431.74
+              }
+            ]
+          ],
+          "TotalFare": 6841.96,
+          "TotalTax": 410.22,
+          "RoomPromotion": [
+            "Save:10%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false,
+          "BeddingGroup": "Bedding type is not guaranteed and it will be allocated by hotel based on availability"
+        },
+        {
+          "Name": [
+            "Double or Twin Room,1 Twin Bed,NonSmoking"
+          ],
+          "BookingCode": "1737014!TB!2!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 6431.74
+              }
+            ]
+          ],
+          "TotalFare": 6841.96,
+          "TotalTax": 410.22,
+          "RoomPromotion": [
+            "Save:10%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false,
+          "BeddingGroup": "Bedding type is not guaranteed and it will be allocated by hotel based on availability"
+        }
+      ]
+    },
+    {
+      "HotelCode": "1524034",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Heritage Old World,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1524034!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 7339.34
+              }
+            ]
+          ],
+          "TotalFare": 8669.99,
+          "TotalTax": 1330.65,
+          "RoomPromotion": [
+            "Save:10%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Heritage Splendour,1 Twin Bed,NonSmoking"
+          ],
+          "BookingCode": "1524034!TB!2!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 8111.96
+              }
+            ]
+          ],
+          "TotalFare": 9582.46,
+          "TotalTax": 1470.5,
+          "RoomPromotion": [
+            "Save:10%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Heritage Royal,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1524034!TB!3!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 9657.29
+              }
+            ]
+          ],
+          "TotalFare": 11407.39,
+          "TotalTax": 1750.1,
+          "RoomPromotion": [
+            "Save:10%"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false,
+          "BeddingGroup": "Bedding type is not guaranteed and it will be allocated by hotel based on availability"
+        }
+      ]
+    },
+    {
+      "HotelCode": "1569865",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Luxury Suite (AC),1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1569865!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 2146.71
+              }
+            ]
+          ],
+          "TotalFare": 2267.83,
+          "TotalTax": 121.12,
+          "RoomPromotion": [
+            "Book now and save"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Luxury Suite (AC),1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1569865!TB!2!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 2495.78
+              }
+            ]
+          ],
+          "TotalFare": 2636.38,
+          "TotalTax": 140.61,
+          "RoomPromotion": [
+            "Book now and save"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Family Suite (AC),1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569865!TB!3!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 3319.34
+              }
+            ]
+          ],
+          "TotalFare": 3506.65,
+          "TotalTax": 187.31,
+          "RoomPromotion": [
+            "Book now and save"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Family Suite (AC),1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569865!TB!4!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 3668.4
+              }
+            ]
+          ],
+          "TotalFare": 3875.12,
+          "TotalTax": 206.72,
+          "RoomPromotion": [
+            "Book now and save"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        }
+      ]
+    },
+    {
+      "HotelCode": "1135163",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Superior Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1135163!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 1408.76
+              }
+            ]
+          ],
+          "TotalFare": 1484.19,
+          "TotalTax": 75.44,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Superior Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1135163!TB!2!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 1748.75
+              }
+            ]
+          ],
+          "TotalFare": 1841.89,
+          "TotalTax": 93.15,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Superior Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1135163!TB!3!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free dinner",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 5115.33
+              }
+            ]
+          ],
+          "TotalFare": 5372.9,
+          "TotalTax": 257.57,
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Dinner",
+          "IsRefundable": false,
+          "WithTransfers": false
+        }
+      ]
+    },
+    {
+      "HotelCode": "1514416",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Economy Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1514416!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 1990.05
+              }
+            ]
+          ],
+          "TotalFare": 2097.6,
+          "TotalTax": 107.56,
+          "RoomPromotion": [
+            "Book now and save"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Economy Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1514416!TB!2!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 2283.55
+              }
+            ]
+          ],
+          "TotalFare": 2407.29,
+          "TotalTax": 123.75,
+          "RoomPromotion": [
+            "Book now and save"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Executive Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1514416!TB!3!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 2698.26
+              }
+            ]
+          ],
+          "TotalFare": 2843.95,
+          "TotalTax": 145.7,
+          "RoomPromotion": [
+            "Book now and save"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Executive Room,1 Double Bed,NonSmoking"
+          ],
+          "BookingCode": "1514416!TB!4!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 2975.78
+              }
+            ]
+          ],
+          "TotalFare": 3136.73,
+          "TotalTax": 160.95,
+          "RoomPromotion": [
+            "Book now and save"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        }
+      ]
+    },
+    {
+      "HotelCode": "1569858",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Executive Double Room, City View,1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569858!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free valet parking,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 1270.82
+              }
+            ]
+          ],
+          "TotalFare": 1334.38,
+          "TotalTax": 63.57,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Executive Double Room, City View,1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569858!TB!2!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Breakfast buffet,Free valet parking,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 1565.59
+              }
+            ]
+          ],
+          "TotalFare": 1645.26,
+          "TotalTax": 79.67,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Premium Double Room, City View,1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569858!TB!3!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free valet parking,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 1667.26
+              }
+            ]
+          ],
+          "TotalFare": 1751.16,
+          "TotalTax": 83.91,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "Room_Only",
+          "IsRefundable": false,
+          "WithTransfers": false
+        },
+        {
+          "Name": [
+            "Premium Double Room, City View,1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1569858!TB!4!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Breakfast buffet,Free valet parking,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 2000.13
+              }
+            ]
+          ],
+          "TotalFare": 2102.68,
+          "TotalTax": 102.56,
+          "RoomPromotion": [
+            "Member’s exclusive price"
+          ],
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        }
+      ]
+    },
+    {
+      "HotelCode": "1135161",
+      "Currency": "INR",
+      "Rooms": [
+        {
+          "Name": [
+            "Deluxe Single Room, City View,1 King Bed,NonSmoking"
+          ],
+          "BookingCode": "1135161!TB!1!TB!5c19ec1f-b3eb-11f0-8195-4a620032403f!TB!N!TB!AFF!",
+          "Inclusion": "Free breakfast,Free self parking",
+          "DayRates": [
+            [
+              {
+                "BasePrice": 1208.27
+              }
+            ]
+          ],
+          "TotalFare": 1290.48,
+          "TotalTax": 76.64,
+          "CancelPolicies": [
+            {
+              "FromDate": "27-10-2025 00:00:00",
+              "ChargeType": "Percentage",
+              "CancellationCharge": 100
+            }
+          ],
+          "MealType": "BreakFast",
+          "IsRefundable": false,
+          "WithTransfers": false
+        }
+      ]
+    }
+  ],
+  "APPCharge": 0,
+  "hotelList": [
+    {
+      "HotelCode": 1128916,
+      "HotelName": "Taj Usha Kiran Palace, Gwalior",
+      "Latitude": "26.209278",
+      "Longitude": "78.155708",
+      "HotelRating": "FiveStar",
+      "Address": "Jayendraganj Lashkar,Gwalior 474009 Gwalior 474009",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1135161,
+      "HotelName": "Hotel Sunbeam",
+      "Latitude": "26.209917",
+      "Longitude": "78.187545",
+      "HotelRating": "TwoStar",
+      "Address": "City Center, Jiwaji University Near Honda Show Room Near Honda Show Room",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1135163,
+      "HotelName": "Hotel Regency Square",
+      "Latitude": "26.215235",
+      "Longitude": "78.18669",
+      "HotelRating": "TwoStar",
+      "Address": "Village Patour, Bandhavgarh (Tala), Di Gwalior 474002",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1185118,
+      "HotelName": "Hotel Surbhi",
+      "Latitude": "26.193998212",
+      "Longitude": "78.15538913",
+      "HotelRating": "TwoStar",
+      "Address": "Naya Bazar Lashkar LashkarGwalior (M.P.) 474009",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1185577,
+      "HotelName": "Tansen",
+      "Latitude": "26.213467",
+      "Longitude": "78.187096",
+      "HotelRating": "FourStar",
+      "Address": "6 A Gandhi Road Gwalior 474002",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1198798,
+      "HotelName": "Hotel Grace",
+      "Latitude": "26.211852",
+      "Longitude": "78.180776",
+      "HotelRating": "ThreeStar",
+      "Address": "40, Manik Vilas Station Road Station Road",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1285160,
+      "HotelName": "Hotel Gwalior Regency",
+      "Latitude": "26.214977",
+      "Longitude": "78.188074",
+      "HotelRating": "ThreeStar",
+      "Address": "Near new bus stand Gwalior 474002Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1285161,
+      "HotelName": "Central Park Gwalior",
+      "Latitude": "26.21133",
+      "Longitude": "78.187485",
+      "HotelRating": "ThreeStar",
+      "Address": "2A Madhav Rao Scindia Marg City Center",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1285162,
+      "HotelName": "Hotel Landmark",
+      "Latitude": "26.21235",
+      "Longitude": "78.18085",
+      "HotelRating": "ThreeStar",
+      "Address": "47, Manik Vilas Near Railway Station Near Railway Station Gwalior474002 GwaliorMadhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1285163,
+      "HotelName": "Sita Manor",
+      "Latitude": "26.213455",
+      "Longitude": "78.19223",
+      "HotelRating": "ThreeStar",
+      "Address": "Gwalior alternative: Opposite Akashvani  Gandhi Road  474002 Gwalior",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1285164,
+      "HotelName": "Hotel Shelter",
+      "Latitude": "26.213086",
+      "Longitude": "78.177215",
+      "HotelRating": "ThreeStar",
+      "Address": "Near Railway Station, Padav Near Railway StationPadavLaxman Pura",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1367724,
+      "HotelName": "Hotel Royal Inn",
+      "Latitude": "26.210002",
+      "Longitude": "78.18743",
+      "HotelRating": "ThreeStar",
+      "Address": "City Center Main Road Gwalior 470011Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1367725,
+      "HotelName": "OYO 10588 Hotel Golden Square",
+      "Latitude": "26.195144",
+      "Longitude": "78.151264",
+      "HotelRating": "TwoStar",
+      "Address": "Hotel Golden Square Near Navdeep Travels, Roxy Pul Near Navdeep Travels, Roxy Pul",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1367766,
+      "HotelName": "OYO 2756 Hotel Virasat",
+      "Latitude": "26.213505",
+      "Longitude": "78.17929",
+      "HotelRating": "ThreeStar",
+      "Address": "Near Excise Office, Near Railway Station Padav",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1367938,
+      "HotelName": "Hotel Surya",
+      "Latitude": "26.203719",
+      "Longitude": "78.163325",
+      "HotelRating": "TwoStar",
+      "Address": "Jayendra Ganj, Lashkar LashkarGwalior 474011",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1368001,
+      "HotelName": "OYO 15248 Hotel Shreemaa",
+      "Latitude": "26.202465",
+      "Longitude": "78.15831",
+      "HotelRating": "ThreeStar",
+      "Address": "23, Patankar Bazaar, Khurjewala Mohalla, Old High Court Rd.",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1383515,
+      "HotelName": "Hotel Adityaz",
+      "Latitude": "26.259543",
+      "Longitude": "78.217363",
+      "HotelRating": "ThreeStar",
+      "Address": "AIRPORT ROAD OPP DEEN DAYAL NAGAR Opp. Deendayal Nagar Opposite Deendayal NagarRailway ColonyGwalior 474005",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1383516,
+      "HotelName": "OYO 8177 Hotel Silver Oak",
+      "Latitude": "26.21001",
+      "Longitude": "78.191354",
+      "HotelRating": "ThreeStar",
+      "Address": "Behind SP Office, Patel Nagar City CentreGwalior 474011Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1383517,
+      "HotelName": "The Vinayak",
+      "Latitude": "26.21242",
+      "Longitude": "78.17708",
+      "HotelRating": "ThreeStar",
+      "Address": "M.L.B Road Padav Near Laxmibai Colony Near Laxmibai Colony",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1414483,
+      "HotelName": "Rama Utsav",
+      "Latitude": "26.232269287",
+      "Longitude": "78.224067688",
+      "HotelRating": "ThreeStar",
+      "Address": "1B Hariom Colony 2 B Hariom Colony MorarGwalior 474006Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1414946,
+      "HotelName": "The Prabha International",
+      "Latitude": "26.2",
+      "Longitude": "78.1786",
+      "HotelRating": "ThreeStar",
+      "Address": "Opp. Madhav Nagar Gate Near A.G. Office Jhansi Roadgwalior 0751 4044366 Oppsite Madhav Nagar Gatenear A.G. OfficeGwalior 474002",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1514308,
+      "HotelName": "Hotel Ambassador",
+      "Latitude": "26.20368",
+      "Longitude": "78.16074",
+      "HotelRating": "All",
+      "Address": "Jinsi Road No. 1 LashkarGwalior474001 Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1514315,
+      "HotelName": "Hotel Banjara",
+      "Latitude": "26.2113",
+      "Longitude": "78.1812",
+      "HotelRating": "All",
+      "Address": "Behind Old High Court Road Near Kali Mata MandirLashkarMadhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1514416,
+      "HotelName": "The Bellevue",
+      "Latitude": "26.20872",
+      "Longitude": "78.19058",
+      "HotelRating": "ThreeStar",
+      "Address": "A 232 & 33 Patel Nagar Behind S.P. Office City Center Tulsi Vihar Colony Behind S.P. OfficeCity Center GwaliorMadhya Pradesh 474011",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1524034,
+      "HotelName": "Neemrana's Deo Bagh",
+      "Latitude": "26.220935",
+      "Longitude": "78.148775",
+      "HotelRating": "ThreeStar",
+      "Address": "Jadhav Kothi Opposite Janaktal Agra Mumbai Highway Bahodapur Agra-Mumbai Highway, Bahodapur Road Jadhav KothiOpposite JanaktalBahodapur",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1569004,
+      "HotelName": "Hotel Ambience",
+      "Latitude": "26.213722229",
+      "Longitude": "78.181793213",
+      "HotelRating": "ThreeStar",
+      "Address": "Railway Station Campus Gwalior 474001",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1569138,
+      "HotelName": "Hotal Balaji",
+      "Latitude": "26.19548",
+      "Longitude": "78.15603",
+      "HotelRating": "OneStar",
+      "Address": "Ward 46 Naya BazarLashkarGwalior 474009",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1569858,
+      "HotelName": "Hotel Mk Vivanta",
+      "Latitude": "26.21292",
+      "Longitude": "78.17012",
+      "HotelRating": "ThreeStar",
+      "Address": "Phoolbagh Circle Gwalior 474009",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1569865,
+      "HotelName": "The A Park Hotel",
+      "Latitude": "26.204489",
+      "Longitude": "78.155286",
+      "HotelRating": "ThreeStar",
+      "Address": "Nai Sadak Opp. Kailash Talkies Lashkar Gwalior Madhya Pradesh 474001 Nai SadakGwalior 474001",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1570116,
+      "HotelName": "Hotel Regal",
+      "Latitude": "26.2075",
+      "Longitude": "78.16467",
+      "HotelRating": "All",
+      "Address": "M.L.B.Road Shinde Ki ChawniGwalior 474009",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1637374,
+      "HotelName": "Clarks INN Suite Gwalior",
+      "Latitude": "26.210646",
+      "Longitude": "78.167368",
+      "HotelRating": "FourStar",
+      "Address": "M.L.B. Road Phool Bagh Phool BaghGwalior 474009",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1689197,
+      "HotelName": "The City Grand",
+      "Latitude": "26.20145",
+      "Longitude": "78.15999",
+      "HotelRating": "ThreeStar",
+      "Address": "Old High Court Road Gwalior 474009Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1707034,
+      "HotelName": "OYO 5515 Gulmohar Guest House",
+      "Latitude": "26.21523",
+      "Longitude": "78.17659",
+      "HotelRating": "TwoStar",
+      "Address": "Plot No. N 7 Gandhi Nagar Padav Near Platform 4 Railway Station Near Platform 4Railway StationGwalior  474002",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1707097,
+      "HotelName": "Oyo 9050 Hotel Saya",
+      "Latitude": "26.213074",
+      "Longitude": "78.179129",
+      "HotelRating": "TwoStar",
+      "Address": "Station Road Pandav PadavGwalior 474002Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1707104,
+      "HotelName": "Hotel Nandgiri Palace",
+      "Latitude": "26.220818",
+      "Longitude": "78.177209",
+      "HotelRating": "TwoStar",
+      "Address": "J 48 Gandhi Nagar Gandhinagar PadavGwalior",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1734475,
+      "HotelName": "OYO 7367 Hotel Dessert Palm",
+      "Latitude": "26.21249",
+      "Longitude": "78.19953",
+      "HotelRating": "ThreeStar",
+      "Address": "Opposite Sbi Alapur Branch Pitam ViharNear SBI Bank AlapurThatipur",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1734527,
+      "HotelName": "Hotel Anand Palace",
+      "Latitude": "26.20277",
+      "Longitude": "78.14766",
+      "HotelRating": "ThreeStar",
+      "Address": "6 Anand Palace Janak Ganj Gwalior Mp Opposite Government Hospital, Lashkar Gwalior 474001Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1735355,
+      "HotelName": "Hotel Mayur",
+      "Latitude": "26.21295",
+      "Longitude": "78.17777",
+      "HotelRating": "TwoStar",
+      "Address": "Station Road PadavGwalior 474002Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1736582,
+      "HotelName": "Hotel Midway",
+      "Latitude": "26.2087",
+      "Longitude": "78.16596",
+      "HotelRating": "All",
+      "Address": "Opposite Gururdwara M.L.B. RoadGwalior",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1737014,
+      "HotelName": "Hotel Siddhi Vinayak",
+      "Latitude": "26.19417",
+      "Longitude": "78.15202",
+      "HotelRating": "TwoStar",
+      "Address": "Near Roxy pull Kampoo Gwalior 474001",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1738189,
+      "HotelName": "OYO 8194 The Golden Village",
+      "Latitude": "26.1995",
+      "Longitude": "78.1637",
+      "HotelRating": "ThreeStar",
+      "Address": "Near Sanatan Dharam Mandir Lalitpur Colony, Lashkar Near Sanatan Dharm MandirLashkarGwalior 474009",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1738459,
+      "HotelName": "Hotel Radiance",
+      "Latitude": "26.20669",
+      "Longitude": "78.19174",
+      "HotelRating": "TwoStar",
+      "Address": "Near Airtel Office Behind Income Tax OfficeCity CentreGwalior 474001",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1739922,
+      "HotelName": "Hotel Yugantar Palace",
+      "Latitude": "26.207435",
+      "Longitude": "78.163119",
+      "HotelRating": "ThreeStar",
+      "Address": "Fort Road Near Shinde Ki Chhawani Shinde Ki ChawniLashkarGwalior 474001",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1739941,
+      "HotelName": "Hotel City Plaza Gwalior",
+      "Latitude": "26.207136",
+      "Longitude": "78.163123",
+      "HotelRating": "TwoStar",
+      "Address": "Sindhe Ki Chawni Chowraha Shinde Ki Chhawani Gwalior 474001",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1742180,
+      "HotelName": "Marigold Club",
+      "Latitude": "26.2011",
+      "Longitude": "78.21149",
+      "HotelRating": "All",
+      "Address": "Hurawali Link Road Near Sharda BalgramCity CentreDb City",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1743220,
+      "HotelName": "Hotel Solitaire Inn",
+      "Latitude": "26.20099",
+      "Longitude": "78.14991",
+      "HotelRating": "ThreeStar",
+      "Address": "Hotel Solitaire Inn Behind Suvarna Jewels Sarafa Bazar Lashkar Gwalior Sarafa BazarLashkarGwalior 474001",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1743832,
+      "HotelName": "Oyo 9051 The Vedas",
+      "Latitude": "26.251411",
+      "Longitude": "78.21513",
+      "HotelRating": "ThreeStar",
+      "Address": "Infront Of Mpeb Power House Near Pinto Park Infront Of MPEB Power HouseNear Pinto ParkGwalior 474004",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1743862,
+      "HotelName": "Hotel Vivek Continental",
+      "Latitude": "26.20048",
+      "Longitude": "78.15007",
+      "HotelRating": "TwoStar",
+      "Address": "Topi Bazar Lashkar Gwalior LashkarGwalior 474001",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1751290,
+      "HotelName": "Hotel Atithi Inn Lashkar",
+      "Latitude": "26.2159",
+      "Longitude": "78.1711",
+      "HotelRating": "ThreeStar",
+      "Address": "City Square Near Gda Office Main Phoolbagh Road Ravinagar Phool Bagh Near GDA OfficeCity SquareRavinagar",
+      "CountryName": "India",
+      "CountryCode": "IN",
+      "CityName": "Gwalior"
+    },
+    {
+      "HotelCode": 1763278,
+      "HotelName": "Hotel Shree Ji",
+      "Latitude": "26.49802",
+      "Longitude": "78.00031",
+      "HotelRating": "FourStar",
+      "Address": "Nala 2 Road Ganesh Pura Ki PuliyaMorena 476001Madhya Pradesh",
+      "CountryName": "India",
+      "CountryCode": "in",
+      "CityName": "Gwalior"
+    }
+  ]
+}
