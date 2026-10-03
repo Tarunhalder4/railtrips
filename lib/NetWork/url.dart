@@ -1,10 +1,4 @@
 class Url {
-// static final String _base_url = "https://services.go2trip.in/api/";
-// static final String _base_url = "https://flights.xixtrips.com/api/";  /////////////// testing Api base Url
-// static final String _base_url = "https://tripelco.com/api/";  /////////////// testing Api base Url
-// static final String _base_url = "https://flight.pementm.com/api/"; ///////////////live Api base Url
-// static final String _base_url = "https://flight.go2trip.in/api/"; ///////////////live Api base Url
-
   static final String _base_url = "https://travelapi.makeontrips.com/api/";  /////////////// testing Api base Url
 
   static final String _flight_base_url = _base_url;
@@ -12,7 +6,7 @@ class Url {
   static final String _hotel_base_url = "${_base_url}v2/Hotel/";
   static final String train_base_url = "https://railapi.railtips.com";
 
-  // static final String _pg_base_url = "https://flight.go2trip.in/api/";
+  ///////////////  for PG list
   static final String _pg_base_url = "https://flights.xixtrips.com/api/";
 
   // B2c for mobile Customer API base url
@@ -20,7 +14,6 @@ class Url {
 
   // web Customer API base url
   static final String _web_user_account_base_url = "https://appservices.go2trip.in/api/";
-
 
   // flight API endpoints start
   static String flightTokenUrl = "${_flight_base_url}Auth/login";
