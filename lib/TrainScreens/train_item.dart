@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:makeyourtripapp/Model/TrainModel/train_station.dart';
 import 'package:makeyourtripapp/TrainScreens/demo_data.dart';
 import '../Constants/colors.dart';
@@ -11,6 +10,7 @@ class TrainSearchItemScreen extends StatelessWidget {
   final Rx<TrainStation> selectedStationTo = TrainStation(code: "DLI", name: "Delhi").obs;
 
   final Rx<TrainStation> selectedStationFrom = TrainStation(code: "DLI", name: "Delhi").obs;
+  RxInt selectedIndex = 0.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +60,57 @@ class TrainSearchItemScreen extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
+            Container(
+              width: double.infinity,
+              height: 2,
+              color: Colors.grey,
+            ),
+            SizedBox(
+              height: 50,
+              child: Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Transform.rotate(
+                      angle: 4.7124,
+                      child: const Text("Oct"),
+                    ),
+                  ),
+                  Container(
+                    width: 2,
+                    height: 50,
+                    color: Colors.grey,
+                  ),
+                  Expanded(
+                    child: SizedBox(
+                      height: 47,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: DemoData.dates.length,
+                        itemBuilder: (context, index) {
+                          final date = DemoData.dates[index];
+                          return GestureDetector(
+                              onTap: () {
+                                selectedIndex.value = index;
+                              },
+                              child: Obx(
+                                () => buildDateCard(
+                                  date,
+                                  selectedIndex.value == index,
+                                ),
+                              ));
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              width: double.infinity,
+              height: 2,
+              color: Colors.grey,
             ),
             Expanded(
               child: ListView.builder(
@@ -374,8 +425,13 @@ class TrainSearchItemScreen extends StatelessWidget {
 
     return Column(
       children: [
-        Text(item.delay, style: TextStyle(fontSize: 10, color: Colors.grey),),
-        SizedBox(height: 4,),
+        Text(
+          item.delay,
+          style: TextStyle(fontSize: 10, color: Colors.grey),
+        ),
+        SizedBox(
+          height: 4,
+        ),
         Container(
           width: 145,
           padding: const EdgeInsets.all(10),
@@ -387,7 +443,7 @@ class TrainSearchItemScreen extends StatelessWidget {
             ),
             gradient: LinearGradient(
               begin: Alignment.topCenter,
-              end:  Alignment.bottomCenter,
+              end: Alignment.bottomCenter,
               colors: [
                 Colors.white70,
                 Colors.orange.shade50,
@@ -463,6 +519,51 @@ class TrainSearchItemScreen extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget buildDateCard(String date, bool isSelected) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, right: 8),
+      child: SizedBox(
+        width: 80,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(
+              date,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: isSelected ? Colors.blue : Colors.black,
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.circle,
+                  color: Colors.orange,
+                  size: 14,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  "Few",
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: isSelected ? Colors.blue : Colors.black,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Container(
+              height: 6,
+              width: 80,
+              color: isSelected ? Colors.blue : Colors.transparent,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
