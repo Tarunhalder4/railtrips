@@ -1,25 +1,17 @@
 class Url {
-// static final String _base_url = "https://services.go2trip.in/api/";
-// static final String _base_url = "https://flights.xixtrips.com/api/";  /////////////// testing Api base Url
-// static final String _base_url = "https://tripelco.com/api/";  /////////////// testing Api base Url
-// static final String _base_url = "https://flight.pementm.com/api/"; ///////////////live Api base Url
-// static final String _base_url = "https://flight.go2trip.in/api/"; ///////////////live Api base Url
-
-  static final String _base_url = "https://travelapi.makeontrips.com/api/";  /////////////// testing Api base Url
+  static final String _base_url = "https://travelapi.tripelco.com/api/"; /////////////// testing Api base Url
 
   static final String _flight_base_url = _base_url;
   static final String _bus_base_url = _base_url;
   static final String _hotel_base_url = "${_base_url}v2/Hotel/";
 
-  // static final String _pg_base_url = "https://flight.go2trip.in/api/";
-  static final String _pg_base_url = "https://flights.xixtrips.com/api/";
+  static final String _pg_base_url = "https://travelapi.tripelco.com/api/";
 
   // B2c for mobile Customer API base url
-  static final String _b2c_user_account_base_url = "https://flights.xixtrips.com/api/";
+  static final String _b2c_user_account_base_url = "https://travelapi.tripelco.com/api/";
 
   // web Customer API base url
   static final String _web_user_account_base_url = "https://appservices.go2trip.in/api/";
-
 
   // flight API endpoints start
   static String flightTokenUrl = "${_flight_base_url}Auth/login";
@@ -34,6 +26,7 @@ class Url {
   static String bookingDetails = "${_flight_base_url}Booking/Details";
   static String cancelTicket = "${_flight_base_url}Flight/CancelTicket";
   static String cancellationCharges = "${_flight_base_url}Flight/CancellationReissueCharges";
+
   // flight API endpoints end
 
   // Bus API endpoints start
@@ -44,8 +37,10 @@ class Url {
   static String bus_hold_seat = "${_bus_base_url}Bus/HoldSeat";
   static String bus_book_ticket = "${_bus_base_url}Bus/BookTicket";
   static String bus_bookingReport = "${_bus_base_url}Booking/Report";
+
   //static String bus_cancel_ticket = "${_flight_base_url}Bus/CancelTicket";
   static String bus_cancel_ticket = "${_bus_base_url}Flight/CancelTicket";
+
   // Bus API endpoints end
 
   // hotel API endpoints start
@@ -59,6 +54,7 @@ class Url {
   static String hotelBookingDetails = "${_hotel_base_url}GetBookingDetails";
   static String hotelCancelBooking = "${_hotel_base_url}CancelBooking";
   static String hotel_list = "${_hotel_base_url}HotelList";
+
   // hotel API endpoints end
 
   // web Customer API endpoints start
@@ -67,6 +63,7 @@ class Url {
   static String verifyOTP = "${_web_user_account_base_url}User/CustomerVerifyOTP";
   static String customerProfileById = "${_web_user_account_base_url}User/CustomerProfileById/";
   static String updateCustomerProfile = "${_web_user_account_base_url}User/UpdateCustomerProfile";
+
   // web Customer API endpoints end
 
   // B2c for mobile Customer API endpoints start
@@ -78,10 +75,12 @@ class Url {
   static String customerUploadProfilePic = "${_b2c_user_account_base_url}Customer/upload-profile-pic";
   static String customerUpdateMobileEmail = "${_b2c_user_account_base_url}Customer/UpdateMobileEmail";
   static String customerImageBaseUrl = "${_b2c_user_account_base_url}Customer/image/";
+
   // B2c for mobile Customer API endpoints end
 
   // Razorpay API endpoints start
   static String razorpayCreateOrder = "http://192.168.1.6:5000/api/razorpay/create-order";
+
   // Razorpay API endpoints end
 
   // MainPayment Gateway API endpoints start
@@ -92,12 +91,14 @@ class Url {
   static String transactions = "${_pg_base_url}Payment/Transactions";
   static String refundPayment = "${_pg_base_url}Payment/Refund";
   static String refundStatus = "${_pg_base_url}Payment/RefundStatus";
+
   // MainPayment Gateway API endpoints end
-  
+
   // Legacy Vegaah APIs (keeping for backward compatibility) start
   static final String _vegaah_base_url = "https://wsapi.tourquest.travel/api/";
   static String vegaahPayRequest = "${_vegaah_base_url}PgMasterApi/VegaahPayRequest";
   static String vegaahStatus = "${_vegaah_base_url}PgMasterApi/VegaahStatus";
+
   // Legacy Vegaah APIs (keeping for backward compatibility) end
 
   // phonePay Gateway API endpoints start
@@ -106,18 +107,20 @@ class Url {
   static String phonePayGetStatus = "${_b2c_user_account_base_url}payment/SDKOrderStatus";
   static String phonePayRefundInitiate = "${_b2c_user_account_base_url}payment/SDKRefundInitiate";
   static String phonePayRefundStatus = "${_b2c_user_account_base_url}payment/SDKRefundStatus";
+
   // phonePay Gateway API endpoints start
 
   // EDSPL Payment APIs endPoints start
   static final String _edspl_base_url = "https://payment.edspltravels.com/api/";
   static String idfcFirstBankUPIIntent = "${_edspl_base_url}PgMasterApi/IdfcFirstBankUPIIntent";
+
   // EDSPL Payment APIs endPoints end
 
   /////// token generate credentials start
   static final String user_name = "Tech";
   static final String password = "Tech8878";
+
   /////// token generate credentials end
 
   static int user_account_token_expiry_duration = 20 * 60 * 1000; // 20 min.
-
 }

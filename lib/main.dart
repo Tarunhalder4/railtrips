@@ -15,6 +15,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await utills.checkAndSaveFlightToken();
 
+  SharedPref.loadAgentId();
+
   // Initialize controllers early
   Get.put(DataSourceController(), permanent: true);
   // UserProfileDataController will automatically load data from SharedPref in onInit()
