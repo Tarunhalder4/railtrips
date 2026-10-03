@@ -15,12 +15,11 @@ class SharedPref {
   static String AGENT_ID_KEY = "agent_id";
   static String USER_PROFILE = "user_profile";
   static String RESPONSE_TYPE = "3";
-  static String HOTEL_AGENT_ID =  SharedPref.agentId;   /////////// gototrip
+  static String HOTEL_AGENT_ID = SharedPref.agentId; /////////// gototrip
 
   static String _agentId = "";
 
-  static String get agentId =>
-      _agentId.isNotEmpty ? _agentId : "MAK101";
+  static String get agentId => _agentId.isNotEmpty ? _agentId : "";
 
   static Future<void> saveAgentId(String id) async {
     _agentId = id;

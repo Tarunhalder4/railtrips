@@ -14,12 +14,12 @@ class EmailPhoneVerifyScreen extends StatefulWidget {
 }
 
 class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
-  final TextEditingController _mobileController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
   final TextEditingController _otpController = TextEditingController();
   final NavigationController navigationController =
   Get.find<NavigationController>();
 
-  final RxString _mobileError = "".obs;
+  final RxString _emailError = "".obs;
   final RxString _otpError = "".obs;
 
   final RxBool _isLoading = false.obs;
@@ -27,21 +27,36 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
 
   @override
   void dispose() {
-    _mobileController.dispose();
+    _emailController.dispose();
     _otpController.dispose();
     super.dispose();
   }
 
-  bool _validateMobile(String mobile) {
-    if (mobile.isEmpty) {
-      _mobileError.value = "Mobile number is required";
+  // bool _validateMobile(String mobile) {
+  //   if (mobile.isEmpty) {
+  //     _mobileError.value = "Mobile number is required";
+  //     return false;
+  //   }
+  //   if (mobile.length != 10) {
+  //     _mobileError.value = "Please enter a valid 10-digit mobile number";
+  //     return false;
+  //   }
+  //   _mobileError.value = "";
+  //   return true;
+  // }
+
+  bool _validateEmail(String email) {
+    if (email.isEmpty) {
+      _emailError.value = "Email is required";
       return false;
     }
-    if (mobile.length != 10) {
-      _mobileError.value = "Please enter a valid 10-digit mobile number";
+
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      _emailError.value = "Please enter a valid email address";
       return false;
     }
-    _mobileError.value = "";
+
+    _emailError.value = "";
     return true;
   }
 
@@ -59,28 +74,24 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
   }
 
   Future<void> _generateOTP() async {
-    final mobile = _mobileController.text.trim();
+    final email = _emailController.text.trim();
 
     // Validate mobile field
-    bool isMobileValid = _validateMobile(mobile);
+    bool isEmailValid = _validateEmail(email);
 
-    if (!isMobileValid) {
+    if (!isEmailValid) {
       return;
     }
 
-    setState(() {
-      _isLoading.value = true;
-    });
+    _isLoading.value = true;
 
     try {
       final response = await B2cUserAccountApi.generateOTP(
-        mobile: mobile,
-        email: "", // Empty string as email is not required
+        mobile: "",
+        email: email, // Empty string as email is not required
       );
 
-      setState(() {
-        _isLoading.value = false;
-      });
+      _isLoading.value = false;
 
       if (response["success"] == true) {
         Get.snackbar(
@@ -91,9 +102,9 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
           colorText: Colors.white,
           duration: const Duration(seconds: 3),
         );
-        setState(() {
-          _isOTPGenerated.value = true;
-        });
+        //setState(() {
+        _isOTPGenerated.value = true;
+        // });
       } else {
         Get.snackbar(
           'Error',
@@ -105,9 +116,7 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
         );
       }
     } catch (e) {
-      setState(() {
-        _isLoading.value = false;
-      });
+      _isLoading.value = false;
       Get.snackbar(
         'Error',
         e.toString().replaceAll("Exception: ", ""),
@@ -120,7 +129,7 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
   }
 
   Future<void> _verifyOTP() async {
-    final mobile = _mobileController.text.trim();
+    final email = _emailController.text.trim();
     final otp = _otpController.text.trim();
 
     // Validate OTP
@@ -128,29 +137,25 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
       return;
     }
 
-    setState(() {
-      _isLoading.value = true;
-    });
+    _isLoading.value = true;
 
     try {
       final response = await B2cUserAccountApi.verifyOTP(
-        mobile: mobile,
-        email: "", // Empty string as email is not required
+        mobile: "",
+        email: email, // Empty string as email is not required
         mobileOTP: otp,
         emailOTP: otp, // Use same OTP for email field
       );
 
-      setState(() {
-        _isLoading.value = false;
-      });
+      _isLoading.value = false;
 
       if (response["success"] == true) {
         // Call CreateOrGet Customer API after successful OTP verification
         try {
           final createOrGetResponse = await B2cUserAccountApi.createOrGetCustomer(
             agentId: SharedPref.agentId,
-            mobile: mobile,
-            email: "", // Empty string as email is not required
+            mobile: "",
+            email: email, // Empty string as email is not required
             name: "Guest",
           );
 
@@ -158,23 +163,22 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
             // Save customer ID for later use
             String customerId = createOrGetResponse["customerId"].toString();
             await SharedPref.saveDataInString("customer_id", customerId);
-            
+
             // Fetch customer profile and update controller
             try {
               // Get customer profile model
               final profileModel = await B2cUserAccountApi.getCustomerProfile(customerId);
-              
+
               // Convert model to Map for controller and SharedPref
               final profileResponse = profileModel.toJson();
-              
+
               // Update UserProfileDataController
-              final UserProfileDataController userProfileController =
-                  Get.find<UserProfileDataController>();
+              final UserProfileDataController userProfileController = Get.find<UserProfileDataController>();
               userProfileController.updateFromResponse(profileResponse);
-              
+
               // Save user data to SharedPref
               await SharedPref.saveUserData(profileResponse);
-              
+
               // Show success message
               Get.snackbar(
                 'Success',
@@ -185,11 +189,12 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
                 duration: const Duration(seconds: 1),
               );
 
+              print("tarun get back1");
               // Wait a moment for snackbar to show, then go back
               await Future.delayed(const Duration(milliseconds: 500));
               // Go back to previous screen, closing any overlays
-              //Get.back(closeOverlays: true);
-              // navigationController.pageIndex.value = 0;
+              Get.back(closeOverlays: true);
+              print("tarun get back2");
             } catch (e) {
               // Even if profile fetch fails, still go back
               // The profile will be loaded when user opens My Account
@@ -236,9 +241,7 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
         );
       }
     } catch (e) {
-      setState(() {
-        _isLoading.value = false;
-      });
+      _isLoading.value = false;
       Get.snackbar(
         'Error',
         e.toString().replaceAll("Exception: ", ""),
@@ -254,137 +257,145 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Phone Verification"),
-        // backgroundColor: Theme.of(context).primaryColor,
-        // foregroundColor: Theme.of(context).colorScheme.onPrimary,
+        title: const Text("Email Verification"),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
       ),
       body: Obx(() => SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SizedBox(height: 20),
-            
-            // Mobile Number Field
-            const Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                "Mobile Number",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _mobileController,
-              keyboardType: TextInputType.number,
-              maxLength: 10,
-              enabled: !_isOTPGenerated.value,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                const SizedBox(height: 20),
+                // Mobile Number Field
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    "Entry Email Address",
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  ),
                 ),
-                hintText: "Enter mobile number",
-                errorText: _mobileError.value.isNotEmpty
-                    ? _mobileError.value
-                    : null,
-                counterText: "",
-              ),
-            ),
-            const SizedBox(height: 30),
 
-            // Generate OTP Button (shown only when OTP is not generated)
-            if (!_isOTPGenerated.value) ...[
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).primaryColor,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  //maxLength: 10,
+                  enabled: !_isOTPGenerated.value,
+                  // inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    disabledBackgroundColor: Theme.of(context).colorScheme.onPrimary,
+                    hintText: "Enter Email number",
+                    errorText: _emailError.value.isNotEmpty ? _emailError.value : null,
+                    counterText: "",
                   ),
-                  onPressed: _isLoading.value ? null : _generateOTP,
-                  child: _isLoading.value
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                           // valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                          ),
-                        )
-                      : Text(
-                          "Generate OTP",
-                          style: TextStyle(fontSize: 18, color: Theme.of(context).colorScheme.onPrimary),
+                ),
+                const SizedBox(height: 30),
+
+                // Generate OTP Button (shown only when OTP is not generated)
+                if (!_isOTPGenerated.value) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Theme.of(context).primaryColor,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
                         ),
-                ),
-              ),
-            ],
-
-            // OTP Field (shown only after OTP is generated)
-            if (_isOTPGenerated.value) ...[
-              const SizedBox(height: 10),
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  "Enter OTP",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-                ),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _otpController,
-                keyboardType: TextInputType.number,
-                maxLength: 6,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  hintText: "Enter OTP",
-                  errorText: _otpError.value.isNotEmpty
-                      ? _otpError.value
-                      : null,
-                  counterText: "",
-                ),
-              ),
-              const SizedBox(height: 30),
-
-              // Verify OTP Button
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).primaryColor,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
+                        disabledBackgroundColor: Theme.of(context).colorScheme.onPrimary,
+                      ),
+                      onPressed: _isLoading.value ? null : _generateOTP,
+                      child: _isLoading.value
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              ),
+                            )
+                          : Text(
+                              "Generate OTP",
+                              style: TextStyle(fontSize: 18, color: Theme.of(context).colorScheme.onPrimary),
+                            ),
                     ),
-                    disabledBackgroundColor: Colors.grey,
                   ),
-                  onPressed: _isLoading.value ? null : _verifyOTP,
-                  child: _isLoading.value
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                          ),
-                        )
-                      : const Text(
-                          "Verify OTP",
-                          style: TextStyle(fontSize: 18, color: Colors.white),
+                ],
+
+                // OTP Field (shown only after OTP is generated)
+                if (_isOTPGenerated.value) ...[
+                  const SizedBox(height: 10),
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "Enter OTP",
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: _otpController,
+                    keyboardType: TextInputType.number,
+                    maxLength: 6,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      hintText: "Enter OTP",
+                      errorText: _otpError.value.isNotEmpty ? _otpError.value : null,
+                      counterText: "",
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+
+                  // Verify OTP Button
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Theme.of(context).primaryColor,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
                         ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      )),
+                        disabledBackgroundColor: Colors.grey,
+                      ),
+                      onPressed: _isLoading.value ? null : _verifyOTP,
+                      child: _isLoading.value
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              ),
+                            )
+                          : const Text(
+                              "Verify OTP",
+                              style: TextStyle(fontSize: 18, color: Colors.white),
+                            ),
+                    ),
+                  ),
+                ],
+
+                const SizedBox(height: 50),
+
+                if (_isLoading.value)
+                  SizedBox(
+                    height: 40,
+                    width: 40,
+                    child: CircularProgressIndicator(
+                      color: Colors.blue,
+                      backgroundColor: Colors.grey.shade300,
+                      strokeWidth: 5,
+                    ),
+                  ),
+              ],
+            ),
+          )),
     );
   }
 }

@@ -8,10 +8,13 @@ import 'Screens/NavigationSCreen/navigation_screen.dart';
 import 'Controller/data_source_controller.dart';
 import 'Controller/FlightController/user_profile_data_controller.dart';
 import 'Screens/Utills/UtillsFunction/utills.dart' as utills;
+import 'Utils/shared_pref.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await utills.checkAndSaveFlightToken();
+
+  SharedPref.loadAgentId();
 
   // Initialize controllers early
   Get.put(DataSourceController(), permanent: true);

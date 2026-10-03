@@ -126,6 +126,7 @@ class Url {
   // EDSPL Payment APIs endPoints start
   static final String _edspl_base_url = "https://payment.edspltravels.com/api/";
   static String idfcFirstBankUPIIntent = "${_edspl_base_url}PgMasterApi/IdfcFirstBankUPIIntent";
+
   // EDSPL Payment APIs endPoints end
 
   /////// token generate credentials start
