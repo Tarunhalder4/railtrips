@@ -1,16 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:makeyourtripapp/Model/TrainModel/train_search_response.dart';
 import 'package:makeyourtripapp/Model/TrainModel/train_station.dart';
 import 'package:makeyourtripapp/TrainScreens/demo_data.dart';
 import '../Constants/colors.dart';
+import '../Model/TrainModel/add_passenger_bottom_sheet.dart';
+import '../NetWork/ApiCalling/train_api.dart';
 
-class TrainSearchItemScreen extends StatelessWidget {
-  TrainSearchItemScreen({super.key});
 
-  final Rx<TrainStation> selectedStationTo = TrainStation(code: "DLI", name: "Delhi").obs;
+class TrainSearchResultScreen extends StatefulWidget {
+  String from = "";
+  String to = "";
+  String date = "";
+  late Rx<TrainData> trains;
+  RxBool isLoading = true.obs;
 
-  final Rx<TrainStation> selectedStationFrom = TrainStation(code: "DLI", name: "Delhi").obs;
+
+  TrainSearchResultScreen({super.key,
+    required this.from,
+    required this.to,
+    required this.date,});
+
+  @override
+  State<TrainSearchResultScreen> createState() => _TrainSearchResultScreenState();
+}
+
+class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
+
+  final RxList<TrainData> trainList = <TrainData>[].obs;
   RxInt selectedIndex = 0.obs;
+
+  @override
+  void initState() {
+    super.initState();
+    searchTrain();
+  }
+
+  Future<void> searchTrain() async {
+    try {
+      widget.isLoading.value = true;
+      final response = await TrainApi.searchTrain(
+        widget.from,
+        widget.to,
+        widget.date,
+      );
+
+      trainList.value = response.trains
+          .map((train) => TrainData.fromApi(train))
+          .toList();
+      widget.isLoading.value = false;
+    } catch (e) {
+      print("Train search error: $e");
+      widget.isLoading.value = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +138,7 @@ class TrainSearchItemScreen extends StatelessWidget {
                                 selectedIndex.value = index;
                               },
                               child: Obx(
-                                () => buildDateCard(
+                                    () => buildDateCard(
                                   date,
                                   selectedIndex.value == index,
                                 ),
@@ -112,16 +155,30 @@ class TrainSearchItemScreen extends StatelessWidget {
               height: 2,
               color: Colors.grey,
             ),
-            Expanded(
-              child: ListView.builder(
-                padding: const EdgeInsets.only(top: 8),
-                itemCount: DemoData.trains.length,
-                itemBuilder: (context, index) {
-                  final train = DemoData.trains[index];
 
+            Obx(() {
+              if (widget.isLoading.value) {
+                return const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: CircularProgressIndicator(),
+                );
+              }
+              return const SizedBox.shrink();
+            }),
+
+            Expanded(
+              child:
+
+              Obx(() =>  ListView.builder(
+                padding: const EdgeInsets.only(top: 8),
+                itemCount: trainList.length,
+                itemBuilder: (context, index) {
+                  final train = trainList[index];
                   return buildTrainCard(train);
                 },
-              ),
+              ),)
+
+
             ),
           ],
         ));
@@ -274,7 +331,7 @@ class TrainSearchItemScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 3),
                                 Text(
-                                  train.departureStation,
+                                  train.originCode,
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.grey.shade600,
@@ -308,6 +365,7 @@ class TrainSearchItemScreen extends StatelessWidget {
                                             color: Colors.grey.shade400,
                                           ),
                                         ),
+                                        const SizedBox(width: 4),
                                         Text(
                                           train.duration,
                                           style: TextStyle(
@@ -315,6 +373,7 @@ class TrainSearchItemScreen extends StatelessWidget {
                                             color: Colors.grey.shade600,
                                           ),
                                         ),
+                                        const SizedBox(width: 4),
                                         Expanded(
                                           child: Container(
                                             height: 1.5,
@@ -349,7 +408,7 @@ class TrainSearchItemScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 3),
                                 Text(
-                                  train.arrivalStation,
+                                  train.destinationCode,
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.grey.shade600,
@@ -396,14 +455,13 @@ class TrainSearchItemScreen extends StatelessWidget {
                 // ------------------------------------------------
 
                 SizedBox(
-                  height: 115,
+                  height: 90,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: train.classes.length,
                     separatorBuilder: (_, __) => const SizedBox(width: 10),
                     itemBuilder: (context, index) {
                       final item = train.classes[index];
-
                       return buildTrainClassCard(
                         item: item,
                       );
@@ -433,7 +491,7 @@ class TrainSearchItemScreen extends StatelessWidget {
           height: 4,
         ),
         Container(
-          width: 145,
+          width: 160,
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: Colors.white,
@@ -457,10 +515,10 @@ class TrainSearchItemScreen extends StatelessWidget {
               ),
             ],
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Row(
+              Column(
                 children: [
                   Text(
                     item.seatClass,
@@ -470,51 +528,90 @@ class TrainSearchItemScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: item.type == "Tatkal" ? Colors.orange.shade50 : Colors.blue.shade50,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    child: Text(
-                      item.type,
-                      style: TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.w600,
-                        color: item.type == "Tatkal" ? Colors.orange.shade800 : Colors.blue.shade800,
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
+
                   Text(
-                    item.price,
+                    "₹${item.price}",
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+
+                  // Container(
+                  //   padding: const EdgeInsets.symmetric(
+                  //     horizontal: 6,
+                  //     vertical: 3,
+                  //   ),
+                  //   decoration: BoxDecoration(
+                  //     color: item.type == "Tatkal" ? Colors.orange.shade50 : Colors.blue.shade50,
+                  //     borderRadius: BorderRadius.circular(5),
+                  //   ),
+                  //   child: Text(
+                  //     item.type,
+                  //     style: TextStyle(
+                  //       fontSize: 9,
+                  //       fontWeight: FontWeight.w600,
+                  //       color: item.type == "Tatkal" ? Colors.orange.shade800 : Colors.blue.shade800,
+                  //     ),
+                  //   ),
+                  // ),
+                  // const Spacer(),
+                  // Text(
+                  // "₹${item.price}",
+                  //   style: const TextStyle(
+                  //     fontSize: 14,
+                  //     fontWeight: FontWeight.bold,
+                  //   ),
+                  // ),
+                  //
+                  // ElevatedButton(onPressed:(){
+                  // }, child:Text("Book"))
+
                 ],
               ),
-              const SizedBox(height: 8),
-              Text(
-                item.waiting,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                item.chance,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: isConfirmed ? Colors.green.shade700 : Colors.grey.shade600,
-                  fontWeight: isConfirmed ? FontWeight.w600 : FontWeight.normal,
-                ),
-              ),
+
+              Spacer(),
+              SizedBox(
+                height: 30,
+                width: 80,
+                child:  ElevatedButton(onPressed:() {
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    backgroundColor: Colors.transparent,
+                    builder: (context) {
+                      return const AddPassengerBottomSheet();
+                    },
+                  );
+                }, child:Text("Book",style: TextStyle(fontSize: 12),)),
+              )
+
+//              const SizedBox(height: 8),
+
+              // Row(children: [
+              //   Column(
+              //     children: [
+              //       Text(
+              //         item.waiting,
+              //         style: const TextStyle(
+              //           fontSize: 13,
+              //           fontWeight: FontWeight.w600,
+              //         ),
+              //       ),
+              //       const SizedBox(height: 3),
+              //       Text(
+              //         item.chance,
+              //         style: TextStyle(
+              //           fontSize: 11,
+              //           color: isConfirmed ? Colors.green.shade700 : Colors.grey.shade600,
+              //           fontWeight: isConfirmed ? FontWeight.w600 : FontWeight.normal,
+              //         ),
+              //       ),
+              //     ],
+              //   ),
+              //
+              // ],)
+
             ],
           ),
         ),
