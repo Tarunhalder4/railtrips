@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SharedPref {
   static String USER_TOKEN = "user_token";
   static String TRAIN_TOKEN = "tarin_token";
+  static String TRAIN_AUTH_TOKEN = "tarin_auth_token";
   static String USER_TOKEN_TIME = "user_token_time";
   static String TRAIN_TOKEN_TIME = "train_token_time";
   static String FLIGHT_TOKEN = "flight_token";

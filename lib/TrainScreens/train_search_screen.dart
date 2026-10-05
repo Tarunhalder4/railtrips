@@ -7,6 +7,7 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:makeyourtripapp/Model/TrainModel/train_station.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
 import 'package:makeyourtripapp/TrainScreens/search_station_screen.dart';
+import 'package:makeyourtripapp/TrainScreens/tarun_test_screen.dart';
 import 'package:makeyourtripapp/TrainScreens/train_item.dart';
 import '../Constants/colors.dart';
 import '../FlightScreens/flight_search_screen2.dart';
@@ -85,17 +86,19 @@ class TrainSearchScreen extends StatelessWidget {
               GradientButton(
                 onPressed: () => {
                   Get.to(TrainSearchItemScreen())
-                  //TrainApi.getStation("DEL")
                 }
-
-                //     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                //   content: const Text("Coming Soon"),
-                //   backgroundColor: Colors.green,
-                //   duration: const Duration(seconds: 1),
-                //   behavior: SnackBarBehavior.floating,
-                // ))
                 ,
                 text: "SEARCH",
+              ),
+
+              SizedBox(height: 20,),
+
+              GradientButton(
+                onPressed: () => {
+                  Get.to( TrainTestScreen())
+                }
+                ,
+                text: "Train Test Screen",
               ),
             ],
           ),
