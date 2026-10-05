@@ -56,7 +56,14 @@ class Url {
   // hotel API endpoints end
 
   // train Api
-  static String station = "$train_base_url/api/stations";
+  static String trainStation = "$train_base_url/api/stations";
+  static String trainSearchResponse = "$train_base_url/api/trains";
+
+
+  static String trainLoginOrSignup = "$train_base_url/api/loginorsignup";
+  static String trainVerifyOtp = "$train_base_url/api/verifyotp";
+  static String trainCustomersBookings = "$train_base_url/api/customers/bookings";
+  static String trainCustomersPayments = "$train_base_url/api/customers/payments";
 
   // web Customer API endpoints start
   static String userAccountTokenUrl = "${_web_user_account_base_url}Login";

@@ -1,12 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
-
 import 'package:http/http.dart' as http;
 import 'package:makeyourtripapp/Model/TrainModel/train_station.dart';
-
-import '../../Model/ResponseModel/pnr_details_model.dart';
 import '../../Model/ResponseModel/token_response.dart';
+import '../../Model/TrainModel/get_tarin_payment_response.dart';
+import '../../Model/TrainModel/get_train_booking_response.dart';
+import '../../Model/TrainModel/login_or_signup_response.dart';
+import '../../Model/TrainModel/otp_verify_response.dart';
+import '../../Model/TrainModel/train_rout_response.dart';
+import '../../Model/TrainModel/train_search_response.dart';
 import '../../Screens/Utills/UtillsFunction/utills.dart';
 import '../../Utils/shared_pref.dart';
 import '../app_exception.dart';
@@ -14,29 +18,6 @@ import '../url.dart';
 
 class TrainApi {
   ///---------------- Train API CALL ------------------
-//   static Future<List<TrainStation>> getStation(String query) async {
-//
-//     //checkAndSaveFlightToken();
-//     checkAndSaveUserAccountToken();
-//     List<TrainStation> responseJson;
-//     try {
-//       final baseUri = Uri.parse(Url.station);
-//       final updatedPath = "${baseUri.path}/$query";
-//       final uri = baseUri.replace(path: updatedPath);
-//       String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
-//       final response = await http.get(uri, headers: {
-//         'Authorization': 'Bearer ${token.trim()}', // Add the token here
-//         'Content-Type': 'application/json', // Set the content type to JSON
-//       }).timeout(const Duration(seconds: 360));
-//       responseJson = TrainStation.fromJson(response as Map<String, dynamic>) as List<TrainStation>;
-//     } on SocketException {
-//       throw FetchDataException('No Internet Connection');
-//     }
-//     return responseJson;
-//
-// }
-
-
   static Future<TokenResponse?> getGetToken() async {
     TokenResponse? responseJson;
     try {
@@ -50,11 +31,10 @@ class TrainApi {
 
       final response = await http
           .post(uri,
-          headers: {
-            'Content-Type':
-            'application/json', // Set the content type to JSON
-          },
-          body: jsonEncode(payload))
+              headers: {
+                'Content-Type': 'application/json', // Set the content type to JSON
+              },
+              body: jsonEncode(payload))
           .timeout(const Duration(seconds: 20));
 
       print(response.body);
@@ -82,80 +62,35 @@ class TrainApi {
       case 401:
         throw UnauthorisedException(response.body.toString());
       default:
-        throw FetchDataException(
-            'Error accured while communicating with server' +
-                'with status code' +
-                response.statusCode.toString());
+        throw FetchDataException('Error accured while communicating with server' + 'with status code' + response.statusCode.toString());
     }
   }
 
-
-
-  // static Future<List<TrainStation>> getStation(String query) async {
-  //
-  //   await checkAndSaveTrainToken();
-  //
-  //   try {
-  //     final baseUri = Uri.parse(Url.station);
-  //     final updatedPath = "${baseUri.path}?q=$query";
-  //     final uri = baseUri.replace(path: updatedPath);
-  //
-  //     final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? "";
-  //
-  //     final response = await http.get(
-  //       uri,
-  //       headers: {
-  //         'Authorization': 'Bearer ${token.trim()}',
-  //         'Content-Type': 'application/json',
-  //       },
-  //     ).timeout(const Duration(seconds: 360));
-  //
-  //     if (response.statusCode == 200) {
-  //       final List<dynamic> data = jsonDecode(response.body);
-  //
-  //       return data.map((json) => TrainStation.fromJson(json)).toList();
-  //     } else {
-  //       throw FetchDataException(
-  //         'Request failed: ${response.statusCode}',
-  //       );
-  //     }
-  //   } on SocketException {
-  //     throw FetchDataException('No Internet Connection');
-  //   }
-  // }
-
-
-  static Future<List<TrainStation>> getStation(String query) async {
+  static Future<LoginOrSignupResponse> loginOrSignup(String email, String code) async {
     await checkAndSaveTrainToken();
 
     try {
-      final baseUri = Uri.parse(Url.station);
+      final baseUri = Uri.parse(Url.trainLoginOrSignup);
 
-      final uri = baseUri.replace(
-        queryParameters: {
-          'q': query.trim(),
-        },
-      );
+      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
 
-      final token =
-          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
-
-      final response = await http.get(
-        uri,
+      final response = await http.post(
+        baseUri,
+        body: jsonEncode({
+          'email': "tarunhalder9@gmail.com",
+          'name': "tarun halder",
+        }),
         headers: {
-          'Authorization': 'Bearer ${token.trim()}',
           'Accept': 'application/json',
+          'Content-Type': 'application/json',
         },
       ).timeout(
         const Duration(seconds: 30),
       );
 
       if (response.statusCode == 200) {
-        final List<dynamic> data = jsonDecode(response.body);
-
-        return data
-            .map((json) => TrainStation.fromJson(json))
-            .toList();
+        final json = jsonDecode(response.body);
+        return LoginOrSignupResponse.fromJson(json);
       } else {
         throw FetchDataException(
           'Request failed: ${response.statusCode}',
@@ -175,6 +110,310 @@ class TrainApi {
       );
     }
   }
+
+  static Future<OtpVerifyResponse> verifyOtp(String email, String code) async {
+    await checkAndSaveTrainToken();
+
+    try {
+      final baseUri = Uri.parse(Url.trainVerifyOtp);
+
+      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+
+      final response = await http.post(
+        baseUri,
+        body: jsonEncode({
+          'email': "tarunhalder9@gmail.com",
+          'code': code,
+        }),
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+      ).timeout(
+        const Duration(seconds: 30),
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        var otpVerifyResponse = OtpVerifyResponse.fromJson(json);
+        SharedPref.saveDataInString(SharedPref.TRAIN_AUTH_TOKEN, otpVerifyResponse.token ?? "");
+        return otpVerifyResponse;
+      } else {
+        throw FetchDataException(
+          'Request failed: ${response.statusCode}',
+        );
+      }
+    } on SocketException {
+      throw FetchDataException(
+        'No Internet Connection',
+      );
+    } on TimeoutException {
+      throw FetchDataException(
+        'Request timed out',
+      );
+    } on FormatException {
+      throw FetchDataException(
+        'Invalid server response',
+      );
+    }
+  }
+
+  static Future<GetTrainBookingResponse> getCustomersBookings() async {
+   // await checkAndSaveTrainToken();
+
+    try {
+      final baseUri = Uri.parse(Url.trainCustomersBookings);
+
+      final uri = baseUri.replace(
+        queryParameters: {
+          'page': '1',
+          'size': '24',
+        },
+      );
+
+      final token = await SharedPref.getDataString(SharedPref.TRAIN_AUTH_TOKEN) ?? '';
+
+      final response = await http.get(
+        uri,
+        headers: {
+          'Authorization': 'Bearer ${token.trim()}',
+          'Accept': 'application/json',
+        },
+      ).timeout(
+        const Duration(seconds: 30),
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        return GetTrainBookingResponse.fromJson(json);
+      } else {
+        throw FetchDataException(
+          'Request failed: ${response.statusCode}',
+        );
+      }
+    } on SocketException {
+      throw FetchDataException(
+        'No Internet Connection',
+      );
+    } on TimeoutException {
+      throw FetchDataException(
+        'Request timed out',
+      );
+    } on FormatException {
+      throw FetchDataException(
+        'Invalid server response',
+      );
+    }
+  }
+
+  static Future<GetTrainPaymentResponse> customersPayments() async {
+    //await checkAndSaveTrainToken();
+
+    try {
+      final baseUri = Uri.parse(Url.trainCustomersPayments);
+
+      final uri = baseUri.replace(
+        queryParameters: {
+          'page': '1',
+          'size': '24',
+        },
+      );
+
+      final token = await SharedPref.getDataString(SharedPref.TRAIN_AUTH_TOKEN) ?? '';
+
+      final response = await http.get(
+        uri,
+        headers: {
+          'Authorization': 'Bearer ${token.trim()}',
+          'Accept': 'application/json',
+        },
+      ).timeout(
+        const Duration(seconds: 30),
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        return GetTrainPaymentResponse.fromJson(json);
+      } else {
+        throw FetchDataException(
+          'Request failed: ${response.statusCode}',
+        );
+      }
+    } on SocketException {
+      throw FetchDataException(
+        'No Internet Connection',
+      );
+    } on TimeoutException {
+      throw FetchDataException(
+        'Request timed out',
+      );
+    } on FormatException {
+      throw FetchDataException(
+        'Invalid server response',
+      );
+    }
+  }
+
+  static Future<List<TrainStation>> getStation(String query) async {
+    await checkAndSaveTrainToken();
+
+    try {
+      final baseUri = Uri.parse(Url.trainStation);
+
+      final uri = baseUri.replace(
+        queryParameters: {
+          'q': query.trim(),
+        },
+      );
+
+      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+
+      final response = await http.get(
+        uri,
+        headers: {
+          'Authorization': 'Bearer ${token.trim()}',
+          'Accept': 'application/json',
+        },
+      ).timeout(
+        const Duration(seconds: 30),
+      );
+
+      if (response.statusCode == 200) {
+        final List<dynamic> data = jsonDecode(response.body);
+
+        return data.map((json) => TrainStation.fromJson(json)).toList();
+      } else {
+        throw FetchDataException(
+          'Request failed: ${response.statusCode}',
+        );
+      }
+    } on SocketException {
+      throw FetchDataException(
+        'No Internet Connection',
+      );
+    } on TimeoutException {
+      throw FetchDataException(
+        'Request timed out',
+      );
+    } on FormatException {
+      throw FetchDataException(
+        'Invalid server response',
+      );
+    }
+  }
+
+  static Future<TrainSearchResponse> searchTrain(
+      String from,
+      String to,
+      String date,
+      ) async {
+    await checkAndSaveTrainToken();
+
+    try {
+      final baseUri = Uri.parse(
+        '${Url.trainSearchResponse}/${from.trim()}/${to.trim()}',
+      );
+
+      final uri = baseUri.replace(
+        queryParameters: {
+          'date': date,
+        },
+      );
+
+      final token =
+          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+
+      final response = await http.get(
+        uri,
+        headers: {
+          'Authorization': 'Bearer ${token.trim()}',
+          'Accept': 'application/json',
+        },
+      ).timeout(
+        const Duration(seconds: 30),
+      );
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+
+        return TrainSearchResponse.fromJson(data);
+      } else {
+        throw FetchDataException(
+          'Request failed: ${response.statusCode}',
+        );
+      }
+    } on SocketException {
+      throw FetchDataException(
+        'No Internet Connection',
+      );
+    } on TimeoutException {
+      throw FetchDataException(
+        'Request timed out',
+      );
+    } on FormatException {
+      throw FetchDataException(
+        'Invalid server response',
+      );
+    }
+  }
+
+  static Future<TrainRouteResponse> searchTrainRoute(
+      String from,
+      String to,
+      String number,
+      ) async {
+    await checkAndSaveTrainToken();
+
+    try {
+      final baseUri = Uri.parse(
+        '${Url.trainSearchResponse}/${number.trim()}/route',
+      );
+
+      final uri = baseUri.replace(
+        queryParameters: {
+          'from': from.trim(),
+          'to': to.trim(),
+        },
+      );
+
+      final token =
+          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+
+      final response = await http.get(
+        uri,
+        headers: {
+          'Authorization': 'Bearer ${token.trim()}',
+          'Accept': 'application/json',
+        },
+      ).timeout(
+        const Duration(seconds: 30),
+      );
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+
+        return TrainRouteResponse.fromJson(data);
+      } else {
+        throw FetchDataException(
+          'Request failed: ${response.statusCode}',
+        );
+      }
+    } on SocketException {
+      throw FetchDataException(
+        'No Internet Connection',
+      );
+    } on TimeoutException {
+      throw FetchDataException(
+        'Request timed out',
+      );
+    } on FormatException {
+      throw FetchDataException(
+        'Invalid server response',
+      );
+    }
+  }
+
+
 
 
 }
