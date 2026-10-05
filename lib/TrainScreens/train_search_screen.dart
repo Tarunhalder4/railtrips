@@ -8,7 +8,7 @@ import 'package:makeyourtripapp/Model/TrainModel/train_station.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
 import 'package:makeyourtripapp/TrainScreens/search_station_screen.dart';
 import 'package:makeyourtripapp/TrainScreens/tarun_test_screen.dart';
-import 'package:makeyourtripapp/TrainScreens/train_item.dart';
+import 'package:makeyourtripapp/TrainScreens/train_search_result_screen.dart';
 import '../Constants/colors.dart';
 import '../FlightScreens/flight_search_screen2.dart';
 import '../Screens/Utills/common_button_widget.dart';
@@ -85,7 +85,9 @@ class TrainSearchScreen extends StatelessWidget {
               SizedBox(height: 40),
               GradientButton(
                 onPressed: () => {
-                  Get.to(TrainSearchItemScreen())
+                  Get.to(TrainSearchResultScreen(from: "DLI", to: "GWL",date:
+                  "10/10/2026"))
+                  //"${CommonButtonWidget.selectedDate.value.day.toString()}/${CommonButtonWidget.selectedDate.value.month.toString()}/${CommonButtonWidget.selectedDate.value.year.toString()}"))
                 }
                 ,
                 text: "SEARCH",

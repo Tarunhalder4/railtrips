@@ -181,7 +181,7 @@ Future<void> checkAndSaveUserAccountToken() async {
 
 Future<void> checkAndSaveTrainToken() async {
   var currentTime = DateTime.now().millisecondsSinceEpoch;
-  var time = await SharedPref.getDataInt(SharedPref.USER_TOKEN_TIME);
+  var time = await SharedPref.getDataInt(SharedPref.TRAIN_TOKEN_TIME);
   var duration = (currentTime - (time ?? 0));
 
   if (Url.user_account_token_expiry_duration < duration) {

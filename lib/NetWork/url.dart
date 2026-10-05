@@ -56,7 +56,8 @@ class Url {
 
   // train Api
   static String trainStation = "$train_base_url/api/stations";
-  static String trainSearchResponse = "$train_base_url/api/trains";
+  static String trainSearch = "$train_base_url/api/trains";
+  static String trainBook = "$train_base_url/api/bookings";
 
 
   static String trainLoginOrSignup = "$train_base_url/api/loginorsignup";
@@ -129,6 +130,6 @@ class Url {
   /////// train token generate credentials end
 
 
-  static int user_account_token_expiry_duration = 0 * 60 * 1000; // 20 min.
+  static int user_account_token_expiry_duration = 20 * 60 * 1000; // 20 min.
 
 }
