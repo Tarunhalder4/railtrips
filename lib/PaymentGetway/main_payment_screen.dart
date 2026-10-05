@@ -134,8 +134,8 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
         }
       }
 
-      String agentId = SharedPref.agentId;
-      String pgCode = pgItem.keyName; // Use the key name as pgCode
+      String agentId =  SharedPref.agentId;
+      String pgCode = pgItem.PGCode ?? ""; // Use the key name as pgCode
       double payAmount = totalAmount; // Default amount (must be integer, not double)
       String agency = 'Technical team'; // Default agency
       String returnUrl = 'https://go2trip.in'; // Default return URL
