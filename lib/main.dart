@@ -28,9 +28,7 @@ Future<void> main() async {
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.immersiveSticky,
   );
-  SystemChrome.setPreferredOrientations(
-          [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown])
-      .then((value) => runApp(MakeYourTripApp()));
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((value) => runApp(MakeYourTripApp()));
 }
 
 class MakeYourTripApp extends StatelessWidget {
@@ -47,6 +45,25 @@ class MakeYourTripApp extends StatelessWidget {
           home: GetMaterialApp(
             debugShowCheckedModeBanner: false,
             theme: ThemeData(
+              elevatedButtonTheme: ElevatedButtonThemeData(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  elevation: 2,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 14,
+                    horizontal: 24,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+
               // Define the default brightness and colors
               // brightness: Brightness.light,
               // primaryColor: Colors.red,
@@ -56,7 +73,26 @@ class MakeYourTripApp extends StatelessWidget {
               fontFamily: 'Roboto',
             ),
 
-            darkTheme:  ThemeData(
+            darkTheme: ThemeData(
+              elevatedButtonTheme: ElevatedButtonThemeData(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  elevation: 2,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 14,
+                    horizontal: 24,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+
               // Define the default brightness and colors
               // brightness: Brightness.light,
               // primaryColor: Colors.green,
@@ -68,37 +104,37 @@ class MakeYourTripApp extends StatelessWidget {
 
             //home: kIsWeb ? WebFlightSearch() : NavigationScreen()),
 
-             home:
-             //kIsWeb
-            //     ? Builder(
-            //         builder: (context) {
-            //           // Get screen width using screenWidth(context)
-            //           final screenWidth = utills.screenWidth(context);
-            //
-            //           // Define breakpoints
-            //           const smallScreenWidth =
-            //               600; // Small screen (e.g., mobile)
-            //           const mediumScreenWidth =
-            //               1000; // Medium screen (e.g., tablet)
-            //
-            //           // Return different screens based on screen width
-            //           if (screenWidth < smallScreenWidth) {
-            //             // return MobileFlightSearch(); // Screen for small web screens
-            //             //return WebFlightSearchResult();
-            //             return UserProfileEditPageWeb();
-            //           } else if (screenWidth < mediumScreenWidth) {
-            //             //return TabFlightSearch(); // Screen for medium web screens
-            //             //return WebFlightSearchResult();
-            //             return UserProfileEditPageWeb();
-            //           } else {
-            //             // return WebFlightSearch(); // Screen for large web screens
-            //             //return WebFlightSearchResult(); // Screen for large web screens
-            //             return UserProfileEditPageWeb(); // Screen for large web screens
-            //           }
-            //         },
-            //       )
-            //     :
-            NavigationScreen(), // Non-web platform
+            home:
+                //kIsWeb
+                //     ? Builder(
+                //         builder: (context) {
+                //           // Get screen width using screenWidth(context)
+                //           final screenWidth = utills.screenWidth(context);
+                //
+                //           // Define breakpoints
+                //           const smallScreenWidth =
+                //               600; // Small screen (e.g., mobile)
+                //           const mediumScreenWidth =
+                //               1000; // Medium screen (e.g., tablet)
+                //
+                //           // Return different screens based on screen width
+                //           if (screenWidth < smallScreenWidth) {
+                //             // return MobileFlightSearch(); // Screen for small web screens
+                //             //return WebFlightSearchResult();
+                //             return UserProfileEditPageWeb();
+                //           } else if (screenWidth < mediumScreenWidth) {
+                //             //return TabFlightSearch(); // Screen for medium web screens
+                //             //return WebFlightSearchResult();
+                //             return UserProfileEditPageWeb();
+                //           } else {
+                //             // return WebFlightSearch(); // Screen for large web screens
+                //             //return WebFlightSearchResult(); // Screen for large web screens
+                //             return UserProfileEditPageWeb(); // Screen for large web screens
+                //           }
+                //         },
+                //       )
+                //     :
+                NavigationScreen(), // Non-web platform
             // :PlaneSeatLayout(rows: 30,columns:6),
             //:SeatSelectionScreen()
           ),
@@ -110,13 +146,10 @@ class MakeYourTripApp extends StatelessWidget {
 
 class MyBehavior extends ScrollBehavior {
   @override
-  Widget buildOverscrollIndicator(
-      BuildContext context, Widget child, ScrollableDetails details) {
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) {
     return child;
   }
 }
-
-
 
 // import 'package:flutter/foundation.dart';
 // import 'package:flutter/material.dart';
