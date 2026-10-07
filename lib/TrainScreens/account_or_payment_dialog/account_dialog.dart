@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:makeyourtripapp/TrainScreens/account_or_payment_dialog/payment_dialog_controller.dart';
+import 'package:makeyourtripapp/PaymentGetway/booking_type_enum.dart';
+import '../../PaymentGetway/main_payment_screen.dart';
 
 void showAccountDialog(BuildContext context) {
   final controller = Get.put(PaymentDialogController());
@@ -75,6 +78,13 @@ Widget _accountView({
       ),
 
       const SizedBox(height: 20),
+
+      Obx(() {
+        if (controller.isLoading.value) {
+          return Center(child: const CircularProgressIndicator());
+        }
+        return const SizedBox.shrink();
+      }),
 
       const Text(
         "Email",
@@ -173,7 +183,7 @@ Widget _accountView({
 
           return Center(
             child: TextButton(
-              onPressed: controller.resendCode,
+              onPressed: controller.sendCode,
               child: const Text(
                 "Send a new code",
               ),
@@ -352,6 +362,12 @@ Widget _paymentView({
                 print("Pay Now");
 
                 // Payment API
+                Navigator.of(context).pop();
+                Get.to(MainPaymentScreen(
+                  bookingRequest: "",
+                  bookingType: BookingType.Train,
+                  totalAmount: 400.0,
+                ));
               },
               child: const Text(
                 "Pay Now",

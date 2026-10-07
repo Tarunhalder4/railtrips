@@ -81,7 +81,7 @@ class UserAccountApi {
 
   static Future<Map<String, dynamic>> sendOTP(
       String loginType, String emailormobile) async {
-    await checkAndSaveUserAccountToken();
+    await checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       final Map<String, dynamic> requestBody = {
@@ -115,7 +115,7 @@ class UserAccountApi {
 
   static Future<Map<String, dynamic>> verifyOTP(
       String loginType, String emailormobile, String otp) async {
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       final Map<String, dynamic> requestBody = {
@@ -150,7 +150,7 @@ class UserAccountApi {
   }
 
   static Future<Map<String, dynamic>> customerProfile(String user_id) async {
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse("${Url.customerProfileById}$user_id");
@@ -177,7 +177,7 @@ class UserAccountApi {
       String dob,
       String nationality,
       String userImage) async {
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       Map<String, dynamic> requestBody = {

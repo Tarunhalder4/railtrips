@@ -132,7 +132,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
         }
       }
 
-      String agentId =  SharedPref.agentId;
+      String agentId = SharedPref.agentId;
       String pgCode = pgItem.keyName; // Use the key name as pgCode
       double payAmount = totalAmount; // Default amount (must be integer, not double)
       String agency = 'Technical team'; // Default agency
@@ -507,9 +507,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
             isCheckingOrderStatus = false;
           });
         }
-        final message = orderResponse['ErrorMsg']?.toString().isNotEmpty == true
-            ? orderResponse['ErrorMsg'].toString()
-            : [errorCode, detailedErrorCode].where((v) => v.isNotEmpty).join(" | ");
+        final message = orderResponse['ErrorMsg']?.toString().isNotEmpty == true ? orderResponse['ErrorMsg'].toString() : [errorCode, detailedErrorCode].where((v) => v.isNotEmpty).join(" | ");
         Get.snackbar(
           'Payment Failed',
           message.isNotEmpty ? message : 'Payment failed',
@@ -633,9 +631,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
         } else {
           throw Exception("Unsupported booking request type");
         }
-      } else if (widget.bookingType == BookingType.bus)
-      {
-
+      } else if (widget.bookingType == BookingType.bus) {
         print("tarun dus hold tikect");
         // Bus booking
         final busRequest = widget.bookingRequest as BusBookingRequest;
@@ -694,8 +690,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
                 });
               }
 
-              String errorMsg = bookingResponse.bookResult?.error?.errorMessage ??
-                               'Bus booking was not confirmed. Please try again.';
+              String errorMsg = bookingResponse.bookResult?.error?.errorMessage ?? 'Bus booking was not confirmed. Please try again.';
               await _refundPayment(
                 agentId: agentId,
                 orderId: orderId,
@@ -721,8 +716,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
               });
             }
 
-            String errorMsg = busHoldSeatResponse.blockResult?.error?.errorMessage ??
-                             'Failed to hold seat. Please try again.';
+            String errorMsg = busHoldSeatResponse.blockResult?.error?.errorMessage ?? 'Failed to hold seat. Please try again.';
             await _refundPayment(
               agentId: agentId,
               orderId: orderId,
@@ -756,8 +750,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           );
           rethrow;
         }
-      } else if (widget.bookingType == BookingType.hotel)
-      {
+      } else if (widget.bookingType == BookingType.hotel) {
         // Hotel booking
         final hotelRequest = widget.bookingRequest as HotelBookRequest;
 
@@ -778,7 +771,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
             });
           }
 
-          if(bookingResponse.status.code == "200" ){
+          if (bookingResponse.status.code == "200") {
             print("tarun hotelbooking ${bookingResponse.booking.bookingStatus}");
             // Navigate to hotel payment success screen
             Navigator.of(context).pushReplacement(
@@ -825,8 +818,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           );
           rethrow;
         }
-
-      }
+      } else if (widget.bookingType == BookingType.Train) {}
     } catch (e) {
       if (mounted) {
         await _refundPayment(
@@ -858,7 +850,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
     int? phonePeAmount,
   }) async {
     try {
-      if (usePhonePeRefund && phonePeAuthToken.isNotEmpty  ) {
+      if (usePhonePeRefund && phonePeAuthToken.isNotEmpty) {
         // Fetch fresh auth token from server wrapper to avoid using order token.
         String authToken = phonePeAuthToken;
         try {
@@ -880,7 +872,6 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
         }
         return;
       }
-
 
       await PgMasterApi.refundPayment(
         agentId: agentId,
@@ -1114,7 +1105,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
               print("tarun OrderId: ${result['orderId']}");
               print("tarun Token: ${result['token']}");
 
-              final agentId =  SharedPref.agentId;
+              final agentId = SharedPref.agentId;
               final pgCode = pgItem.keyName;
               _checkPhonePeStatus(
                 authToken: result['token'] ?? "",
@@ -1124,7 +1115,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
               );
               return;
             }
-            _createOrder(pgItem,widget.totalAmount);
+            _createOrder(pgItem, widget.totalAmount);
             //_createOrder(pgItem);
           },
           borderRadius: BorderRadius.circular(16),
@@ -1351,9 +1342,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
                     ),
                     SizedBox(height: 20),
                     Text(
-                      widget.bookingType == BookingType.bus
-                          ? 'Booking Bus Ticket...'
-                          : 'Booking Hotel...',
+                      widget.bookingType == BookingType.bus ? 'Booking Bus Ticket...' : 'Booking Hotel...',
                       style: TextStyle(
                         fontSize: 16,
                         color: Colors.white,

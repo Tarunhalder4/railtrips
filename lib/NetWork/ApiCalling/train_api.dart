@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ffi';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:makeyourtripapp/Model/TrainModel/train_station.dart';
@@ -68,7 +67,7 @@ class TrainApi {
     }
   }
 
-  static Future<LoginOrSignupResponse> loginOrSignup(String email, String code) async {
+  static Future<LoginOrSignupResponse> loginOrSignup(String email, String name) async {
     await checkAndSaveTrainToken();
 
     try {
@@ -79,8 +78,8 @@ class TrainApi {
       final response = await http.post(
         baseUri,
         body: jsonEncode({
-          'email': "tarunhalder9@gmail.com",
-          'name': "tarun halder",
+          'email': email,
+          'name': name,
         }),
         headers: {
           'Accept': 'application/json',
@@ -140,6 +139,10 @@ class TrainApi {
         var otpVerifyResponse = OtpVerifyResponse.fromJson(json);
         SharedPref.saveDataInString(SharedPref.TRAIN_AUTH_TOKEN, otpVerifyResponse.token ?? "");
         return otpVerifyResponse;
+      } else if (response.statusCode == 400) {
+        throw FetchDataException(
+          response.body,
+        );
       } else {
         throw FetchDataException(
           'Request failed: ${response.statusCode}',
@@ -161,7 +164,7 @@ class TrainApi {
   }
 
   static Future<GetTrainBookingResponse> getCustomersBookings() async {
-   // await checkAndSaveTrainToken();
+    // await checkAndSaveTrainToken();
 
     try {
       final baseUri = Uri.parse(Url.trainCustomersBookings);
@@ -305,10 +308,10 @@ class TrainApi {
   }
 
   static Future<TrainSearchResponse> searchTrain(
-      String from,
-      String to,
-      String date,
-      ) async {
+    String from,
+    String to,
+    String date,
+  ) async {
     await checkAndSaveTrainToken();
 
     try {
@@ -322,8 +325,7 @@ class TrainApi {
         },
       );
 
-      final token =
-          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
 
       final response = await http.get(
         uri,
@@ -360,10 +362,10 @@ class TrainApi {
   }
 
   static Future<TrainRouteResponse> searchTrainRoute(
-      String from,
-      String to,
-      String number,
-      ) async {
+    String from,
+    String to,
+    String number,
+  ) async {
     await checkAndSaveTrainToken();
 
     try {
@@ -378,8 +380,7 @@ class TrainApi {
         },
       );
 
-      final token =
-          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
 
       final response = await http.get(
         uri,
@@ -415,36 +416,34 @@ class TrainApi {
     }
   }
 
-
   static Future<TrainBookingResponse> bookTrain(
-      TrainBookingRequest request,
-      ) async {
+    TrainBookingRequest request,
+  ) async {
     await checkAndSaveTrainToken();
 
     try {
-      final token =
-          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
 
-      final uri = Uri.parse(Url.trainBook,);
+      final uri = Uri.parse(
+        Url.trainBook,
+      );
 
       final response = await http
           .post(
-        uri,
-        headers: {
-          'Authorization': 'Bearer ${token.trim()}',
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode(request.toJson()),
-      )
+            uri,
+            headers: {
+              'Authorization': 'Bearer ${token.trim()}',
+              'Accept': 'application/json',
+              'Content-Type': 'application/json',
+            },
+            body: jsonEncode(request.toJson()),
+          )
           .timeout(
-        const Duration(seconds: 30),
-      );
+            const Duration(seconds: 30),
+          );
 
-      if (response.statusCode == 200 ||
-          response.statusCode == 201) {
-        final Map<String, dynamic> data =
-        jsonDecode(response.body);
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final Map<String, dynamic> data = jsonDecode(response.body);
 
         return TrainBookingResponse.fromJson(data);
       } else {
@@ -466,8 +465,4 @@ class TrainApi {
       );
     }
   }
-
-
-
-
 }

@@ -3,9 +3,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:intl/intl.dart';
-import 'package:makeyourtripapp/Model/ResponseModel/token_response.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/user_account_api.dart';
 import 'package:makeyourtripapp/Utils/shared_pref.dart';
@@ -24,76 +22,61 @@ Future<Map<String, dynamic>> readJsonFromAssets() async {
 }
 
 Future<Map<String, dynamic>> readJsonFromRoundedTripAssets() async {
-  String jsonString = await rootBundle
-      .loadString('assets/json/rounded_city_search_response.json');
+  String jsonString = await rootBundle.loadString('assets/json/rounded_city_search_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonPnrDetailsFromAssets() async {
-  String jsonString =
-      await rootBundle.loadString('assets/json/pnr_details_response.json');
+  String jsonString = await rootBundle.loadString('assets/json/pnr_details_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonQuoteFromAssets() async {
-  String jsonString =
-      await rootBundle.loadString('assets/json/fare_quote_response1.json');
+  String jsonString = await rootBundle.loadString('assets/json/fare_quote_response1.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonSsrFromAssets() async {
-  String jsonString =
-      await rootBundle.loadString('assets/json/ssr_response.json');
+  String jsonString = await rootBundle.loadString('assets/json/ssr_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonHotelBookingDetailFromAssets() async {
-  String jsonString =
-  await rootBundle.loadString('assets/json/hotel_booking_details.json');
+  String jsonString = await rootBundle.loadString('assets/json/hotel_booking_details.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readSeatLayoutUpperLowerJsonFromAssets() async {
-  String jsonString =
-      await rootBundle.loadString('assets/json/bus_seat_layout1.json');
+  String jsonString = await rootBundle.loadString('assets/json/bus_seat_layout1.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 //// mumbai hotel list response
 Future<Map<String, dynamic>> readJsonFromNewHotelList() async {
-  String jsonString = await rootBundle
-      .loadString('assets/json/new_hotel_list_response.json');
+  String jsonString = await rootBundle.loadString('assets/json/new_hotel_list_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 ///// mumbai search response
 Future<Map<String, dynamic>> readJsonFromNewHotelSearch() async {
-  String jsonString = await rootBundle
-      .loadString('assets/json/new_hotel_search_response.json');
+  String jsonString = await rootBundle.loadString('assets/json/new_hotel_search_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 ///// mumbai detail search response
 Future<Map<String, dynamic>> readJsonFromNewHotelDetail() async {
-  String jsonString = await rootBundle
-      .loadString('assets/json/new_hotel_detail_response.json');
+  String jsonString = await rootBundle.loadString('assets/json/new_hotel_detail_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
-
-// Future<String> readSeatLayoutUpperLowerJsonFromAssetsString() async {
-//   String jsonString =
-//   await rootBundle.loadString('assets/json/seat_layout_upper_lower.json');
-//   return jsonString;
-// }
 
 Future<Map<String, dynamic>> readJsonFromAssetsSeats() async {
   String jsonString = await rootBundle.loadString('assets/json/seats.json');
@@ -102,94 +85,33 @@ Future<Map<String, dynamic>> readJsonFromAssetsSeats() async {
 }
 
 Future<Map<String, dynamic>> readJsonFromAssetsBookingReport() async {
-  String jsonString =
-      await rootBundle.loadString('assets/json/booking_report.json');
+  String jsonString = await rootBundle.loadString('assets/json/booking_report.json');
   dynamic jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonFromAssetsBookingDetail() async {
-  String jsonString =
-      await rootBundle.loadString('assets/json/booking_detail.json');
+  String jsonString = await rootBundle.loadString('assets/json/booking_detail.json');
   dynamic jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonFromAssetsCancellationCharges() async {
-  String jsonString = await rootBundle
-      .loadString('assets/json/CancellationReissueCharges.json');
+  String jsonString = await rootBundle.loadString('assets/json/CancellationReissueCharges.json');
   dynamic jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
-bool _isFlightTokenExpired(String expiresStr) {
-  try {
-    final expiry = DateFormat('dd-MM-yyyy HH:mm:ss').parse(expiresStr);
-    return DateTime.now().isAfter(expiry);
-  } catch (e) {
-    return true;
-  }
-}
-
-Future<void> _saveFlightTokenData(TokenResponse token) async {
-  await SharedPref.saveDataInString(SharedPref.FLIGHT_TOKEN, token.token);
-  await SharedPref.saveAgentId(token.agentId);
-  await SharedPref.saveDataInString(
-      SharedPref.FLIGHT_TOKEN_EXPIRES, token.expires);
-}
-
 Future<void> checkAndSaveFlightToken() async {
-  print("tarun check flight token");
-  checkAndSaveUserAccountToken();
-  // try {
-  //   await SharedPref.loadAgentId();
-  //   final token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN);
-  //   final expires =
-  //       await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN_EXPIRES);
-  //
-  //   if (token == null ||
-  //       token.isEmpty ||
-  //       expires == null ||
-  //       expires.isEmpty ||
-  //       _isFlightTokenExpired(expires)) {
-  //     try {
-  //       var tokenResponse = await UserAccountApi.getGetToken();
-  //       if (tokenResponse?.token != null &&
-  //           tokenResponse!.token.isNotEmpty) {
-  //         await _saveFlightTokenData(tokenResponse);
-  //       } else {
-  //         print("tarun token generation failed - received null or empty token");
-  //       }
-  //     } catch (e) {
-  //       print("tarun token generation error: $e");
-  //     }
-  //   } else {
-  //     print("tarun token is still valid, using existing token");
-  //   }
-  // } catch (e) {
-  //   print("tarun SharedPref error: $e");
-  //   try {
-  //     var tokenResponse = await UserAccountApi.getGetToken();
-  //     if (tokenResponse?.token != null && tokenResponse!.token.isNotEmpty) {
-  //       await _saveFlightTokenData(tokenResponse);
-  //     }
-  //   } catch (tokenError) {
-  //     print("tarun token generation error after SharedPref error: $tokenError");
-  //   }
-  // }
-}
-
-Future<void> checkAndSaveUserAccountToken() async {
   var currentTime = DateTime.now().millisecondsSinceEpoch;
-  var time = await SharedPref.getDataInt(SharedPref.USER_TOKEN_TIME);
+  var time = await SharedPref.getDataInt(SharedPref.FLIGHT_TOKEN_TIME);
   var duration = (currentTime - (time ?? 0));
 
   if (Url.user_account_token_expiry_duration < duration) {
     var token = await UserAccountApi.getGetToken();
-    _saveFlightTokenData(token ?? TokenResponse(token: '', agentId: '', expires: ''));
     SharedPref.saveAgentId(token?.agentId ?? "");
-    SharedPref.saveDataInString(SharedPref.USER_TOKEN, token?.token ?? "");
-    SharedPref.saveDataInt(SharedPref.USER_TOKEN_TIME, currentTime);
+    SharedPref.saveDataInString(SharedPref.FLIGHT_TOKEN, token?.token ?? "");
+    SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, currentTime);
   }
 }
 
@@ -200,13 +122,11 @@ Future<void> checkAndSaveTrainToken() async {
 
   if (Url.user_account_token_expiry_duration < duration) {
     var token = await TrainApi.getGetToken();
-    _saveFlightTokenData(token ?? TokenResponse(token: '', agentId: '', expires: ''));
     SharedPref.saveAgentId(token?.agentId ?? "");
     SharedPref.saveDataInString(SharedPref.TRAIN_TOKEN, token?.token ?? "");
     SharedPref.saveDataInt(SharedPref.TRAIN_TOKEN_TIME, currentTime);
   }
 }
-
 
 String formatTime(String time) {
   return time.substring(0, 5); // Get the first 5 characters (HH:mm)
@@ -221,77 +141,7 @@ String formatDuration(int minutes) {
 }
 
 List<String> getList() {
-  List<String> files = [
-    "6E.gif",
-    "9H.gif",
-    "9W.gif",
-    "aa.png",
-    "AA1.gif",
-    "AA2.png",
-    "AF.gif",
-    "AI.gif",
-    "AK.gif",
-    "AY.jpg",
-    "AZ.gif",
-    "B3.jpg",
-    "BA.gif",
-    "CO.gif",
-    "CX.gif",
-    "CZ.jpg",
-    "D7.gif",
-    "DL.gif",
-    "DN.gif",
-    "EK.gif",
-    "ET.gif",
-    "EY.gif",
-    "FD.gif",
-    "FR.jpg",
-    "FZ.gif",
-    "G8.gif",
-    "G9.gif",
-    "GF.gif",
-    "I5.png",
-    "I7.gif",
-    "IC.gif",
-    "IT.gif",
-    "IX.JPG",
-    "JL.png",
-    "KL.gif",
-    "KU.gif",
-    "LB.gif",
-    "LB.jpg",
-    "LH.gif",
-    "LX.gif",
-    "MH.gif",
-    "multi.gif",
-    "NH.png",
-    "nologo.gif",
-    "Nologo.jpg",
-    "OS.gif",
-    "PG.jpg",
-    "PR.png",
-    "QF.gif",
-    "QP.png",
-    "QZ.gif",
-    "RA.gif",
-    "S2.gif",
-    "s2.jpg",
-    "SG.gif",
-    "SN.jpg",
-    "SQ.gif",
-    "SU.gif",
-    "SV.gif",
-    "TG.gif",
-    "TK.gif",
-    "U2.jpg",
-    "UA.gif",
-    "UK.png",
-    "UL.gif",
-    "VS.gif",
-    "wordspan.gif",
-    "Z5.png",
-    "ZS.jpg"
-  ];
+  List<String> files = ["6E.gif", "9H.gif", "9W.gif", "aa.png", "AA1.gif", "AA2.png", "AF.gif", "AI.gif", "AK.gif", "AY.jpg", "AZ.gif", "B3.jpg", "BA.gif", "CO.gif", "CX.gif", "CZ.jpg", "D7.gif", "DL.gif", "DN.gif", "EK.gif", "ET.gif", "EY.gif", "FD.gif", "FR.jpg", "FZ.gif", "G8.gif", "G9.gif", "GF.gif", "I5.png", "I7.gif", "IC.gif", "IT.gif", "IX.JPG", "JL.png", "KL.gif", "KU.gif", "LB.gif", "LB.jpg", "LH.gif", "LX.gif", "MH.gif", "multi.gif", "NH.png", "nologo.gif", "Nologo.jpg", "OS.gif", "PG.jpg", "PR.png", "QF.gif", "QP.png", "QZ.gif", "RA.gif", "S2.gif", "s2.jpg", "SG.gif", "SN.jpg", "SQ.gif", "SU.gif", "SV.gif", "TG.gif", "TK.gif", "U2.jpg", "UA.gif", "UK.png", "UL.gif", "VS.gif", "wordspan.gif", "Z5.png", "ZS.jpg"];
 
   return files;
 }
@@ -393,20 +243,7 @@ String formatDateWithMonthName(String dateString) {
 
     if (date != null) {
       // Format as "27/Aug/2025"
-      List<String> months = [
-        'Jan',
-        'Feb',
-        'Mar',
-        'Apr',
-        'May',
-        'Jun',
-        'Jul',
-        'Aug',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dec'
-      ];
+      List<String> months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
       String day = date.day.toString().padLeft(2, '0');
       String month = months[date.month - 1];
@@ -424,8 +261,7 @@ String formatDateWithMonthName(String dateString) {
 String formatFullDate(String dateString) {
   try {
     final dateTime = DateTime.parse(dateString);
-    return DateFormat('EEEE, MMMM dd, yyyy')
-        .format(dateTime); // Tuesday, February 04, 2025
+    return DateFormat('EEEE, MMMM dd, yyyy').format(dateTime); // Tuesday, February 04, 2025
   } catch (e) {
     return dateString;
   }
@@ -460,14 +296,12 @@ int getCabinClassCode(String cabinClass) {
   }
 }
 
-double screenWidth(BuildContext context){
- // return MediaQuery.of(context).size.width;
+double screenWidth(BuildContext context) {
+  // return MediaQuery.of(context).size.width;
   return Get.width;
 }
 
-
-double screenHeight(BuildContext context){
- //  return MediaQuery.of(context).size.height;
+double screenHeight(BuildContext context) {
+  //  return MediaQuery.of(context).size.height;
   return Get.height;
 }
-

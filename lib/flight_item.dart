@@ -120,7 +120,11 @@ class FlightItem extends StatelessWidget {
 
                                 if(oneWay)
                                   SizedBox(width: 90,height: 35,
-                                      child: ElevatedButton(onPressed: () {
+                                      child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            padding: EdgeInsets.zero,
+                                          ),
+                                          onPressed: () {
                                         if(oneWay){
                                           if (flightDetailMore.value) {
                                             flightDetailMore.value = false;

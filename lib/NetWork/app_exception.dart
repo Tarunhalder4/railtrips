@@ -1,6 +1,7 @@
 class AppException implements Exception {
   final _message;
   final _prefix;
+
   AppException([this._message, this._prefix]);
 
   String toString() {
@@ -9,8 +10,7 @@ class AppException implements Exception {
 }
 
 class FetchDataException extends AppException {
-  FetchDataException([String? message])
-      : super(message, 'Error During Communication');
+  FetchDataException([String? message]) : super(message, 'Error During Communication');
 }
 
 class BadRequestException extends AppException {
@@ -18,8 +18,7 @@ class BadRequestException extends AppException {
 }
 
 class UnauthorisedException extends AppException {
-  UnauthorisedException([String? message])
-      : super(message, ' ');
+  UnauthorisedException([String? message]) : super(message, ' ');
 }
 
 class InvalidInputException extends AppException {

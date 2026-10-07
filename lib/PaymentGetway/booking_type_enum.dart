@@ -1,5 +1,1 @@
-enum BookingType {
-  flight,
-  bus,
-  hotel,
-}
+enum BookingType { flight, bus, hotel, Train }
