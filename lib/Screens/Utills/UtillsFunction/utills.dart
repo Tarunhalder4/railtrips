@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:makeyourtripapp/Model/ResponseModel/token_response.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/user_account_api.dart';
 import 'package:makeyourtripapp/Utils/shared_pref.dart';
@@ -23,13 +22,15 @@ Future<Map<String, dynamic>> readJsonFromAssets() async {
 }
 
 Future<Map<String, dynamic>> readJsonFromRoundedTripAssets() async {
-  String jsonString = await rootBundle.loadString('assets/json/rounded_city_search_response.json');
+  String jsonString = await rootBundle
+      .loadString('assets/json/rounded_city_search_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonPnrDetailsFromAssets() async {
-  String jsonString = await rootBundle.loadString('assets/json/pnr_details_response.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/pnr_details_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
@@ -79,12 +80,6 @@ Future<Map<String, dynamic>> readJsonFromNewHotelDetail() async {
   return jsonData;
 }
 
-// Future<String> readSeatLayoutUpperLowerJsonFromAssetsString() async {
-//   String jsonString =
-//   await rootBundle.loadString('assets/json/seat_layout_upper_lower.json');
-//   return jsonString;
-// }
-
 Future<Map<String, dynamic>> readJsonFromAssetsSeats() async {
   String jsonString = await rootBundle.loadString('assets/json/seats.json');
   dynamic jsonData = jsonDecode(jsonString);
@@ -109,70 +104,13 @@ Future<Map<String, dynamic>> readJsonFromAssetsCancellationCharges() async {
   return jsonData;
 }
 
-bool _isFlightTokenExpired(String expiresStr) {
-  try {
-    final expiry = DateFormat('dd-MM-yyyy HH:mm:ss').parse(expiresStr);
-    return DateTime.now().isAfter(expiry);
-  } catch (e) {
-    return true;
-  }
-}
-
-Future<void> _saveFlightTokenData(TokenResponse token) async {
-  await SharedPref.saveDataInString(SharedPref.FLIGHT_TOKEN, token.token);
-  await SharedPref.saveAgentId(token.agentId);
-  await SharedPref.saveDataInString(SharedPref.FLIGHT_TOKEN_EXPIRES, token.expires);
-}
-
 Future<void> checkAndSaveFlightToken() async {
-  print("tarun check flight token");
-  checkAndSaveUserAccountToken();
-  // try {
-  //   await SharedPref.loadAgentId();
-  //   final token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN);
-  //   final expires =
-  //       await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN_EXPIRES);
-  //
-  //   if (token == null ||
-  //       token.isEmpty ||
-  //       expires == null ||
-  //       expires.isEmpty ||
-  //       _isFlightTokenExpired(expires)) {
-  //     try {
-  //       var tokenResponse = await UserAccountApi.getGetToken();
-  //       if (tokenResponse?.token != null &&
-  //           tokenResponse!.token.isNotEmpty) {
-  //         await _saveFlightTokenData(tokenResponse);
-  //       } else {
-  //         print("tarun token generation failed - received null or empty token");
-  //       }
-  //     } catch (e) {
-  //       print("tarun token generation error: $e");
-  //     }
-  //   } else {
-  //     print("tarun token is still valid, using existing token");
-  //   }
-  // } catch (e) {
-  //   print("tarun SharedPref error: $e");
-  //   try {
-  //     var tokenResponse = await UserAccountApi.getGetToken();
-  //     if (tokenResponse?.token != null && tokenResponse!.token.isNotEmpty) {
-  //       await _saveFlightTokenData(tokenResponse);
-  //     }
-  //   } catch (tokenError) {
-  //     print("tarun token generation error after SharedPref error: $tokenError");
-  //   }
-  // }
-}
-
-Future<void> checkAndSaveUserAccountToken() async {
   var currentTime = DateTime.now().millisecondsSinceEpoch;
   var time = await SharedPref.getDataInt(SharedPref.FLIGHT_TOKEN_TIME);
   var duration = (currentTime - (time ?? 0));
 
   if (Url.user_account_token_expiry_duration < duration) {
     var token = await UserAccountApi.getGetToken();
-    _saveFlightTokenData(token ?? TokenResponse(token: '', agentId: '', expires: ''));
     SharedPref.saveAgentId(token?.agentId ?? "");
     SharedPref.saveDataInString(SharedPref.FLIGHT_TOKEN, token?.token ?? "");
     SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, currentTime);
@@ -186,13 +124,11 @@ Future<void> checkAndSaveTrainToken() async {
 
   if (Url.user_account_token_expiry_duration < duration) {
     var token = await TrainApi.getGetToken();
-    _saveFlightTokenData(token ?? TokenResponse(token: '', agentId: '', expires: ''));
     SharedPref.saveAgentId(token?.agentId ?? "");
     SharedPref.saveDataInString(SharedPref.TRAIN_TOKEN, token?.token ?? "");
     SharedPref.saveDataInt(SharedPref.TRAIN_TOKEN_TIME, currentTime);
   }
 }
-
 
 String formatTime(String time) {
   return time.substring(0, 5); // Get the first 5 characters (HH:mm)

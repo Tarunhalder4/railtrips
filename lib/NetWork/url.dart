@@ -83,6 +83,7 @@ class Url {
   static String customerUpdateMobileEmail = "${_b2c_user_account_base_url}Customer/UpdateMobileEmail";
   static String customerImageBaseUrl = "${_b2c_user_account_base_url}Customer/image/";
   static String customerProfileImage = "${_b2c_user_account_base_url}ProfileImages/";
+
   // B2c for mobile Customer API endpoints end
 
   // Razorpay API endpoints start

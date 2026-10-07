@@ -17,8 +17,7 @@ class FlightApi {
 
   ///---------------- Flight API CALL ------------------
   static Future<List<Airport>> getAirport(String query) async {
-    //checkAndSaveFlightToken();
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     List<Airport> responseJson;
     try {
       final baseUri = Uri.parse(Url.getAirport);
@@ -37,8 +36,7 @@ class FlightApi {
   }
 
   static Future<Map<String, dynamic>> flightSearch(FlightSearchRequest flightSearchRequest) async {
-    //checkAndSaveFlightToken();
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.flight_search);
@@ -60,8 +58,7 @@ class FlightApi {
   }
 
   static Future<Map<String, dynamic>> fareQuote(String traceId, String resultIndex) async {
-    //checkAndSaveFlightToken();
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.fareQuote);
@@ -90,8 +87,7 @@ class FlightApi {
   }
 
   static Future<Map<String, dynamic>> fareRule(String traceId, String resultIndex) async {
-    //checkAndSaveFlightToken();
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.fareRule);
@@ -120,8 +116,7 @@ class FlightApi {
   }
 
   static Future<Map<String, dynamic>> ssr(String traceId, String resultIndex) async {
-    //checkAndSaveFlightToken();
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
@@ -164,8 +159,7 @@ class FlightApi {
   }
 
   static Future<Map<String, dynamic>> bookLCC(BookLCCRequest bookLccRequest, {String? paymentId}) async {
-    //checkAndSaveFlightToken();
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
@@ -199,8 +193,7 @@ class FlightApi {
   }
 
   static Future<Map<String, dynamic>> bookNonLCC(BookNonLCCRequest bookNonLccRequest, {String? paymentId}) async {
-    //checkAndSaveFlightToken();
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
@@ -234,8 +227,7 @@ class FlightApi {
   }
 
   static Future<Map<String, dynamic>> bookingReport(BookingReportRequest bookingReportRequest) async {
-    //checkAndSaveFlightToken();
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.bookingReport);
@@ -269,7 +261,7 @@ class FlightApi {
 
   // Get booking details for ticket generation
   static Future<Map<String, dynamic>> getBookingDetails(String refNum) async {
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       // Construct the URL with booking ID and ref number
@@ -307,7 +299,7 @@ class FlightApi {
   }
 
   static Future<Map<String, dynamic>> cancellationCharges(CancellationChargesRequest cancellationChargesRequest) async {
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.cancellationCharges);
@@ -341,7 +333,7 @@ class FlightApi {
   }
 
   static Future<Map<String, dynamic>> cancelTicket(CancelTicketRequest cancelTicketRequest, bool isBus) async {
-    checkAndSaveUserAccountToken();
+    checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       Uri uri;

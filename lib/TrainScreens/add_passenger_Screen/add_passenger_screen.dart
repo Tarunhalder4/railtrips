@@ -2,12 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/TrainScreens/add_passenger_Screen/passenger_card.dart';
 import 'package:makeyourtripapp/TrainScreens/add_passenger_Screen/passenger_controller.dart';
-
-//import 'package:makeyourtripapp/TrainScreens/show_account_dialog.dart' hide showAccountDialog;
 import '../account_or_payment_dialog/account_Dialog.dart';
-
-//import '../booking_review_screen.dart';
-//import '../show_account_dialog.dart'  hide showAccountDialog;
 
 class AddPassengerScreen extends StatelessWidget {
   final String trainNumber;
@@ -138,18 +133,4 @@ class AddPassengerScreen extends StatelessWidget {
       ),
     );
   }
-
-// String? validateMobile(String? value) {
-//   if (value == null || value.trim().isEmpty) {
-//     return 'Mobile number is required';
-//   }
-//
-//   final mobile = value.trim();
-//
-//   if (!RegExp(r'^[6-9][0-9]{9}$').hasMatch(mobile)) {
-//     return 'Enter a valid 10-digit mobile number';
-//   }
-//
-//   return null;
-// }
 }
