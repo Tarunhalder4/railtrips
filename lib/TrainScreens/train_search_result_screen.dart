@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:makeyourtripapp/Model/TrainModel/train_search_response.dart';
-import 'package:makeyourtripapp/Model/TrainModel/train_station.dart';
 import 'package:makeyourtripapp/TrainScreens/demo_data.dart';
 import '../Constants/colors.dart';
-import '../Model/TrainModel/add_passenger_bottom_sheet.dart';
 import '../NetWork/ApiCalling/train_api.dart';
-
+import 'add_passenger_Screen/add_passenger_screen.dart';
 
 class TrainSearchResultScreen extends StatefulWidget {
   String from = "";
@@ -15,18 +12,18 @@ class TrainSearchResultScreen extends StatefulWidget {
   late Rx<TrainData> trains;
   RxBool isLoading = true.obs;
 
-
-  TrainSearchResultScreen({super.key,
+  TrainSearchResultScreen({
+    super.key,
     required this.from,
     required this.to,
-    required this.date,});
+    required this.date,
+  });
 
   @override
   State<TrainSearchResultScreen> createState() => _TrainSearchResultScreenState();
 }
 
 class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
-
   final RxList<TrainData> trainList = <TrainData>[].obs;
   RxInt selectedIndex = 0.obs;
 
@@ -45,9 +42,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
         widget.date,
       );
 
-      trainList.value = response.trains
-          .map((train) => TrainData.fromApi(train))
-          .toList();
+      trainList.value = response.trains.map((train) => TrainData.fromApi(train)).toList();
       widget.isLoading.value = false;
     } catch (e) {
       print("Train search error: $e");
@@ -138,7 +133,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                                 selectedIndex.value = index;
                               },
                               child: Obx(
-                                    () => buildDateCard(
+                                () => buildDateCard(
                                   date,
                                   selectedIndex.value == index,
                                 ),
@@ -155,7 +150,6 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
               height: 2,
               color: Colors.grey,
             ),
-
             Obx(() {
               if (widget.isLoading.value) {
                 return const Padding(
@@ -165,21 +159,17 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
               }
               return const SizedBox.shrink();
             }),
-
             Expanded(
-              child:
-
-              Obx(() =>  ListView.builder(
+                child: Obx(
+              () => ListView.builder(
                 padding: const EdgeInsets.only(top: 8),
                 itemCount: trainList.length,
                 itemBuilder: (context, index) {
                   final train = trainList[index];
                   return buildTrainCard(train);
                 },
-              ),)
-
-
-            ),
+              ),
+            )),
           ],
         ));
   }
@@ -566,7 +556,6 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                   //
                   // ElevatedButton(onPressed:(){
                   // }, child:Text("Book"))
-
                 ],
               ),
 
@@ -574,16 +563,26 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
               SizedBox(
                 height: 30,
                 width: 80,
-                child:  ElevatedButton(onPressed:() {
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (context) {
-                      return const AddPassengerBottomSheet();
+                child: ElevatedButton(
+                    onPressed: () {
+                      Get.to(AddPassengerScreen(
+                        trainNumber: "1234",
+                        from: "DLe",
+                        to: "gwa",
+                        date: "10/10/2026",
+                        classCode: "SL",
+                        mobile: "90981234",
+                      ));
                     },
-                  );
-                }, child:Text("Book",style: TextStyle(fontSize: 12),)),
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: Size.zero,
+                      padding: EdgeInsets.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: Text(
+                      "Book",
+                      style: TextStyle(fontSize: 12),
+                    )),
               )
 
 //              const SizedBox(height: 8),
@@ -611,7 +610,6 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
               //   ),
               //
               // ],)
-
             ],
           ),
         ),
