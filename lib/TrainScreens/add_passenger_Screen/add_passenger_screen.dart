@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/TrainScreens/add_passenger_Screen/passenger_card.dart';
 import 'package:makeyourtripapp/TrainScreens/add_passenger_Screen/passenger_controller.dart';
-import '../booking_review_screen.dart';
-import '../show_account_dialog.dart';
+
+//import 'package:makeyourtripapp/TrainScreens/show_account_dialog.dart' hide showAccountDialog;
+import '../account_or_payment_dialog/account_Dialog.dart';
+
+//import '../booking_review_screen.dart';
+//import '../show_account_dialog.dart'  hide showAccountDialog;
 
 class AddPassengerScreen extends StatelessWidget {
   final String trainNumber;
@@ -55,7 +59,7 @@ class AddPassengerScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: TextFormField(
-             // key: mobileValidationKey,
+              // key: mobileValidationKey,
               controller: controller.mobileController,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
@@ -70,8 +74,6 @@ class AddPassengerScreen extends StatelessWidget {
               ),
             ),
           ),
-
-
 
           // Add Passenger button
           Padding(
@@ -104,23 +106,8 @@ class AddPassengerScreen extends StatelessWidget {
               width: double.infinity,
               height: 52,
               child: ElevatedButton(
-                // style: ElevatedButton.styleFrom(
-                //   backgroundColor: Colors.blue,
-                //   foregroundColor: Colors.white,
-                //   elevation: 2,
-                //   padding: const EdgeInsets.symmetric(
-                //     vertical: 14,
-                //     horizontal: 24,
-                //   ),
-                //   shape: RoundedRectangleBorder(
-                //     borderRadius: BorderRadius.circular(12),
-                //   ),
-                // ),
-
                 onPressed: () {
-
                   {
-
                     if (!controller.validatePassengers()) {
                       return;
                     }
@@ -134,14 +121,7 @@ class AddPassengerScreen extends StatelessWidget {
                       mobile: mobile,
                     );
 
-
-                        showAccountDialog();
-
-                      //     BookingReviewScreen(
-                      //   request: request,
-                      // )
-
-
+                    showAccountDialog(context);
                   }
                 },
                 child: const Text(
@@ -159,21 +139,17 @@ class AddPassengerScreen extends StatelessWidget {
     );
   }
 
-
-  // String? validateMobile(String? value) {
-  //   if (value == null || value.trim().isEmpty) {
-  //     return 'Mobile number is required';
-  //   }
-  //
-  //   final mobile = value.trim();
-  //
-  //   if (!RegExp(r'^[6-9][0-9]{9}$').hasMatch(mobile)) {
-  //     return 'Enter a valid 10-digit mobile number';
-  //   }
-  //
-  //   return null;
-  // }
-
+// String? validateMobile(String? value) {
+//   if (value == null || value.trim().isEmpty) {
+//     return 'Mobile number is required';
+//   }
+//
+//   final mobile = value.trim();
+//
+//   if (!RegExp(r'^[6-9][0-9]{9}$').hasMatch(mobile)) {
+//     return 'Enter a valid 10-digit mobile number';
+//   }
+//
+//   return null;
+// }
 }
-
-
