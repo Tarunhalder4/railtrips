@@ -2,9 +2,11 @@ import 'dart:convert';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
 import 'package:makeyourtripapp/Utils/payment_webview_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../Model/ResponseModel/pg_list_response.dart';
+import '../Model/TrainModel/train_booking_request.dart';
 import '../NetWork/ApiCalling/pg_master_api.dart';
 import '../NetWork/ApiCalling/phone_pay_api.dart';
 import '../NetWork/app_exception.dart';
@@ -818,7 +820,86 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           );
           rethrow;
         }
-      } else if (widget.bookingType == BookingType.Train) {}
+      } else if (widget.bookingType == BookingType.Train) {
+        // tarin booking
+        final trainRequest = widget.bookingRequest as TrainBookingRequest;
+
+        // Show progress bar
+        if (mounted) {
+          setState(() {
+            isBookingInProgress = true;
+          });
+        }
+
+        try {
+          final bookingResponse = await TrainApi.bookTrain(trainRequest);
+
+          // Hide progress bar
+          if (mounted) {
+            setState(() {
+              isBookingInProgress = false;
+            });
+          }
+
+          if (bookingResponse.bookingId.isNotEmpty) {
+            //print("tarun hotelbooking ${bookingResponse.booking.bookingStatus}");
+            // Navigate to hotel payment success screen
+
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (context) => PaymentSuccessScreenHotel(
+                  isSuccess: true,
+                  price: widget.totalAmount,
+                  bookingCode: "",
+                ),
+              ),
+            );
+          } else {
+            await _refundPayment(
+              agentId: agentId,
+              orderId: orderId,
+              pgCode: pgCode,
+              usePhonePeRefund: usePhonePeRefund,
+              phonePeAuthToken: phonePeAuthToken,
+              phonePeAmount: phonePeAmount,
+            );
+
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (context) => PaymentSuccessScreenHotel(
+                  isSuccess: false,
+                  price: widget.totalAmount,
+                  bookingCode: "",
+                ),
+              ),
+            );
+          }
+        } catch (e) {
+          if (mounted) {
+            setState(() {
+              isBookingInProgress = false;
+            });
+          }
+          await _refundPayment(
+            agentId: agentId,
+            orderId: orderId,
+            pgCode: pgCode,
+            usePhonePeRefund: usePhonePeRefund,
+            phonePeAuthToken: phonePeAuthToken,
+            phonePeAmount: phonePeAmount,
+          );
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(
+              builder: (context) => PaymentSuccessScreenHotel(
+                isSuccess: false,
+                price: widget.totalAmount,
+                bookingCode: "",
+              ),
+            ),
+          );
+          rethrow;
+        }
+      }
     } catch (e) {
       if (mounted) {
         await _refundPayment(
@@ -1357,8 +1438,4 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
       ),
     );
   }
-}
-
-extension on Future<dynamic> {
-  void operator [](String other) {}
 }

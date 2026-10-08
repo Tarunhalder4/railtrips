@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:makeyourtripapp/Model/TrainModel/train_search_response.dart';
 import 'package:makeyourtripapp/TrainScreens/demo_data.dart';
 import '../Constants/colors.dart';
 import '../NetWork/ApiCalling/train_api.dart';
@@ -11,6 +12,7 @@ class TrainSearchResultScreen extends StatefulWidget {
   String date = "";
   late Rx<TrainData> trains;
   RxBool isLoading = true.obs;
+  RxString showError = "".obs;
 
   TrainSearchResultScreen({
     super.key,
@@ -41,13 +43,15 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
         widget.to,
         widget.date,
       );
-
-      trainList.value = response.trains.map((train) => TrainData.fromApi(train)).toList();
-      widget.isLoading.value = false;
+      if (response.trains.isEmpty) {
+        widget.showError.value = "Not found Train";
+      } else {
+        trainList.value = response.trains.map((train) => TrainData.fromApi(train)).toList();
+      }
     } catch (e) {
-      print("Train search error: $e");
-      widget.isLoading.value = false;
+      widget.showError.value = "Error : $e";
     }
+    widget.isLoading.value = false;
   }
 
   @override
@@ -159,17 +163,40 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
               }
               return const SizedBox.shrink();
             }),
+
             Expanded(
-                child: Obx(
-              () => ListView.builder(
-                padding: const EdgeInsets.only(top: 8),
-                itemCount: trainList.length,
-                itemBuilder: (context, index) {
-                  final train = trainList[index];
-                  return buildTrainCard(train);
-                },
-              ),
-            )),
+              child: Obx(() {
+                if (widget.showError.value.isNotEmpty) {
+                  return Center(
+                    child: Text(
+                      widget.showError.value,
+                      textAlign: TextAlign.center,
+                    ),
+                  );
+                }
+
+                return ListView.builder(
+                  padding: const EdgeInsets.only(top: 8),
+                  itemCount: trainList.length,
+                  itemBuilder: (context, index) {
+                    final train = trainList[index];
+                    return buildTrainCard(train);
+                  },
+                );
+              }),
+            ),
+
+            // Expanded(
+            //     child: Obx(
+            //   () => ListView.builder(
+            //     padding: const EdgeInsets.only(top: 8),
+            //     itemCount: trainList.length,
+            //     itemBuilder: (context, index) {
+            //       final train = trainList[index];
+            //       return buildTrainCard(train);
+            //     },
+            //   ),
+            // )),
           ],
         ));
   }
@@ -452,9 +479,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                     separatorBuilder: (_, __) => const SizedBox(width: 10),
                     itemBuilder: (context, index) {
                       final item = train.classes[index];
-                      return buildTrainClassCard(
-                        item: item,
-                      );
+                      return buildTrainClassCard(item: item, trainNumber: train.number, from: train.originCode, to: train.destinationCode, date: widget.date);
                     },
                   ),
                 ),
@@ -468,6 +493,10 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
 
   Widget buildTrainClassCard({
     required TrainClass item,
+    required String trainNumber,
+    required String from,
+    required String to,
+    required String date,
   }) {
     final bool isConfirmed = item.chance == "Confirmed";
 
@@ -566,12 +595,13 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                 child: ElevatedButton(
                     onPressed: () {
                       Get.to(AddPassengerScreen(
-                        trainNumber: "1234",
-                        from: "DLe",
-                        to: "gwa",
-                        date: "10/10/2026",
-                        classCode: "SL",
-                        mobile: "90981234",
+                        trainNumber: trainNumber,
+                        from: from,
+                        to: to,
+                        date: date,
+                        classCode: item.seatClass,
+                        price: item.price,
+                        // mobile: "90981234",
                       ));
                     },
                     style: ElevatedButton.styleFrom(
