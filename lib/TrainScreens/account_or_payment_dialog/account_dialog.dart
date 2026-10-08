@@ -5,9 +5,10 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:makeyourtripapp/TrainScreens/account_or_payment_dialog/payment_dialog_controller.dart';
 import 'package:makeyourtripapp/PaymentGetway/booking_type_enum.dart';
+import '../../Model/TrainModel/train_booking_request.dart';
 import '../../PaymentGetway/main_payment_screen.dart';
 
-void showAccountDialog(BuildContext context) {
+void showAccountDialog(BuildContext context, TrainBookingRequest trainBookingRequest, String price) {
   final controller = Get.put(PaymentDialogController());
 
   showDialog(
@@ -22,10 +23,7 @@ void showAccountDialog(BuildContext context) {
           padding: const EdgeInsets.all(20),
           child: Obx(() {
             if (controller.loginSuccess.value) {
-              return _paymentView(
-                context: dialogContext,
-                controller: controller,
-              );
+              return _paymentView(context: dialogContext, controller: controller, price: price, trainBookingRequest: trainBookingRequest);
             }
 
             return _accountView(
@@ -198,6 +196,8 @@ Widget _accountView({
 Widget _paymentView({
   required BuildContext context,
   required PaymentDialogController controller,
+  required String price,
+  required TrainBookingRequest trainBookingRequest,
 }) {
   return Column(
     mainAxisSize: MainAxisSize.min,
@@ -234,9 +234,9 @@ Widget _paymentView({
       // TRAIN DETAILS
       // =========================
 
-      const Text(
-        "12345 - Rajdhani Express",
-        style: TextStyle(
+      Text(
+        trainBookingRequest.trainNumber,
+        style: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
         ),
@@ -244,18 +244,9 @@ Widget _paymentView({
 
       const SizedBox(height: 8),
 
-      const Text(
-        "Delhi → Gwalior",
-        style: TextStyle(
-          fontSize: 14,
-        ),
-      ),
-
-      const SizedBox(height: 8),
-
-      const Text(
-        "10/10/2026 • SL • 10:30 AM",
-        style: TextStyle(
+      Text(
+        "${trainBookingRequest.to} → ${trainBookingRequest.from}",
+        style: const TextStyle(
           fontSize: 14,
         ),
       ),
@@ -263,7 +254,16 @@ Widget _paymentView({
       const SizedBox(height: 8),
 
       Text(
-        "Mobile: 9876543210",
+        "${trainBookingRequest.date} • ${trainBookingRequest.classCode}",
+        style: const TextStyle(
+          fontSize: 14,
+        ),
+      ),
+
+      const SizedBox(height: 8),
+
+      Text(
+        "Mobile: ${trainBookingRequest.mobile}",
         style: const TextStyle(
           fontSize: 14,
         ),
@@ -297,16 +297,16 @@ Widget _paymentView({
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
-                Text(
+              children: [
+                const Text(
                   "Amount",
                   style: TextStyle(
                     fontSize: 15,
                   ),
                 ),
                 Text(
-                  "₹ 655",
-                  style: TextStyle(
+                  "₹ $price",
+                  style: const TextStyle(
                     fontSize: 15,
                   ),
                 ),
@@ -317,8 +317,8 @@ Widget _paymentView({
             const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
-                Text(
+              children: [
+                const Text(
                   "Total",
                   style: TextStyle(
                     fontSize: 17,
@@ -326,8 +326,8 @@ Widget _paymentView({
                   ),
                 ),
                 Text(
-                  "₹ 655",
-                  style: TextStyle(
+                  "₹ $price",
+                  style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                   ),
@@ -364,9 +364,9 @@ Widget _paymentView({
                 // Payment API
                 Navigator.of(context).pop();
                 Get.to(MainPaymentScreen(
-                  bookingRequest: "",
+                  bookingRequest: trainBookingRequest,
                   bookingType: BookingType.Train,
-                  totalAmount: 400.0,
+                  totalAmount: double.parse(price),
                 ));
               },
               child: const Text(

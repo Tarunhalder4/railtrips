@@ -9,7 +9,7 @@ import 'package:makeyourtripapp/Utils/shared_pref.dart';
 class SearchStationScreen extends StatefulWidget {
   /// true  = user is selecting FROM station
   /// false = user is selecting TO station
-  final bool isDeparture;
+  // final bool isDeparture;
 
   /// Opposite station/city display
   final String otherStationDisplayText;
@@ -19,7 +19,7 @@ class SearchStationScreen extends StatefulWidget {
 
   const SearchStationScreen({
     Key? key,
-    required this.isDeparture,
+    // required this.isDeparture,
     this.otherStationDisplayText = '',
     this.initialActiveFieldText,
   }) : super(key: key);
@@ -212,7 +212,7 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-          _filterStations(initial,isLoading);
+          _filterStations(initial, isLoading);
         }
       });
     }
@@ -383,10 +383,11 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
                                   padding: const EdgeInsets.only(
                                     bottom: 8,
                                   ),
-                                   child: _StationChip(station: recent, onTap:() =>_selectStationAndPop(
-                                  recent,
-                                )),
-
+                                  child: _StationChip(
+                                      station: recent,
+                                      onTap: () => _selectStationAndPop(
+                                            recent,
+                                          )),
                                 );
                               },
                             ),
@@ -436,11 +437,8 @@ class _TrainSearchScreenState extends State<SearchStationScreen> {
                 Expanded(
                   child: Obx(
                     () {
-
                       if (isLoading.value) {
-                        return const Center(
-                          child: CircularProgressIndicator()
-                        );
+                        return const Center(child: CircularProgressIndicator());
                       }
 
                       if (_filteredStations.isEmpty) {
@@ -507,24 +505,23 @@ class _StationChip extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
       child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 10,
-        ),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: Colors.grey.shade300,
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 10,
           ),
-        ),
-        child: Container(
-          child: Row(
-            children: [
-              
-              Container(
-                height: 40,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: Colors.grey.shade300,
+            ),
+          ),
+          child: Container(
+            child: Row(
+              children: [
+                Container(
+                  height: 40,
                   width: 40,
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
@@ -533,46 +530,44 @@ class _StationChip extends StatelessWidget {
                       color: Theme.of(context).colorScheme.outline,
                     ),
                   ),
-                child: Icon(Icons.train, size: 30,),
-              ),
-
-              SizedBox(width: 20,),
-
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      station.name ?? '',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 2,
-                    ),
-                    Text(
-                      station.code ?? '',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
+                  child: Icon(
+                    Icons.train,
+                    size: 30,
+                  ),
                 ),
-              ),
-
-              const Icon(
-                Icons.chevron_right,
-                color: Colors.grey,
-              ),
-            ],
-          ),
-        ) 
-        
-        
-       
-      ),
+                SizedBox(
+                  width: 20,
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        station.name ?? '',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 2,
+                      ),
+                      Text(
+                        station.code ?? '',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey.shade600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.chevron_right,
+                  color: Colors.grey,
+                ),
+              ],
+            ),
+          )),
     );
   }
 }

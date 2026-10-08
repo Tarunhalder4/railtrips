@@ -11,7 +11,7 @@ import '../Utils/function.dart';
 class TrainSearchScreen extends StatelessWidget {
   TrainSearchScreen({super.key});
 
-  final Rx<TrainStation> selectedStationTo = TrainStation(code: "DLI", name: "Delhi").obs;
+  final Rx<TrainStation> selectedStationTo = TrainStation(code: "GWL", name: "Gwalior").obs;
 
   final Rx<TrainStation> selectedStationFrom = TrainStation(code: "DLI", name: "Delhi").obs;
 
@@ -26,13 +26,22 @@ class TrainSearchScreen extends StatelessWidget {
               Obx(
                 () => InfoRowCard(
                   onTapLeft: () async {
-                    selectedStationFrom.value = await Get.to(
-                      () => SearchStationScreen(
-                        isDeparture: false,
-                      ),
+                    TrainStation value = await Get.to(
+                      () => SearchStationScreen(),
                       transition: Transition.rightToLeft,
                       duration: const Duration(milliseconds: 500),
                     );
+
+                    if (selectedStationTo.value.code == value.code) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Error: Source and Destination Station must not be same'),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    } else {
+                      selectedStationFrom.value = value;
+                    }
                   },
                   title1: "From",
                   title2: selectedStationFrom.value.name,
@@ -42,13 +51,22 @@ class TrainSearchScreen extends StatelessWidget {
               Obx(
                 () => InfoRowCard(
                   onTapLeft: () async {
-                    selectedStationTo.value = await Get.to(
-                      () => SearchStationScreen(
-                        isDeparture: false,
-                      ),
+                    TrainStation value = await Get.to(
+                      () => SearchStationScreen(),
                       transition: Transition.rightToLeft,
                       duration: const Duration(milliseconds: 500),
                     );
+
+                    if (selectedStationFrom.value.code == value.code) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Error: Source and Destination Station must not be same'),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    } else {
+                      selectedStationTo.value = value;
+                    }
                   },
                   title1: "To",
                   leftIcon: Icons.pin_drop_outlined,
@@ -61,16 +79,20 @@ class TrainSearchScreen extends StatelessWidget {
                       CommonButtonWidget.pickDate(context);
                     },
                     title1: "DATE",
-                    title2: "${CommonButtonWidget.selectedDate.value.day.toString()}/${CommonButtonWidget.selectedDate.value.month.toString()}/${CommonButtonWidget.selectedDate.value.year.toString()}",
-                    // title3: dowShort(CommonButtonWidget.selectedDate.value.weekday),
                     title3: formatDate(CommonButtonWidget.selectedDate.value),
                     leftIcon: Icons.calendar_month),
               ),
               SizedBox(height: 40),
               GradientButton(
                 onPressed: () => {
-                  Get.to(TrainSearchResultScreen(from: "DLI", to: "GWL", date: "10/10/2026"))
-                  //"${CommonButtonWidget.selectedDate.value.day.toString()}/${CommonButtonWidget.selectedDate.value.month.toString()}/${CommonButtonWidget.selectedDate.value.year.toString()}"))
+                  Get.to(TrainSearchResultScreen(
+                      // from: "DLI",
+                      // to: "GWL",
+                      // date: "10/10/2026")
+
+                      from: selectedStationTo.value.code,
+                      to: selectedStationFrom.value.code,
+                      date: "${CommonButtonWidget.selectedDate.value.day.toString()}/${CommonButtonWidget.selectedDate.value.month.toString()}/${CommonButtonWidget.selectedDate.value.year.toString()}"))
                 },
                 text: "SEARCH",
               ),

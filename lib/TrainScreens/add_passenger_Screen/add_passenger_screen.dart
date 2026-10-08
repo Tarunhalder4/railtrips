@@ -10,7 +10,7 @@ class AddPassengerScreen extends StatelessWidget {
   final String to;
   final String date;
   final String classCode;
-  final String mobile;
+  final String price;
 
   AddPassengerScreen({
     super.key,
@@ -19,7 +19,7 @@ class AddPassengerScreen extends StatelessWidget {
     required this.to,
     required this.date,
     required this.classCode,
-    required this.mobile,
+    required this.price,
   });
 
   final PassengerController controller = Get.put(PassengerController());
@@ -113,10 +113,10 @@ class AddPassengerScreen extends StatelessWidget {
                       to: to,
                       date: date,
                       classCode: classCode,
-                      mobile: mobile,
+                      mobile: controller.mobileController.text.trim(),
                     );
 
-                    showAccountDialog(context);
+                    showAccountDialog(context, request, price);
                   }
                 },
                 child: const Text(
