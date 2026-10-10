@@ -64,7 +64,7 @@ class PassengerCard extends StatelessWidget {
               ),
 
               // Remove
-              if(controller.passengers.length > 1)
+              if(controller.passengers.length > 1 && index > 0)
                 IconButton(
                   onPressed: () {
                     controller.removePassenger(index);
