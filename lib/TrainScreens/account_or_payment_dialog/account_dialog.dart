@@ -93,9 +93,10 @@ Widget _accountView({
 
       const SizedBox(height: 8),
 
-      TextFormField(
+      Obx(() => TextFormField(
         controller: controller.emailController,
         keyboardType: TextInputType.emailAddress,
+        readOnly: controller.codeSent.value,
         decoration: InputDecoration(
           hintText: "Enter your email",
           prefixIcon: const Icon(
@@ -105,7 +106,7 @@ Widget _accountView({
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-      ),
+      ),),
 
       const SizedBox(height: 16),
 
