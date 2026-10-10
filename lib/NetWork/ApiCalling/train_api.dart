@@ -22,7 +22,7 @@ class TrainApi {
   static Future<TokenResponse?> getGetToken() async {
     TokenResponse? responseJson;
     try {
-      Uri uri = Uri.parse(Url.train_base_url + "/api/token");
+      Uri uri = Uri.parse("${Url.train_base_url}/api/token");
       Map<String, dynamic> payload = {
         // 'username': 'Tech1',
         // 'password': 'Tech8878',

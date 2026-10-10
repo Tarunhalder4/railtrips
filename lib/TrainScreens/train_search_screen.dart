@@ -92,7 +92,8 @@ class TrainSearchScreen extends StatelessWidget {
 
                       from: selectedStationTo.value.code,
                       to: selectedStationFrom.value.code,
-                      date: "${CommonButtonWidget.selectedDate.value.day.toString()}/${CommonButtonWidget.selectedDate.value.month.toString()}/${CommonButtonWidget.selectedDate.value.year.toString()}"))
+                      date: CommonButtonWidget.selectedDate.value,))
+                      //date: "${CommonButtonWidget.selectedDate.value.month.toString()}/${CommonButtonWidget.selectedDate.value.day.toString()}/${CommonButtonWidget.selectedDate.value.year.toString()}"))
                 },
                 text: "SEARCH",
               ),
