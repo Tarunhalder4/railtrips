@@ -704,6 +704,9 @@ import 'package:makeyourtripapp/Model/TrainModel/train_search_response.dart';
 import 'package:makeyourtripapp/TrainScreens/demo_data.dart';
 import 'package:makeyourtripapp/Constants/colors.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
+import 'package:makeyourtripapp/TrainScreens/show_booking_result.dart';
+import 'package:makeyourtripapp/TrainScreens/show_payment_result.dart';
+import 'package:makeyourtripapp/TrainScreens/show_train_route.dart';
 import 'add_passenger_Screen/add_passenger_screen.dart';
 
 class TrainSearchResultScreen extends StatefulWidget {
@@ -832,8 +835,19 @@ class _TrainSearchResultScreenState
                     itemCount: trainList.length,
                     itemBuilder: (context, index) {
                       final train = trainList[index];
-                      return buildTrainCard(train);
-                    },
+                      return InkWell(
+                        onTap: () {
+                          Get.to(
+                                () => TrainRouteScreen(
+                              trainNumber: train.number,
+                              from: train.originCode,
+                              to: train.destinationCode,
+                            ),
+                          );
+                        },
+                        child: buildTrainCard(train),
+                      );
+                    }
                   ),
                 );
               }),
@@ -901,6 +915,43 @@ class _TrainSearchResultScreenState
               );
             }),
           ),
+
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.more_vert),
+            onSelected: (value) {
+              switch (value) {
+                case 'booking':
+                  Get.to(TrainBookingHistoryScreen());
+                  break;
+
+                case 'payment':
+                  Get.to(TrainPaymentHistoryScreen());
+                  break;
+              }
+            },
+            itemBuilder: (context) => [
+              const PopupMenuItem(
+                value: 'booking',
+                child: Row(
+                  children: [
+                    Icon(Icons.visibility_outlined),
+                    SizedBox(width: 10),
+                    Text('My Booking'),
+                  ],
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'payment',
+                child: Row(
+                  children: [
+                    Icon(Icons.monetization_on),
+                    SizedBox(width: 10),
+                    Text('All Payments'),
+                  ],
+                ),
+              ),
+            ],
+          )
         ],
       ),
     );
