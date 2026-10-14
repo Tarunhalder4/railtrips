@@ -41,7 +41,7 @@ class _SelectSeatPageState extends State<SelectSeatPage> {
   final RxDouble totalPrice = 0.0.obs;
   final RxMap<String, dynamic> seatLayoutData = <String, dynamic>{}.obs;
   final RxBool isLoading = true.obs;
-  late BusSeatLayoutResponse busSeatLayoutResponse;
+  BusSeatLayoutResponse? busSeatLayoutResponse;
   final dataSourceController = Get.put(DataSourceController());
 
   @override
@@ -107,15 +107,17 @@ class _SelectSeatPageState extends State<SelectSeatPage> {
                 child: Column(
                   children: [
                     // Double deck layout
-                    _buildDoubleDeckLayout(busSeatLayoutResponse),
+                    if (busSeatLayoutResponse != null)
+                      _buildDoubleDeckLayout(busSeatLayoutResponse!),
 
-                    // Bus service info
-                    _buildBusServiceInfo(),
+
                   ],
                 ),
               ),
             ),
 
+            // Bus service info
+            _buildBusServiceInfo(),
             // Bottom summary
             _buildBottomSummary(),
           ],
@@ -125,7 +127,6 @@ class _SelectSeatPageState extends State<SelectSeatPage> {
   }
 
   Widget _buildRouteHeader() {
-    print("tarun ui show ");
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -441,78 +442,78 @@ class _SelectSeatPageState extends State<SelectSeatPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: Colors.pink.shade200,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: const Icon(Icons.directions_bus,
-                    color: Colors.pink, size: 20),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Demo Bus Travels',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      '21:15 - 06:05',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Tue, 30 Sept',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Column(
-                children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.star, color: Colors.yellow, size: 16),
-                      const SizedBox(width: 4),
-                      const Text(
-                        '3.4',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const Text(
-                    '114',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 16),
+          // Row(
+          //   children: [
+          //     Container(
+          //       width: 40,
+          //       height: 40,
+          //       decoration: BoxDecoration(
+          //         color: Colors.pink.shade200,
+          //         borderRadius: BorderRadius.circular(4),
+          //       ),
+          //       child: const Icon(Icons.directions_bus,
+          //           color: Colors.pink, size: 20),
+          //     ),
+          //     const SizedBox(width: 12),
+          //     Expanded(
+          //       child: Column(
+          //         crossAxisAlignment: CrossAxisAlignment.start,
+          //         children: [
+          //           const Text(
+          //             'Demo Bus Travels',
+          //             style: TextStyle(
+          //               fontSize: 16,
+          //               fontWeight: FontWeight.bold,
+          //               color: Colors.black87,
+          //             ),
+          //           ),
+          //           const SizedBox(height: 4),
+          //           const Text(
+          //             '21:15 - 06:05',
+          //             style: TextStyle(
+          //               fontSize: 14,
+          //               color: Colors.grey,
+          //             ),
+          //           ),
+          //           const SizedBox(height: 4),
+          //           const Text(
+          //             'Tue, 30 Sept',
+          //             style: TextStyle(
+          //               fontSize: 14,
+          //               color: Colors.grey,
+          //             ),
+          //           ),
+          //         ],
+          //       ),
+          //     ),
+          //     Column(
+          //       children: [
+          //         Row(
+          //           children: [
+          //             const Icon(Icons.star, color: Colors.yellow, size: 16),
+          //             const SizedBox(width: 4),
+          //             const Text(
+          //               '3.4',
+          //               style: TextStyle(
+          //                 fontSize: 14,
+          //                 fontWeight: FontWeight.bold,
+          //               ),
+          //             ),
+          //           ],
+          //         ),
+          //         const Text(
+          //           '114',
+          //           style: TextStyle(
+          //             fontSize: 12,
+          //             color: Colors.grey,
+          //           ),
+          //         ),
+          //       ],
+          //     ),
+          //   ],
+          // ),
+          //
+          // const SizedBox(height: 16),
 
           // Legend
           _buildLegend(),

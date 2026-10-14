@@ -9,6 +9,7 @@ import 'package:makeyourtripapp/NetWork/ApiCalling/user_account_api.dart';
 import 'package:makeyourtripapp/Utils/shared_pref.dart';
 import '../../../NetWork/url.dart';
 import '../../../FlightScreens/traveller_selection_page.dart';
+import '../../../Utils/function.dart';
 
 Future<bool> isConnected() async {
   var connectivityResult = await Connectivity().checkConnectivity();
@@ -175,6 +176,10 @@ String formatDate(String inputDate) {
   } catch (e) {
     return "Invalid date";
   }
+}
+
+String formatDate1(DateTime d) {
+  return "${d.day} ${monthShort(d.month)} '${d.year % 100}, ${dowShort(d.weekday)}";
 }
 
 /////////////change this time  "9999-12-30T23:55:00" to  10-Jan-2025 11:25 AM
