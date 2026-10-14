@@ -56,15 +56,14 @@ class _HotelSearchCityScreenState extends State<HotelSearchCityScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: redCA0,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Get.back(),
         ),
         title: CommonTextWidget.PoppinsBold(
           text: "Select Destination City",
-          color: Colors.white,
+          color: Colors.black,
           fontSize: 16,
         ),
         centerTitle: true,
@@ -88,7 +87,6 @@ class _HotelSearchCityScreenState extends State<HotelSearchCityScreen> {
                   hintText: "Enter city name",
                   prefixIcon: Icon(
                     Icons.search,
-                    color: redCA0,
                   ),
                   border: InputBorder.none,
                   contentPadding:
@@ -202,12 +200,11 @@ class _HotelSearchCityScreenState extends State<HotelSearchCityScreen> {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: redCA0.withOpacity(0.1),
+          color: Colors.black.withOpacity(0.1),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(
           Icons.hotel,
-          color: redCA0,
           size: 20,
         ),
       ),
@@ -245,12 +242,12 @@ class _HotelSearchCityScreenState extends State<HotelSearchCityScreen> {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: redCA0.withOpacity(0.1),
+          color: Colors.black.withOpacity(0.1),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(
           Icons.location_city_outlined,
-          color: redCA0,
+          color: Colors.black,
           size: 20,
         ),
       ),

@@ -1,10 +1,8 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/bus_api.dart';
 import 'package:makeyourtripapp/Constants/colors.dart';
 import 'package:makeyourtripapp/Screens/Utills/common_text_widget.dart';
-
 import '../Model/BusModel/bus_city.dart';
 
 class BusDepotSearchScreen extends StatefulWidget {
@@ -33,27 +31,27 @@ class _BusDepotSearchScreenState extends State<BusDepotSearchScreen> {
     super.initState();
   }
 
-  void _filterBusCities(String query) async {
-    if (query.isEmpty) {
+  Future<void> _fetchBusCities(String query) async {
+    if (query.trim().isEmpty) {
       _filteredBusCities.clear();
       return;
     }
 
-    setState(() async {
-      _isLoading.value = true;
-      try {
-        sleep(const Duration(milliseconds: 500));
-        List<BusCity> list = await BusApi.getSuggestion(query);
-        _filteredBusCities.clear();
-        _filteredBusCities.addAll(list);
-        _filteredBusCities.refresh();
-      } catch (e) {
-        print('Error fetching bus cities: $e');
-        _filteredBusCities.clear();
-      } finally {
-        _isLoading.value = false;
-      }
-    });
+    _isLoading.value = true;
+
+    try {
+      await Future.delayed(const Duration(milliseconds: 1000));
+
+      final List<BusCity> list =
+      await BusApi.getSuggestion(query.trim());
+
+      _filteredBusCities.assignAll(list);
+    } catch (e) {
+      debugPrint('Error fetching bus cities: $e');
+      _filteredBusCities.clear();
+    } finally {
+      _isLoading.value = false;
+    }
   }
 
   @override
@@ -61,17 +59,16 @@ class _BusDepotSearchScreenState extends State<BusDepotSearchScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: redCA0,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Get.back(),
         ),
         title: CommonTextWidget.PoppinsBold(
           text: widget.isDeparture
               ? "Select Departure City"
               : "Select Destination City",
-          color: Colors.white,
+          color: Colors.black,
           fontSize: 16,
         ),
         centerTitle: true,
@@ -89,7 +86,7 @@ class _BusDepotSearchScreenState extends State<BusDepotSearchScreen> {
               ),
               child: TextField(
                 controller: _controller,
-                onChanged: _filterBusCities,
+                onChanged: _fetchBusCities,
                 decoration: InputDecoration(
                   labelText: widget.isDeparture ? "From City" : "To City",
                   hintText: "Enter city name",
@@ -97,7 +94,6 @@ class _BusDepotSearchScreenState extends State<BusDepotSearchScreen> {
                     widget.isDeparture
                         ? Icons.location_on
                         : Icons.location_on_outlined,
-                    color: redCA0,
                   ),
                   border: InputBorder.none,
                   contentPadding:
@@ -193,12 +189,11 @@ class _BusDepotSearchScreenState extends State<BusDepotSearchScreen> {
                         leading: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: redCA0.withOpacity(0.1),
+                            color: Colors.grey.withOpacity(0.4),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
                             Icons.directions_bus,
-                            color: redCA0,
                             size: 20,
                           ),
                         ),

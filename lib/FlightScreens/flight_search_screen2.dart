@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/Constants/colors.dart';
-import 'package:makeyourtripapp/Constants/images.dart';
 import 'package:makeyourtripapp/Controller/flight_search_controller.dart';
 import 'package:makeyourtripapp/Screens/Utills/UtillsFunction/utills.dart';
 import 'package:makeyourtripapp/FlightScreens/one_two_way_search_page.dart';
-import '../../../../Utils/animated_page.dart';
 
 class FlightSearchScreen extends StatelessWidget {
   FlightSearchScreen({Key? key}) : super(key: key);

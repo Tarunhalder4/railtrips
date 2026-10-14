@@ -3,9 +3,7 @@ import 'package:get/get.dart';
 import 'package:makeyourtripapp/Model/HotelModel/ResponseModel/hotel_suggestion.dart';
 import 'package:makeyourtripapp/Screens/Utills/UtillsFunction/utills.dart';
 import '../Constants/colors.dart';
-import '../Constants/images.dart';
 import '../FlightScreens/flight_search_screen2.dart';
-import '../Model/HotelModel/ResponseModel/city_model.dart';
 import 'hotel_search_city_screen.dart';
 import 'hotel_search_result.dart';
 

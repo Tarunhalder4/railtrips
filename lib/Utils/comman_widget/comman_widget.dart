@@ -51,11 +51,7 @@ void showLoginDialog(BuildContext context) {
                 // Mobile Number Input
                 Obx(() => Align(
                       alignment: Alignment.centerLeft,
-                      child: selectedTab == 0
-                          ? Text("Mobile Number",
-                              style: TextStyle(fontSize: 16))
-                          : Text("Email Address",
-                              style: TextStyle(fontSize: 16)),
+                      child: selectedTab == 0 ? Text("Mobile Number", style: TextStyle(fontSize: 16)) : Text("Email Address", style: TextStyle(fontSize: 16)),
                     )),
                 SizedBox(height: 8),
                 Row(
@@ -65,23 +61,13 @@ void showLoginDialog(BuildContext context) {
                         () => TextField(
                           controller: emailAndPhoneController,
                           maxLength: selectedTab == 0 ? 10 : 50,
-                          keyboardType: selectedTab == 0
-                              ? TextInputType.number
-                              : TextInputType.emailAddress,
-                          inputFormatters: selectedTab == 0
-                              ? [FilteringTextInputFormatter.digitsOnly]
-                              : [],
+                          keyboardType: selectedTab == 0 ? TextInputType.number : TextInputType.emailAddress,
+                          inputFormatters: selectedTab == 0 ? [FilteringTextInputFormatter.digitsOnly] : [],
                           // No restriction for email input
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10)),
-                            hintText: selectedTab == 0
-                                ? "Enter mobile number"
-                                : "Enter Email Address",
-                            errorText:
-                                emailAndPhoneError.value.isNotEmpty
-                                    ? emailAndPhoneError.value
-                                    : null,
+                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                            hintText: selectedTab == 0 ? "Enter mobile number" : "Enter Email Address",
+                            errorText: emailAndPhoneError.value.isNotEmpty ? emailAndPhoneError.value : null,
                           ),
                         ),
                       ),
@@ -97,15 +83,10 @@ void showLoginDialog(BuildContext context) {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: redCA0,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                     ),
                     onPressed: () async {
-                      var value = selectedTab == 0
-                          ? mobileValidation(
-                              emailAndPhoneController.text, emailAndPhoneError)
-                          : emailValidation(
-                              emailAndPhoneController.text, emailAndPhoneError);
+                      var value = selectedTab == 0 ? mobileValidation(emailAndPhoneController.text, emailAndPhoneError) : emailValidation(emailAndPhoneController.text, emailAndPhoneError);
 
                       if (value) {
                         Center(
@@ -116,26 +97,18 @@ void showLoginDialog(BuildContext context) {
                           ),
                         );
 
-                        var response = await UserAccountApi.sendOTP(
-                            selectedTab == 0 ? "mobile" : "email",
-                            emailAndPhoneController.value.text);
+                        var response = await UserAccountApi.sendOTP(selectedTab == 0 ? "mobile" : "email", emailAndPhoneController.value.text);
 
                         String status = response["Status"];
                         // String message = response["ErrorMsg"]; // Unused variable
 
                         if (status == "1") {
                           Navigator.pop(context);
-                          showOtpDialog(
-                              context,
-                              selectedTab == 0
-                                  ? "Mobile Number"
-                                  : "Email Address",
-                              emailAndPhoneController.value.text);
+                          showOtpDialog(context, selectedTab == 0 ? "Mobile Number" : "Email Address", emailAndPhoneController.value.text);
                         }
                       }
                     },
-                    child: Text("CONTINUE",
-                        style: TextStyle(fontSize: 18, color: Colors.white)),
+                    child: Text("CONTINUE", style: TextStyle(fontSize: 18, color: Colors.white)),
                   ),
                 ),
                 SizedBox(height: 15),
@@ -146,14 +119,12 @@ void showLoginDialog(BuildContext context) {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: redCA0,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                     ),
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    child: Text("CANCEL",
-                        style: TextStyle(fontSize: 18, color: Colors.white)),
+                    child: Text("CANCEL", style: TextStyle(fontSize: 18, color: Colors.white)),
                   ),
                 ),
                 SizedBox(height: 15),
@@ -206,8 +177,7 @@ void showOtpDialog(BuildContext context, String type, String mobileOrEmail) {
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Tab Selection
-                TextWidget("$type OTP verification",
-                    fontSize: 20, color: Colors.black, bold: true),
+                TextWidget("$type OTP verification", fontSize: 20, color: Colors.black, bold: true),
                 SizedBox(height: 20),
                 Obx(
                   () => TextField(
@@ -215,12 +185,9 @@ void showOtpDialog(BuildContext context, String type, String mobileOrEmail) {
                     keyboardType: TextInputType.number,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10)),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                       hintText: "Enter $type OTP",
-                      errorText: OTPError.value.isNotEmpty
-                          ? OTPError.value
-                          : null,
+                      errorText: OTPError.value.isNotEmpty ? OTPError.value : null,
                     ),
                   ),
                 ),
@@ -234,45 +201,36 @@ void showOtpDialog(BuildContext context, String type, String mobileOrEmail) {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: redCA0,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                     ),
                     onPressed: () async {
                       CircularProgressIndicator();
 
                       Future<Map<String, dynamic>>? verifyResponse;
                       if (type == "Email Address") {
-                        verifyResponse = UserAccountApi.verifyOTP(
-                            "email", mobileOrEmail, OTPController.value.text);
+                        verifyResponse = UserAccountApi.verifyOTP("email", mobileOrEmail, OTPController.value.text);
                       } else if (type == "Mobile Number") {
-                        verifyResponse = UserAccountApi.verifyOTP(
-                            "mobile", mobileOrEmail, OTPController.value.text);
+                        verifyResponse = UserAccountApi.verifyOTP("mobile", mobileOrEmail, OTPController.value.text);
                       }
 
-                      Map<String, dynamic>? message =
-                          await verifyResponse; // Await the future
+                      Map<String, dynamic>? message = await verifyResponse; // Await the future
 
                       if (message?["Status"] == "1") {
-                        Future<Map<String, dynamic>?> customerProfileResponse =
-                            UserAccountApi.customerProfile(message?["user_id"]);
-                        Map<String, dynamic>? profileResponse =
-                            await customerProfileResponse;
+                        Future<Map<String, dynamic>?> customerProfileResponse = UserAccountApi.customerProfile(message?["user_id"]);
+                        Map<String, dynamic>? profileResponse = await customerProfileResponse;
 
                         if (profileResponse?["Status"] == "1") {
                           SharedPref.saveUserData(profileResponse!);
                           UserProfileDataController userProfileController;
 
                           // Controller is always initialized in main.dart
-                            userProfileController =
-                                Get.find<UserProfileDataController>();
+                          userProfileController = Get.find<UserProfileDataController>();
 
-                          userProfileController
-                              .updateFromResponse(profileResponse);
+                          userProfileController.updateFromResponse(profileResponse);
 
                           Navigator.pop(context);
                         } else {
-                          Fluttertoast.showToast(
-                              msg: profileResponse?["ErrorMsg"]);
+                          Fluttertoast.showToast(msg: profileResponse?["ErrorMsg"]);
                         }
                       }
 
@@ -287,8 +245,7 @@ void showOtpDialog(BuildContext context, String type, String mobileOrEmail) {
                       //   ],
                       // );
                     },
-                    child: Text("LOGIN",
-                        style: TextStyle(fontSize: 18, color: Colors.white)),
+                    child: Text("LOGIN", style: TextStyle(fontSize: 18, color: Colors.white)),
                   ),
                 ),
                 SizedBox(height: 15),
@@ -299,14 +256,12 @@ void showOtpDialog(BuildContext context, String type, String mobileOrEmail) {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: redCA0,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                     ),
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    child: Text("CANCEL",
-                        style: TextStyle(fontSize: 18, color: Colors.white)),
+                    child: Text("CANCEL", style: TextStyle(fontSize: 18, color: Colors.white)),
                   ),
                 ),
                 SizedBox(height: 15),
@@ -322,8 +277,7 @@ void showOtpDialog(BuildContext context, String type, String mobileOrEmail) {
 class FileSaver {
   static const platform = MethodChannel('com.tarun.flutter/save_pdf');
 
-  static Future<void> savePdfToDownloads(
-      String fileName, Uint8List bytes) async {
+  static Future<void> savePdfToDownloads(String fileName, Uint8List bytes) async {
     await platform.invokeMethod('savePdfToDownloads', {
       'fileName': fileName,
       'bytes': bytes,
@@ -333,14 +287,10 @@ class FileSaver {
 
 Future<void> downloadTicket(FlightItinerary flightItinerary) async {
   final pdf = pw.Document();
-  final notoFont =
-      pw.Font.ttf(await rootBundle.load('assets/fonts/lato.regular.ttf'));
-  final mainFont =
-      pw.Font.ttf(await rootBundle.load("assets/fonts/Poppins-Bold.ttf"));
+  final notoFont = pw.Font.ttf(await rootBundle.load('assets/fonts/lato.regular.ttf'));
+  final mainFont = pw.Font.ttf(await rootBundle.load("assets/fonts/Poppins-Bold.ttf"));
   final logoImage = pw.MemoryImage(
-    (await rootBundle.load('assets/images/flight_between.png'))
-        .buffer
-        .asUint8List(),
+    (await rootBundle.load('assets/images/flight_between.png')).buffer.asUint8List(),
   );
   pdf.addPage(
     pw.Page(
@@ -361,10 +311,8 @@ Future<void> downloadTicket(FlightItinerary flightItinerary) async {
                   pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.end,
                     children: [
-                      pw.Text("Booking ID: ${flightItinerary.bookingId}",
-                          style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-                      pw.Text(
-                          "Booked on: ${formatDateTime(flightItinerary.lastTicketDate ?? "")}"),
+                      pw.Text("Booking ID: ${flightItinerary.bookingId}", style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+                      pw.Text("Booked on: ${formatDateTime(flightItinerary.lastTicketDate ?? "")}"),
                       pw.Text("Agency: GLOBAL TRAVEL SERVICES"),
                       pw.Text("Email: acvishva.team@gmail.com"),
                       pw.Text("Mobile: 8016617532"),
@@ -396,13 +344,11 @@ Future<void> downloadTicket(FlightItinerary flightItinerary) async {
 
               //pw.Text("Tuesday, February 04, 2025"),
               pw.Text(
-                formatFullDate(
-                    flightItinerary.segments?.first.origin?.depTime ?? ""),
+                formatFullDate(flightItinerary.segments?.first.origin?.depTime ?? ""),
                 style: pw.TextStyle(fontSize: 12),
               ),
               pw.SizedBox(height: 8),
-              pw.Text("PNR: ${flightItinerary.pNR}",
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+              pw.Text("PNR: ${flightItinerary.pNR}", style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
 
               pw.SizedBox(height: 12),
 
@@ -414,28 +360,17 @@ Future<void> downloadTicket(FlightItinerary flightItinerary) async {
                       final depTime = segment.origin?.depTime;
                       final arrTime = segment.destination?.arrTime;
 
-                      final depDate = depTime != null
-                          ? DateFormat('EEE dd-MMM-yyyy')
-                              .format(DateTime.parse(depTime))
-                          : '';
-                      final arrDate = arrTime != null
-                          ? DateFormat('EEE dd-MMM-yyyy')
-                              .format(DateTime.parse(arrTime))
-                          : '';
+                      final depDate = depTime != null ? DateFormat('EEE dd-MMM-yyyy').format(DateTime.parse(depTime)) : '';
+                      final arrDate = arrTime != null ? DateFormat('EEE dd-MMM-yyyy').format(DateTime.parse(arrTime)) : '';
 
-                      final depTimeOnly = depTime != null
-                          ? DateFormat('HH:mm').format(DateTime.parse(depTime))
-                          : '';
-                      final arrTimeOnly = arrTime != null
-                          ? DateFormat('HH:mm').format(DateTime.parse(arrTime))
-                          : '';
+                      final depTimeOnly = depTime != null ? DateFormat('HH:mm').format(DateTime.parse(depTime)) : '';
+                      final arrTimeOnly = arrTime != null ? DateFormat('HH:mm').format(DateTime.parse(arrTime)) : '';
 
                       return pw.Container(
                         margin: const pw.EdgeInsets.only(bottom: 8),
                         padding: const pw.EdgeInsets.all(8),
                         decoration: pw.BoxDecoration(
-                          border:
-                              pw.Border.all(color: PdfColors.blue, width: 1),
+                          border: pw.Border.all(color: PdfColors.blue, width: 1),
                           borderRadius: pw.BorderRadius.circular(4),
                         ),
                         child: pw.Column(
@@ -443,44 +378,31 @@ Future<void> downloadTicket(FlightItinerary flightItinerary) async {
                           children: [
                             pw.Text(
                               "${segment.airline?.airlineName ?? ''} ${segment.airline?.flightNumber ?? ''}, Craft: ${segment.craft ?? ''}",
-                              style:
-                                  pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                              style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
                             ),
-                            pw.Text(
-                                "(Operated by: ${segment.airline?.airlineCode ?? ''})"),
+                            pw.Text("(Operated by: ${segment.airline?.airlineCode ?? ''})"),
                             pw.SizedBox(height: 4),
                             pw.Row(
-                              mainAxisAlignment:
-                                  pw.MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                               children: [
                                 pw.Column(children: [
                                   pw.Text(depDate),
-                                  pw.Text(
-                                      "${origin?.cityCode ?? ''} $depTimeOnly",
-                                      style: pw.TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: pw.FontWeight.bold)),
+                                  pw.Text("${origin?.cityCode ?? ''} $depTimeOnly", style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
                                   pw.Text("${origin?.airportName ?? ''}"),
                                 ]),
                                 pw.Column(children: [
                                   pw.Text("Duration"),
-                                  pw.Text(
-                                      "${(segment.duration! ~/ 60).toString().padLeft(2, '0')}H:${(segment.duration! % 60).toString().padLeft(2, '0')}M"),
+                                  pw.Text("${(segment.duration! ~/ 60).toString().padLeft(2, '0')}H:${(segment.duration! % 60).toString().padLeft(2, '0')}M"),
                                 ]),
                                 pw.Column(children: [
                                   pw.Text(arrDate),
-                                  pw.Text(
-                                      "${destination?.cityCode ?? ''} $arrTimeOnly",
-                                      style: pw.TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: pw.FontWeight.bold)),
+                                  pw.Text("${destination?.cityCode ?? ''} $arrTimeOnly", style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
                                   pw.Text("${destination?.airportName ?? ''}"),
                                 ]),
                               ],
                             ),
                             pw.SizedBox(height: 4),
-                            pw.Text(
-                                "Baggage: ${segment.baggage ?? '15KG'} | Cabin: ${segment.cabinBaggage ?? '7KG'} | Class: Economy"),
+                            pw.Text("Baggage: ${segment.baggage ?? '15KG'} | Cabin: ${segment.cabinBaggage ?? '7KG'} | Class: Economy"),
                           ],
                         ),
                       );
@@ -491,19 +413,9 @@ Future<void> downloadTicket(FlightItinerary flightItinerary) async {
               pw.SizedBox(height: 16),
 
               // Traveller Details Table
-              pw.Text("Traveller Details",
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+              pw.Text("Traveller Details", style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
               pw.TableHelper.fromTextArray(
-                headers: [
-                  'Passenger',
-                  'Airline PNR',
-                  'Ticket No',
-                  'Insurance',
-                  'Seat',
-                  'Meal',
-                  'Baggage',
-                  'Status'
-                ],
+                headers: ['Passenger', 'Airline PNR', 'Ticket No', 'Insurance', 'Seat', 'Meal', 'Baggage', 'Status'],
                 // data: [
                 //   ['Mrs Vinodini Barman', 'PUNHWI', 'Not Confirmed', '-', '-', '-', '-', ''],
                 // ],
@@ -523,23 +435,18 @@ Future<void> downloadTicket(FlightItinerary flightItinerary) async {
                     [],
 
                 border: pw.TableBorder.all(width: 0.5, color: PdfColors.grey),
-                headerStyle:
-                    pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
+                headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
                 cellPadding: const pw.EdgeInsets.all(4),
               ),
 
               pw.SizedBox(height: 20),
-              pw.Center(
-                  child:
-                      pw.Text("Thank you for booking with tourquest.travel")),
+              pw.Center(child: pw.Text("Thank you for booking with tourquest.travel")),
 
               pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   // Title
-                  pw.Text("Fare Summary",
-                      style: pw.TextStyle(
-                          fontSize: 16, fontWeight: pw.FontWeight.bold)),
+                  pw.Text("Fare Summary", style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
                   pw.SizedBox(height: 4),
 
                   // Payment message
@@ -552,30 +459,17 @@ Future<void> downloadTicket(FlightItinerary flightItinerary) async {
                   pw.TableHelper.fromTextArray(
                     headers: ['Fare Details', 'Amount \u20B9'],
                     data: [
-                      [
-                        'Basic Fare',
-                        '\u20B9 ${flightItinerary.fare?.baseFare ?? 0}'
-                      ],
+                      ['Basic Fare', '\u20B9 ${flightItinerary.fare?.baseFare ?? 0}'],
                       ['Taxes', '\u20B9 ${flightItinerary.fare?.tax ?? 0}'],
                       ['K3', '\u20B9 ${flightItinerary.fare?.yQTax ?? 0}'],
-                      [
-                        'Discount',
-                        '\u20B9 ${flightItinerary.fare?.discount?.toStringAsFixed(2) ?? "0.00"}'
-                      ],
-                      [
-                        'Total',
-                        '\u20B9 ${flightItinerary.fare?.offeredFare?.toStringAsFixed(2) ?? "0.00"}'
-                      ],
+                      ['Discount', '\u20B9 ${flightItinerary.fare?.discount?.toStringAsFixed(2) ?? "0.00"}'],
+                      ['Total', '\u20B9 ${flightItinerary.fare?.offeredFare?.toStringAsFixed(2) ?? "0.00"}'],
                     ],
-                    headerStyle: pw.TextStyle(
-                        font: notoFont, fontWeight: pw.FontWeight.bold),
-                    cellStyle: pw.TextStyle(
-                        font: notoFont, fontWeight: pw.FontWeight.bold),
-                    headerDecoration:
-                        pw.BoxDecoration(color: PdfColors.grey200),
+                    headerStyle: pw.TextStyle(font: notoFont, fontWeight: pw.FontWeight.bold),
+                    cellStyle: pw.TextStyle(font: notoFont, fontWeight: pw.FontWeight.bold),
+                    headerDecoration: pw.BoxDecoration(color: PdfColors.grey200),
                     cellPadding: const pw.EdgeInsets.all(8),
-                    border:
-                        pw.TableBorder.all(width: 0.5, color: PdfColors.grey),
+                    border: pw.TableBorder.all(width: 0.5, color: PdfColors.grey),
                   ),
 
                   pw.SizedBox(height: 12),
@@ -588,8 +482,7 @@ Future<void> downloadTicket(FlightItinerary flightItinerary) async {
                       pw.Expanded(
                         child: pw.Text(
                           "You can always view, change or cancel your booking online at: tourquest.travel (https://tourquest.travel)",
-                          style: pw.TextStyle(
-                              fontSize: 10, fontWeight: pw.FontWeight.bold),
+                          style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
                         ),
                       )
                     ],
@@ -610,11 +503,9 @@ Future<void> downloadTicket(FlightItinerary flightItinerary) async {
 }
 
 // New download function for the new response format
-Future<void> downloadTicketNew(
-    NewBookingResponse bookingData, bool isBus) async {
+Future<void> downloadTicketNew(NewBookingResponse bookingData, bool isBus) async {
   final pdf = pw.Document();
-  final notoFont =
-      pw.Font.ttf(await rootBundle.load('assets/fonts/lato.regular.ttf'));
+  final notoFont = pw.Font.ttf(await rootBundle.load('assets/fonts/lato.regular.ttf'));
 
   pdf.addPage(
     pw.Page(
@@ -629,19 +520,13 @@ Future<void> downloadTicketNew(
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
-                  pw.Text(isBus ? "Bus Ticket" : "Flight Ticket",
-                      style: pw.TextStyle(fontSize: 16)),
+                  pw.Text(isBus ? "Bus Ticket" : "Flight Ticket", style: pw.TextStyle(fontSize: 16)),
                   pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.end,
                     children: [
-                      pw.Text("Booking ID: ${bookingData.bookingId ?? ""}",
-                          style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-                      pw.Text("PNR: ${bookingData.pnr ?? ""}",
-                          style: pw.TextStyle(
-                              fontWeight: pw.FontWeight.bold,
-                              color: PdfColors.blue700)),
-                      pw.Text(
-                          "Booked on: ${formatNewDateTime(bookingData.bookingDate ?? "")}"),
+                      pw.Text("Booking ID: ${bookingData.bookingId ?? ""}", style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+                      pw.Text("PNR: ${bookingData.pnr ?? ""}", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, color: PdfColors.blue700)),
+                      pw.Text("Booked on: ${formatNewDateTime(bookingData.bookingDate ?? "")}"),
                       pw.Text("Agency: GLOBAL TRAVEL SERVICES"),
                       pw.Text("Email: acvishva.team@gmail.com"),
                       pw.Text("Mobile: 8016617532"),
@@ -661,47 +546,27 @@ Future<void> downloadTicketNew(
                           width: double.infinity,
                           padding: const pw.EdgeInsets.all(12),
                           decoration: pw.BoxDecoration(
-                            color:
-                                isBus ? PdfColors.orange50 : PdfColors.grey100,
-                            border: pw.Border.all(
-                                color: isBus
-                                    ? PdfColors.orange300
-                                    : PdfColors.grey300),
+                            color: isBus ? PdfColors.orange50 : PdfColors.grey100,
+                            border: pw.Border.all(color: isBus ? PdfColors.orange300 : PdfColors.grey300),
                           ),
                           child: pw.Row(
-                            mainAxisAlignment:
-                                pw.MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                             children: [
                               pw.Column(
                                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                                 children: [
                                   pw.Text(
                                     "${bookingData.origin ?? ""} → ${bookingData.destination ?? ""}",
-                                    style: pw.TextStyle(
-                                        fontWeight: pw.FontWeight.bold,
-                                        fontSize: 14,
-                                        font: notoFont),
+                                    style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 14, font: notoFont),
                                   ),
-                                  pw.Text("${segment.operator ?? ""}",
-                                      style: pw.TextStyle(
-                                          fontSize: 12,
-                                          color: PdfColors.grey700)),
+                                  pw.Text("${segment.operator ?? ""}", style: pw.TextStyle(fontSize: 12, color: PdfColors.grey700)),
                                 ],
                               ),
                               pw.Column(
                                 crossAxisAlignment: pw.CrossAxisAlignment.end,
                                 children: [
-                                  pw.Text("${segment.sector ?? ""}",
-                                      style: pw.TextStyle(
-                                          fontWeight: pw.FontWeight.bold,
-                                          fontSize: 14)),
-                                  pw.Text(
-                                      isBus
-                                          ? "Type: ${segment.classType ?? ""}"
-                                          : "Class: ${segment.classType ?? ""}",
-                                      style: pw.TextStyle(
-                                          fontSize: 12,
-                                          color: PdfColors.grey700)),
+                                  pw.Text("${segment.sector ?? ""}", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 14)),
+                                  pw.Text(isBus ? "Type: ${segment.classType ?? ""}" : "Class: ${segment.classType ?? ""}", style: pw.TextStyle(fontSize: 12, color: PdfColors.grey700)),
                                 ],
                               ),
                             ],
@@ -720,29 +585,17 @@ Future<void> downloadTicketNew(
                             children: [
                               // Departure and Arrival
                               pw.Row(
-                                mainAxisAlignment:
-                                    pw.MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                                 children: [
                                   pw.Expanded(
                                     flex: 2,
                                     child: pw.Column(
-                                      crossAxisAlignment:
-                                          pw.CrossAxisAlignment.start,
+                                      crossAxisAlignment: pw.CrossAxisAlignment.start,
                                       children: [
-                                        pw.Text(
-                                            isBus ? "BOARDING" : "DEPARTURE",
-                                            style: pw.TextStyle(
-                                                fontSize: 10,
-                                                color: PdfColors.grey600)),
-                                        pw.Text(
-                                            "${formatNewDateTime(segment.pickupTime ?? "")}",
-                                            style: pw.TextStyle(
-                                                fontWeight: pw.FontWeight.bold,
-                                                fontSize: 14)),
+                                        pw.Text(isBus ? "BOARDING" : "DEPARTURE", style: pw.TextStyle(fontSize: 10, color: PdfColors.grey600)),
+                                        pw.Text("${formatNewDateTime(segment.pickupTime ?? "")}", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 14)),
                                         pw.SizedBox(height: 4),
-                                        pw.Text(segment.origin ?? "",
-                                            style: pw.TextStyle(fontSize: 10),
-                                            maxLines: 3),
+                                        pw.Text(segment.origin ?? "", style: pw.TextStyle(fontSize: 10), maxLines: 3),
                                       ],
                                     ),
                                   ),
@@ -750,10 +603,7 @@ Future<void> downloadTicketNew(
                                     flex: 1,
                                     child: pw.Column(
                                       children: [
-                                        pw.Text("${segment.duration ?? ""}",
-                                            style: pw.TextStyle(
-                                                fontSize: 10,
-                                                color: PdfColors.grey600)),
+                                        pw.Text("${segment.duration ?? ""}", style: pw.TextStyle(fontSize: 10, color: PdfColors.grey600)),
                                         pw.SizedBox(height: 4),
                                         pw.Container(
                                           width: 60,
@@ -761,33 +611,19 @@ Future<void> downloadTicketNew(
                                           color: PdfColors.grey400,
                                         ),
                                         pw.SizedBox(height: 4),
-                                        pw.Text("Direct",
-                                            style: pw.TextStyle(
-                                                fontSize: 10,
-                                                color: PdfColors.grey600)),
+                                        pw.Text("Direct", style: pw.TextStyle(fontSize: 10, color: PdfColors.grey600)),
                                       ],
                                     ),
                                   ),
                                   pw.Expanded(
                                     flex: 2,
                                     child: pw.Column(
-                                      crossAxisAlignment:
-                                          pw.CrossAxisAlignment.end,
+                                      crossAxisAlignment: pw.CrossAxisAlignment.end,
                                       children: [
-                                        pw.Text(isBus ? "DROPPING" : "ARRIVAL",
-                                            style: pw.TextStyle(
-                                                fontSize: 10,
-                                                color: PdfColors.grey600)),
-                                        pw.Text(
-                                            "${formatNewDateTime(segment.dropTime ?? "")}",
-                                            style: pw.TextStyle(
-                                                fontWeight: pw.FontWeight.bold,
-                                                fontSize: 14)),
+                                        pw.Text(isBus ? "DROPPING" : "ARRIVAL", style: pw.TextStyle(fontSize: 10, color: PdfColors.grey600)),
+                                        pw.Text("${formatNewDateTime(segment.dropTime ?? "")}", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 14)),
                                         pw.SizedBox(height: 4),
-                                        pw.Text(segment.destination ?? "",
-                                            style: pw.TextStyle(fontSize: 10),
-                                            maxLines: 3,
-                                            textAlign: pw.TextAlign.right),
+                                        pw.Text(segment.destination ?? "", style: pw.TextStyle(fontSize: 10), maxLines: 3, textAlign: pw.TextAlign.right),
                                       ],
                                     ),
                                   ),
@@ -815,9 +651,7 @@ Future<void> downloadTicketNew(
                 child: pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
-                    pw.Text("PASSENGER DETAILS",
-                        style: pw.TextStyle(
-                            fontWeight: pw.FontWeight.bold, fontSize: 12)),
+                    pw.Text("PASSENGER DETAILS", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 12)),
                     pw.SizedBox(height: 8),
                     pw.Table(
                       columnWidths: {
@@ -828,36 +662,23 @@ Future<void> downloadTicketNew(
                       },
                       children: [
                         pw.TableRow(
-                          decoration:
-                              pw.BoxDecoration(color: PdfColors.grey200),
+                          decoration: pw.BoxDecoration(color: PdfColors.grey200),
                           children: [
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(6),
-                              child: pw.Text("Name",
-                                  style: pw.TextStyle(
-                                      fontWeight: pw.FontWeight.bold,
-                                      fontSize: 9)),
+                              child: pw.Text("Name", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9)),
                             ),
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(6),
-                              child: pw.Text("Type",
-                                  style: pw.TextStyle(
-                                      fontWeight: pw.FontWeight.bold,
-                                      fontSize: 9)),
+                              child: pw.Text("Type", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9)),
                             ),
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(6),
-                              child: pw.Text("Gender",
-                                  style: pw.TextStyle(
-                                      fontWeight: pw.FontWeight.bold,
-                                      fontSize: 9)),
+                              child: pw.Text("Gender", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9)),
                             ),
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(6),
-                              child: pw.Text("Seat",
-                                  style: pw.TextStyle(
-                                      fontWeight: pw.FontWeight.bold,
-                                      fontSize: 9)),
+                              child: pw.Text("Seat", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9)),
                             ),
                           ],
                         ),
@@ -866,33 +687,26 @@ Future<void> downloadTicketNew(
                                 children: [
                                   pw.Padding(
                                     padding: const pw.EdgeInsets.all(6),
-                                    child: pw.Text(
-                                        "${passenger.title ?? ""} ${passenger.firstName ?? ""} ${passenger.lastName ?? ""}",
-                                        style: pw.TextStyle(fontSize: 9),
-                                        maxLines: 1),
+                                    child: pw.Text("${passenger.title ?? ""} ${passenger.firstName ?? ""} ${passenger.lastName ?? ""}", style: pw.TextStyle(fontSize: 9), maxLines: 1),
                                   ),
                                   pw.Padding(
                                     padding: const pw.EdgeInsets.all(6),
-                                    child: pw.Text(passenger.paxType ?? "",
-                                        style: pw.TextStyle(fontSize: 9)),
+                                    child: pw.Text(passenger.paxType ?? "", style: pw.TextStyle(fontSize: 9)),
                                   ),
                                   pw.Padding(
                                     padding: const pw.EdgeInsets.all(6),
-                                    child: pw.Text(passenger.gender ?? "",
-                                        style: pw.TextStyle(fontSize: 9)),
+                                    child: pw.Text(passenger.gender ?? "", style: pw.TextStyle(fontSize: 9)),
                                   ),
                                   pw.Padding(
                                     padding: const pw.EdgeInsets.all(6),
-                                    child: pw.Text(passenger.seatNo ?? "",
-                                        style: pw.TextStyle(fontSize: 9)),
+                                    child: pw.Text(passenger.seatNo ?? "", style: pw.TextStyle(fontSize: 9)),
                                   ),
                                 ],
                               );
                             }).toList() ??
                             [],
                       ],
-                      border:
-                          pw.TableBorder.all(width: 0.5, color: PdfColors.grey),
+                      border: pw.TableBorder.all(width: 0.5, color: PdfColors.grey),
                     ),
                   ],
                 ),
@@ -910,9 +724,7 @@ Future<void> downloadTicketNew(
                 child: pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
-                    pw.Text("FARE DETAILS",
-                        style: pw.TextStyle(
-                            fontWeight: pw.FontWeight.bold, fontSize: 12)),
+                    pw.Text("FARE DETAILS", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 12)),
                     pw.SizedBox(height: 8),
                     pw.Table(
                       children: [
@@ -920,17 +732,11 @@ Future<void> downloadTicketNew(
                           children: [
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(8),
-                              child: pw.Text("Base Fare:",
-                                  style: pw.TextStyle(fontSize: 10)),
+                              child: pw.Text("Base Fare:", style: pw.TextStyle(fontSize: 10)),
                             ),
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(8),
-                              child: pw.Text(
-                                  "\u20B9${bookingData.baseFare ?? "0"}",
-                                  style: pw.TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: pw.FontWeight.bold,
-                                      font: notoFont)),
+                              child: pw.Text("\u20B9${bookingData.baseFare ?? "0"}", style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, font: notoFont)),
                             ),
                           ],
                         ),
@@ -938,46 +744,29 @@ Future<void> downloadTicketNew(
                           children: [
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(8),
-                              child: pw.Text("Taxes & Fees:",
-                                  style: pw.TextStyle(fontSize: 10)),
+                              child: pw.Text("Taxes & Fees:", style: pw.TextStyle(fontSize: 10)),
                             ),
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(8),
-                              child: pw.Text(
-                                  " \u20B9 ${bookingData.tax ?? "0"}",
-                                  style: pw.TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: pw.FontWeight.bold,
-                                      font: notoFont)),
+                              child: pw.Text(" \u20B9 ${bookingData.tax ?? "0"}", style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, font: notoFont)),
                             ),
                           ],
                         ),
                         pw.TableRow(
-                          decoration:
-                              pw.BoxDecoration(color: PdfColors.grey100),
+                          decoration: pw.BoxDecoration(color: PdfColors.grey100),
                           children: [
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(8),
-                              child: pw.Text("Total Amount:",
-                                  style: pw.TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: pw.FontWeight.bold,
-                                      font: notoFont)),
+                              child: pw.Text("Total Amount:", style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, font: notoFont)),
                             ),
                             pw.Padding(
                               padding: const pw.EdgeInsets.all(8),
-                              child: pw.Text(
-                                  "\u20B9${bookingData.debitAmount ?? "0"}",
-                                  style: pw.TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: pw.FontWeight.bold,
-                                      font: notoFont)),
+                              child: pw.Text("\u20B9${bookingData.debitAmount ?? "0"}", style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, font: notoFont)),
                             ),
                           ],
                         ),
                       ],
-                      border:
-                          pw.TableBorder.all(width: 0.5, color: PdfColors.grey),
+                      border: pw.TableBorder.all(width: 0.5, color: PdfColors.grey),
                     ),
                   ],
                 ),
@@ -991,57 +780,27 @@ Future<void> downloadTicketNew(
                 padding: const pw.EdgeInsets.all(12),
                 decoration: pw.BoxDecoration(
                   color: isBus ? PdfColors.orange50 : PdfColors.yellow50,
-                  border: pw.Border.all(
-                      color: isBus ? PdfColors.orange200 : PdfColors.yellow200),
+                  border: pw.Border.all(color: isBus ? PdfColors.orange200 : PdfColors.yellow200),
                 ),
                 child: pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
-                    pw.Text("IMPORTANT INFORMATION",
-                        style: pw.TextStyle(
-                            fontWeight: pw.FontWeight.bold,
-                            fontSize: 12,
-                            color: isBus
-                                ? PdfColors.orange800
-                                : PdfColors.orange800)),
+                    pw.Text("IMPORTANT INFORMATION", style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 12, color: isBus ? PdfColors.orange800 : PdfColors.orange800)),
                     pw.SizedBox(height: 8),
                     if (isBus) ...[
-                      pw.Text(
-                          "\u2022 Please arrive at the bus stand at least 30 minutes before departure",
-                          style: pw.TextStyle(fontSize: 10, font: notoFont)),
-                      pw.Text(
-                          "\u2022 Carry a valid ID proof and this ticket for boarding",
-                          style: pw.TextStyle(fontSize: 10, font: notoFont)),
-                      pw.Text(
-                          "\u2022 Boarding Point: ${bookingData.segments?.isNotEmpty == true ? bookingData.segments!.first.origin ?? "Check booking details" : "Check booking details"}",
-                          style: pw.TextStyle(fontSize: 10, font: notoFont)),
-                      pw.Text(
-                          "\u2022 Dropping Point: ${bookingData.segments?.isNotEmpty == true ? bookingData.segments!.first.destination ?? "Check booking details" : "Check booking details"}",
-                          style: pw.TextStyle(fontSize: 10, font: notoFont)),
+                      pw.Text("\u2022 Please arrive at the bus stand at least 30 minutes before departure", style: pw.TextStyle(fontSize: 10, font: notoFont)),
+                      pw.Text("\u2022 Carry a valid ID proof and this ticket for boarding", style: pw.TextStyle(fontSize: 10, font: notoFont)),
+                      pw.Text("\u2022 Boarding Point: ${bookingData.segments?.isNotEmpty == true ? bookingData.segments!.first.origin ?? "Check booking details" : "Check booking details"}", style: pw.TextStyle(fontSize: 10, font: notoFont)),
+                      pw.Text("\u2022 Dropping Point: ${bookingData.segments?.isNotEmpty == true ? bookingData.segments!.first.destination ?? "Check booking details" : "Check booking details"}", style: pw.TextStyle(fontSize: 10, font: notoFont)),
                     ] else ...[
-                      pw.Text(
-                          "\u2022 Please arrive at the airport at least 2 hours before departure",
-                          style: pw.TextStyle(fontSize: 10, font: notoFont)),
-                      pw.Text(
-                          "\u2022 Carry a valid ID proof and this ticket for check-in",
-                          style: pw.TextStyle(fontSize: 10, font: notoFont)),
+                      pw.Text("\u2022 Please arrive at the airport at least 2 hours before departure", style: pw.TextStyle(fontSize: 10, font: notoFont)),
+                      pw.Text("\u2022 Carry a valid ID proof and this ticket for check-in", style: pw.TextStyle(fontSize: 10, font: notoFont)),
                       if (bookingData.segments?.isNotEmpty == true) ...[
-                        pw.Text(
-                            "\u2022 Baggage: ${bookingData.segments!.first.baggage ?? "Check with airline"}",
-                            style: pw.TextStyle(fontSize: 10, font: notoFont)),
+                        pw.Text("\u2022 Baggage: ${bookingData.segments!.first.baggage ?? "Check with airline"}", style: pw.TextStyle(fontSize: 10, font: notoFont)),
                       ],
                     ],
-                    pw.Text("\u2022 PNR: ${bookingData.pnr ?? ""}",
-                        style: pw.TextStyle(
-                            fontSize: 10,
-                            fontWeight: pw.FontWeight.bold,
-                            font: notoFont)),
-                    pw.Text(
-                        "\u2022 Booking Status: ${bookingData.bookingStatus ?? ""}",
-                        style: pw.TextStyle(
-                            fontSize: 10,
-                            fontWeight: pw.FontWeight.bold,
-                            font: notoFont)),
+                    pw.Text("\u2022 PNR: ${bookingData.pnr ?? ""}", style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, font: notoFont)),
+                    pw.Text("\u2022 Booking Status: ${bookingData.bookingStatus ?? ""}", style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, font: notoFont)),
                   ],
                 ),
               ),
@@ -1055,8 +814,7 @@ Future<void> downloadTicketNew(
                   pw.Expanded(
                     child: pw.Text(
                       "You can always view, change or cancel your booking online at: tourquest.travel (https://tourquest.travel)",
-                      style: pw.TextStyle(
-                          fontSize: 10, fontWeight: pw.FontWeight.bold),
+                      style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
                     ),
                   )
                 ],
@@ -1069,20 +827,14 @@ Future<void> downloadTicketNew(
   );
 
   final Uint8List pdfBytes = await pdf.save();
-  await FileSaver.savePdfToDownloads(
-      "${isBus ? "bus" : "flight"}_ticket_${bookingData.bookingId ?? "ticket"}.pdf",
-      pdfBytes);
-  Fluttertoast.showToast(
-      msg: "${isBus ? "Bus" : "Flight"} Ticket Downloaded successfully");
+  await FileSaver.savePdfToDownloads("${isBus ? "bus" : "flight"}_ticket_${bookingData.bookingId ?? "ticket"}.pdf", pdfBytes);
+  Fluttertoast.showToast(msg: "${isBus ? "Bus" : "Flight"} Ticket Downloaded successfully");
 }
 
 // Hotel Voucher Download Function
-Future<void> downloadHotelVoucher(
-    HotelBookingDetailResponse bookingData) async
-{
+Future<void> downloadHotelVoucher(HotelBookingDetailResponse bookingData) async {
   final pdf = pw.Document();
-  final notoFont =
-      pw.Font.ttf(await rootBundle.load('assets/fonts/lato.regular.ttf'));
+  final notoFont = pw.Font.ttf(await rootBundle.load('assets/fonts/lato.regular.ttf'));
 
   final result = bookingData.getBookingDetailResult;
   if (result == null) {
@@ -1423,8 +1175,7 @@ Future<void> downloadHotelVoucher(
                           "RoomType: ${room.roomTypeName ?? 'N/A'}",
                           style: pw.TextStyle(fontSize: 10, font: notoFont),
                         ),
-                        if (room.hotelPassenger != null &&
-                            room.hotelPassenger!.isNotEmpty) ...[
+                        if (room.hotelPassenger != null && room.hotelPassenger!.isNotEmpty) ...[
                           pw.SizedBox(height: 8),
                           pw.Text(
                             "Guest Details",
@@ -1499,8 +1250,7 @@ Future<void> downloadHotelVoucher(
               // Cancellation Policy
               if (result.rooms != null && result.rooms!.isNotEmpty)
                 ...result.rooms!.map((room) {
-                  if (room.cancelPolicies == null ||
-                      room.cancelPolicies!.isEmpty) {
+                  if (room.cancelPolicies == null || room.cancelPolicies!.isEmpty) {
                     return pw.SizedBox.shrink();
                   }
                   return pw.Container(
@@ -1649,8 +1399,7 @@ Future<void> downloadHotelVoucher(
               pw.SizedBox(height: 12),
 
               // Hotel Policy Detail
-              if (result.hotelPolicyDetail != null &&
-                  result.hotelPolicyDetail.toString().isNotEmpty)
+              if (result.hotelPolicyDetail != null && result.hotelPolicyDetail.toString().isNotEmpty)
                 pw.Container(
                   width: double.infinity,
                   padding: const pw.EdgeInsets.all(12),
@@ -1703,8 +1452,7 @@ Future<void> downloadHotelVoucher(
   );
 
   final Uint8List pdfBytes = await pdf.save();
-  await FileSaver.savePdfToDownloads(
-      "hotel-voucher_${result.bookingId ?? "voucher"}.pdf", pdfBytes);
+  await FileSaver.savePdfToDownloads("hotel-voucher_${result.bookingId ?? "voucher"}.pdf", pdfBytes);
   Fluttertoast.showToast(msg: "Hotel Voucher Downloaded successfully");
 }
 
@@ -1790,8 +1538,7 @@ class _ErrorDialogState extends State<_ErrorDialog> {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Icon(_showDetails ? Icons.expand_less : Icons.expand_more,
-                        size: 18, color: Theme.of(context).colorScheme.primary),
+                    Icon(_showDetails ? Icons.expand_less : Icons.expand_more, size: 18, color: Theme.of(context).colorScheme.primary),
                   ],
                 ),
               ),
@@ -1801,9 +1548,7 @@ class _ErrorDialogState extends State<_ErrorDialog> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).brightness == Brightness.dark
-                        ? Colors.white10
-                        : Colors.grey.shade100,
+                    color: Theme.of(context).brightness == Brightness.dark ? Colors.white10 : Colors.grey.shade100,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: SelectableText(
@@ -1818,8 +1563,7 @@ class _ErrorDialogState extends State<_ErrorDialog> {
                       onPressed: () {
                         Clipboard.setData(ClipboardData(text: "mflsdmlf"));
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                              content: Text('Copied details to clipboard')),
+                          const SnackBar(content: Text('Copied details to clipboard')),
                         );
                       },
                       icon: const Icon(Icons.copy, size: 16),

@@ -695,8 +695,6 @@
 //   }
 // }
 
-
-
 //////////////////  Desine Second
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -704,17 +702,22 @@ import 'package:makeyourtripapp/Model/TrainModel/train_search_response.dart';
 import 'package:makeyourtripapp/TrainScreens/demo_data.dart';
 import 'package:makeyourtripapp/Constants/colors.dart';
 import 'package:makeyourtripapp/NetWork/ApiCalling/train_api.dart';
+import 'package:makeyourtripapp/TrainScreens/search_station_screen.dart';
 import 'package:makeyourtripapp/TrainScreens/show_booking_result.dart';
 import 'package:makeyourtripapp/TrainScreens/show_payment_result.dart';
 import 'package:makeyourtripapp/TrainScreens/show_train_route.dart';
+import '../FlightScreens/flight_search_screen2.dart';
+import '../Model/TrainModel/train_station.dart';
+import '../Screens/Utills/UtillsFunction/utills.dart';
+import '../Screens/Utills/common_button_widget.dart';
 import 'add_passenger_Screen/add_passenger_screen.dart';
 
 class TrainSearchResultScreen extends StatefulWidget {
-  final String from;
-  final String to;
-  final DateTime date;
+  Rx<TrainStation> from;
+  Rx<TrainStation> to;
+  DateTime date;
 
-  const TrainSearchResultScreen({
+  TrainSearchResultScreen({
     super.key,
     required this.from,
     required this.to,
@@ -722,20 +725,18 @@ class TrainSearchResultScreen extends StatefulWidget {
   });
 
   @override
-  State<TrainSearchResultScreen> createState() =>
-      _TrainSearchResultScreenState();
+  State<TrainSearchResultScreen> createState() => _TrainSearchResultScreenState();
 }
 
-class _TrainSearchResultScreenState
-    extends State<TrainSearchResultScreen> {
+class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
   final RxList<Train> trainList = <Train>[].obs;
 
   final RxBool isLoading = false.obs;
+  final RxBool isShowSearch = false.obs;
   final RxString showError = ''.obs;
   final RxInt selectedIndex = 0.obs;
 
-  final Rxn<TrainSearchResponse> searchResponse =
-  Rxn<TrainSearchResponse>();
+  final Rxn<TrainSearchResponse> searchResponse = Rxn<TrainSearchResponse>();
 
   @override
   void initState() {
@@ -749,12 +750,7 @@ class _TrainSearchResultScreenState
     trainList.clear();
 
     try {
-      final TrainSearchResponse response =
-      await TrainApi.searchTrain(
-        widget.from,
-        widget.to,
-          "${ widget.date.month.toString()}/${ widget.date.day.toString()}/${ widget.date.year.toString()}");
-       // widget.date,
+      final TrainSearchResponse response = await TrainApi.searchTrain(widget.from.value.code, widget.to.value.code, "${widget.date.month.toString()}/${widget.date.day.toString()}/${widget.date.year.toString()}");
 
       searchResponse.value = response;
       trainList.assignAll(response.trains);
@@ -777,18 +773,17 @@ class _TrainSearchResultScreenState
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(),
+            Obx(
+              () => isShowSearch.value ? showSearchScreen(widget.from, widget.to) : _buildHeader(context),
+            ),
             _buildDateSelector(),
-
             const Divider(height: 1),
-
             Obx(() {
               if (isLoading.value) {
                 return const LinearProgressIndicator();
               }
               return const SizedBox.shrink();
             }),
-
             Expanded(
               child: Obx(() {
                 if (isLoading.value && trainList.isEmpty) {
@@ -828,27 +823,26 @@ class _TrainSearchResultScreenState
                 return RefreshIndicator(
                   onRefresh: searchTrain,
                   child: ListView.builder(
-                    padding: const EdgeInsets.only(
-                      top: 12,
-                      bottom: 24,
-                    ),
-                    itemCount: trainList.length,
-                    itemBuilder: (context, index) {
-                      final train = trainList[index];
-                      return InkWell(
-                        onTap: () {
-                          Get.to(
-                                () => TrainRouteScreen(
-                              trainNumber: train.number,
-                              from: train.originCode,
-                              to: train.destinationCode,
-                            ),
-                          );
-                        },
-                        child: buildTrainCard(train),
-                      );
-                    }
-                  ),
+                      padding: const EdgeInsets.only(
+                        top: 12,
+                        bottom: 24,
+                      ),
+                      itemCount: trainList.length,
+                      itemBuilder: (context, index) {
+                        final train = trainList[index];
+                        return InkWell(
+                          onTap: () {
+                            Get.to(
+                              () => TrainRouteScreen(
+                                trainNumber: train.number,
+                                from: train.originCode,
+                                to: train.destinationCode,
+                              ),
+                            );
+                          },
+                          child: buildTrainCard(train),
+                        );
+                      }),
                 );
               }),
             ),
@@ -862,7 +856,7 @@ class _TrainSearchResultScreenState
   // HEADER
   // --------------------------------------------------
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 12, 16, 16),
       child: Row(
@@ -875,47 +869,43 @@ class _TrainSearchResultScreenState
             child: Obx(() {
               final response = searchResponse.value;
 
-              final fromName =
-              response?.from.name.isNotEmpty == true
-                  ? response!.from.name
-                  : widget.from;
+              final fromName = response?.from.name.isNotEmpty == true ? response!.from.name : widget.from.value.name;
 
-              final toName =
-              response?.to.name.isNotEmpty == true
-                  ? response!.to.name
-                  : widget.to;
+              final toName = response?.to.name.isNotEmpty == true ? response!.to.name : widget.to.value.name;
 
-              return Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade200,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Column(
-                  children: [
-                    Text(
-                      '$fromName → $toName',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
+              return InkWell(
+                onTap: () => {isShowSearch.value = true},
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade200,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: Column(
+                    children: [
+                      Text(
+                        '$fromName → $toName',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                        "${ widget.date.day.toString()}/${ widget.date.month.toString()}/${ widget.date.year.toString()}",
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                  ],
+                      const SizedBox(height: 3),
+                      Text(
+                        "${widget.date.day.toString()}/${widget.date.month.toString()}/${widget.date.year.toString()}",
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ],
+                  ),
                 ),
               );
             }),
           ),
-
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
             onSelected: (value) {
@@ -968,8 +958,7 @@ class _TrainSearchResultScreenState
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child:
-            Transform.rotate(
+            child: Transform.rotate(
               angle: 4.7124,
               child: const Text("Oct"),
             ),
@@ -982,7 +971,7 @@ class _TrainSearchResultScreenState
                 final date = DemoData.dates[index];
 
                 return Obx(
-                      () => buildDateCard(
+                  () => buildDateCard(
                     date,
                     selectedIndex.value == index,
                   ),
@@ -1011,9 +1000,7 @@ class _TrainSearchResultScreenState
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(
-              color: isSelected
-                  ? Colors.blue
-                  : Colors.transparent,
+              color: isSelected ? Colors.blue : Colors.transparent,
               width: 3,
             ),
           ),
@@ -1085,7 +1072,6 @@ class _TrainSearchResultScreenState
               ),
             ),
           ),
-
           Padding(
             padding: const EdgeInsets.all(14),
             child: Column(
@@ -1097,8 +1083,7 @@ class _TrainSearchResultScreenState
                   children: [
                     Expanded(
                       child: Column(
-                        crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             '${train.number} - ${train.name}',
@@ -1109,8 +1094,7 @@ class _TrainSearchResultScreenState
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          if (train.fullName.isNotEmpty &&
-                              train.fullName != train.name)
+                          if (train.fullName.isNotEmpty && train.fullName != train.name)
                             Text(
                               train.fullName,
                               maxLines: 1,
@@ -1145,7 +1129,7 @@ class _TrainSearchResultScreenState
                   ],
                 ),
 
-                const SizedBox(height:4),
+                const SizedBox(height: 4),
 
                 // DEPARTURE AND ARRIVAL
 
@@ -1159,7 +1143,6 @@ class _TrainSearchResultScreenState
                         alignment: CrossAxisAlignment.start,
                       ),
                     ),
-
                     Expanded(
                       flex: 2,
                       child: Column(
@@ -1207,7 +1190,6 @@ class _TrainSearchResultScreenState
                         ],
                       ),
                     ),
-
                     Expanded(
                       child: _buildStationTime(
                         time: train.arrival,
@@ -1219,7 +1201,7 @@ class _TrainSearchResultScreenState
                   ],
                 ),
 
-                const SizedBox(height:4),
+                const SizedBox(height: 4),
 
                 // RUNNING DAYS
 
@@ -1232,7 +1214,7 @@ class _TrainSearchResultScreenState
                     ),
                   ),
 
-                const SizedBox(height:8),
+                const SizedBox(height: 8),
 
                 // AVAILABLE CLASSES AND FARES
 
@@ -1250,8 +1232,7 @@ class _TrainSearchResultScreenState
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: train.fares.length,
-                      separatorBuilder: (_, __) =>
-                      const SizedBox(width: 10),
+                      separatorBuilder: (_, __) => const SizedBox(width: 10),
                       itemBuilder: (context, index) {
                         //final classCode = train.classes[index];
 
@@ -1268,7 +1249,7 @@ class _TrainSearchResultScreenState
                           trainNumber: train.number,
                           from: train.fromCode,
                           to: train.toCode,
-                          date: "${ widget.date.day.toString()}/${ widget.date.month.toString()}/${ widget.date.year.toString()}",
+                          date: "${widget.date.day.toString()}/${widget.date.month.toString()}/${widget.date.year.toString()}",
                         );
                       },
                     ),
@@ -1342,8 +1323,7 @@ class _TrainSearchResultScreenState
     }
 
     for (final fare in fares) {
-      if (fare.code.toUpperCase() ==
-          classCode.toUpperCase()) {
+      if (fare.code.toUpperCase() == classCode.toUpperCase()) {
         return fare;
       }
     }
@@ -1405,26 +1385,18 @@ class _TrainSearchResultScreenState
               ),
             ],
           ),
-
-          const SizedBox(height:2),
-
+          const SizedBox(height: 2),
           Text(
-            fare == null
-                ? 'Fare unavailable'
-                : 'Adult: ₹$adultPrice',
+            fare == null ? 'Fare unavailable' : 'Adult: ₹$adultPrice',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: fare == null
-                  ? Colors.grey
-                  : Colors.black87,
+              color: fare == null ? Colors.grey : Colors.black87,
             ),
           ),
-
           const Spacer(),
-
           SizedBox(
             height: 30,
             width: double.infinity,
@@ -1432,22 +1404,21 @@ class _TrainSearchResultScreenState
               onPressed: fare == null
                   ? null
                   : () {
-                Get.to(
-                      () => AddPassengerScreen(
-                    trainNumber: trainNumber,
-                    from: from,
-                    to: to,
-                    date: date,
-                    classCode: classCode,
-                    price: adultPrice.toString(),
-                  ),
-                );
-              },
+                      Get.to(
+                        () => AddPassengerScreen(
+                          trainNumber: trainNumber,
+                          from: from,
+                          to: to,
+                          date: date,
+                          classCode: classCode,
+                          price: adultPrice.toString(),
+                        ),
+                      );
+                    },
               style: ElevatedButton.styleFrom(
                 minimumSize: Size.zero,
                 padding: EdgeInsets.zero,
-                tapTargetSize:
-                MaterialTapTargetSize.shrinkWrap,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: const Text(
                 'Book',
@@ -1456,6 +1427,151 @@ class _TrainSearchResultScreenState
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget showSearchScreen(Rx<TrainStation> selectedStationFrom, Rx<TrainStation> selectedStationTo) {
+    void swapStations() {
+      final temp = selectedStationFrom.value;
+      selectedStationFrom.value = selectedStationTo.value;
+      selectedStationTo.value = temp;
+    }
+
+    return Container(
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 12,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                InkWell(
+                  onTap: () => {isShowSearch.value = false},
+                  child: Icon(
+                    Icons.cancel_sharp,
+                    size: 30,
+                    color: Colors.black54,
+                  ),
+                ),
+                SizedBox(
+                  width: 20,
+                ),
+                Text("Modify Your Search")
+              ],
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Stack(
+              alignment: Alignment.centerRight,
+              children: [
+                Column(
+                  children: [
+                    Obx(
+                      () => InfoRowCard(
+                        onTapLeft: () async {
+                          final result = await Get.bottomSheet<TrainStation>(
+                            SearchStationScreen(
+                              initialActiveFieldText: "",
+                            ),
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            isDismissible: true,
+                            enableDrag: true,
+                          );
+
+                          if (result != null && result.name.isNotEmpty && result.code.isNotEmpty) {
+                            if (selectedStationTo.value.code == result.code) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('Error: Source and Destination Station must not be same'),
+                                  backgroundColor: Colors.red,
+                                ),
+                              );
+                            } else {
+                              selectedStationFrom.value = result;
+                            }
+                          }
+                        },
+                        title1: "From",
+                        title2: selectedStationFrom.value.name,
+                        leftIcon: Icons.pin_drop_outlined,
+                      ),
+                    ),
+                    Obx(
+                      () => InfoRowCard(
+                        onTapLeft: () async {
+                          final result = await Get.bottomSheet<TrainStation>(
+                            SearchStationScreen(
+                              initialActiveFieldText: "",
+                            ),
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            isDismissible: true,
+                            enableDrag: true,
+                          );
+
+                          if (result != null && result.name.isNotEmpty && result.code.isNotEmpty) {
+                            if (selectedStationFrom.value.code == result.code) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('Error: Source and Destination Station must not be same'),
+                                  backgroundColor: Colors.red,
+                                ),
+                              );
+                            } else {
+                              selectedStationTo.value = result;
+                            }
+                          }
+                        },
+                        title1: "To",
+                        leftIcon: Icons.pin_drop_outlined,
+                        title2: selectedStationTo.value.name,
+                      ),
+                    ),
+                  ],
+                ),
+                Positioned(
+                  right: 20,
+                  child: Material(
+                    color: Colors.white,
+                    shape: const CircleBorder(),
+                    elevation: 4,
+                    child: IconButton(
+                      onPressed: swapStations,
+                      icon: const Icon(
+                        Icons.swap_vert,
+                        color: Colors.blue,
+                      ),
+                      tooltip: "Swap stations",
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Obx(
+              () => InfoRowCard(
+                  onTapLeft: () {
+                    CommonButtonWidget.pickDate(context);
+                  },
+                  title1: "DATE",
+                  title3: formatDate1(CommonButtonWidget.selectedDate.value),
+                  leftIcon: Icons.calendar_month),
+            ),
+            SizedBox(height: 40),
+            GradientButton(
+              onPressed: () => {widget.to.value.code = selectedStationTo.value.code, widget.from.value.code = selectedStationFrom.value.code, widget.date = CommonButtonWidget.selectedDate.value, searchTrain(), isShowSearch.value = false},
+              text: "SEARCH",
+            ),
+            SizedBox(
+              height: 20,
+            ),
+          ],
+        ),
       ),
     );
   }

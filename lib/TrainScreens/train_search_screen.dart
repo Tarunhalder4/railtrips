@@ -23,55 +23,92 @@ class TrainSearchScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Obx(
-                () => InfoRowCard(
-                  onTapLeft: () async {
-                    TrainStation value = await Get.to(
-                      () => SearchStationScreen(),
-                      transition: Transition.rightToLeft,
-                      duration: const Duration(milliseconds: 500),
-                    );
+              Stack(
+                alignment: Alignment.centerRight,
+                children: [
+                  Column(
+                    children: [
+                      Obx(
+                        () => InfoRowCard(
+                          onTapLeft: () async {
+                            final result = await Get.bottomSheet<TrainStation>(
+                              SearchStationScreen(
+                                initialActiveFieldText: "",
+                              ),
+                              isScrollControlled: true,
+                              backgroundColor: Colors.transparent,
+                              isDismissible: true,
+                              enableDrag: true,
+                            );
 
-                    if (selectedStationTo.value.code == value.code) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Error: Source and Destination Station must not be same'),
-                          backgroundColor: Colors.red,
+                            if (result != null && result.name.isNotEmpty && result.code.isNotEmpty) {
+                              if (selectedStationTo.value.code == result.code) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text('Error: Source and Destination Station must not be same'),
+                                    backgroundColor: Colors.red,
+                                  ),
+                                );
+                              } else {
+                                selectedStationFrom.value = result;
+                              }
+                            }
+                          },
+                          title1: "From",
+                          title2: selectedStationFrom.value.name,
+                          leftIcon: Icons.pin_drop_outlined,
                         ),
-                      );
-                    } else {
-                      selectedStationFrom.value = value;
-                    }
-                  },
-                  title1: "From",
-                  title2: selectedStationFrom.value.name,
-                  leftIcon: Icons.pin_drop_outlined,
-                ),
-              ),
-              Obx(
-                () => InfoRowCard(
-                  onTapLeft: () async {
-                    TrainStation value = await Get.to(
-                      () => SearchStationScreen(),
-                      transition: Transition.rightToLeft,
-                      duration: const Duration(milliseconds: 500),
-                    );
+                      ),
+                      Obx(
+                        () => InfoRowCard(
+                          onTapLeft: () async {
+                            final result = await Get.bottomSheet<TrainStation>(
+                              SearchStationScreen(
+                                initialActiveFieldText: "",
+                              ),
+                              isScrollControlled: true,
+                              backgroundColor: Colors.transparent,
+                              isDismissible: true,
+                              enableDrag: true,
+                            );
 
-                    if (selectedStationFrom.value.code == value.code) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Error: Source and Destination Station must not be same'),
-                          backgroundColor: Colors.red,
+                            if (result != null && result.name.isNotEmpty && result.code.isNotEmpty) {
+                              if (selectedStationFrom.value.code == result.code) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text('Error: Source and Destination Station must not be same'),
+                                    backgroundColor: Colors.red,
+                                  ),
+                                );
+                              } else {
+                                selectedStationTo.value = result;
+                              }
+                            }
+                          },
+                          title1: "To",
+                          leftIcon: Icons.pin_drop_outlined,
+                          title2: selectedStationTo.value.name,
                         ),
-                      );
-                    } else {
-                      selectedStationTo.value = value;
-                    }
-                  },
-                  title1: "To",
-                  leftIcon: Icons.pin_drop_outlined,
-                  title2: selectedStationTo.value.name,
-                ),
+                      ),
+                    ],
+                  ),
+                  Positioned(
+                    right: 20,
+                    child: Material(
+                      color: Colors.white,
+                      shape: const CircleBorder(),
+                      elevation: 4,
+                      child: IconButton(
+                        onPressed: swapStations,
+                        icon: const Icon(
+                          Icons.swap_vert,
+                          color: Colors.blue,
+                        ),
+                        tooltip: "Swap stations",
+                      ),
+                    ),
+                  ),
+                ],
               ),
               Obx(
                 () => InfoRowCard(
@@ -86,14 +123,15 @@ class TrainSearchScreen extends StatelessWidget {
               GradientButton(
                 onPressed: () => {
                   Get.to(TrainSearchResultScreen(
-                      // from: "DLI",
-                      // to: "GWL",
-                      // date: "10/10/2026")
+                    // from: "DLI",
+                    // to: "GWL",
+                    // date: "10/10/2026")
 
-                      from: selectedStationTo.value.code,
-                      to: selectedStationFrom.value.code,
-                      date: CommonButtonWidget.selectedDate.value,))
-                      //date: "${CommonButtonWidget.selectedDate.value.month.toString()}/${CommonButtonWidget.selectedDate.value.day.toString()}/${CommonButtonWidget.selectedDate.value.year.toString()}"))
+                    from: Rx(selectedStationFrom.value),
+                    to: Rx(selectedStationTo.value),
+                    date: CommonButtonWidget.selectedDate.value,
+                  ))
+                  //date: "${CommonButtonWidget.selectedDate.value.month.toString()}/${CommonButtonWidget.selectedDate.value.day.toString()}/${CommonButtonWidget.selectedDate.value.year.toString()}"))
                 },
                 text: "SEARCH",
               ),
@@ -103,5 +141,12 @@ class TrainSearchScreen extends StatelessWidget {
             ],
           ),
         ));
+  }
+
+  void swapStations() {
+    final temp = selectedStationFrom.value;
+
+    selectedStationFrom.value = selectedStationTo.value;
+    selectedStationTo.value = temp;
   }
 }

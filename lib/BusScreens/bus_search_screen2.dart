@@ -31,10 +31,10 @@ class _BusSearchScreenState extends State<BusSearchScreen> {
   // Selected cities
   Rx<BusCity?> selectedOriginCity =
   // Rx<BusCity?>(BusCity(id: 27114, cityId: 7226, cityName: "Gwalior"));
-  Rx<BusCity?>(BusCity(id: 5345, cityId: 7485, cityName: "Hyderabad"));
+  Rx<BusCity?>(BusCity(id: 27553, cityId: 7485, cityName: "Hyderabad"));
   Rx<BusCity?> selectedDestinationCity =
   // Rx<BusCity?>(BusCity(id: 25385, cityId: 230, cityName: "Delhi"));
-  Rx<BusCity?>(BusCity(id: 1344, cityId: 6395, cityName: "Bangalore"));
+  Rx<BusCity?>(BusCity(id: 22939, cityId: 6395, cityName: "Bangalore"));
 
   String get formattedDate => DateFormat('dd MMM').format(selectedDate);
 
@@ -61,24 +61,6 @@ class _BusSearchScreenState extends State<BusSearchScreen> {
       initialDate: selectedDate,
       firstDate: DateTime.now(),
       lastDate: DateTime.now().add(Duration(days: 365)),
-      // builder: (BuildContext context, Widget? child) {
-      //   return Theme(
-      //     data: Theme.of(context).copyWith(
-      //       colorScheme: ColorScheme.light(
-      //         primary: redCA0,
-      //         onPrimary: white,
-      //         surface: white,
-      //         onSurface: black2E2,
-      //       ),
-      //       textButtonTheme: TextButtonThemeData(
-      //         style: TextButton.styleFrom(
-      //           foregroundColor: redCA0,
-      //         ),
-      //       ),
-      //     ),
-      //     child: child!,
-      //   );
-      // },
     );
     if (picked != null && picked != selectedDate) {
       setState(() {
@@ -109,48 +91,90 @@ class _BusSearchScreenState extends State<BusSearchScreen> {
     loadCity();
     return Scaffold(
       backgroundColor: white,
-      // appBar: AppBar(
-      //   backgroundColor: redCA0,
-      //   elevation: 0,
-      //   leading: IconButton(
-      //     icon: Icon(Icons.arrow_back, color: white),
-      //     onPressed: () {
-      //       Get.back();
-      //     },
-      //   ),
-      //   title: Text(
-      //     'Bus Searchsdkjfrh',
-      //     style: TextStyle(
-      //       color: white,
-      //       fontSize: 18,
-      //       fontWeight: FontWeight.w600,
-      //     ),
-      //   ),
-      //   centerTitle: true,
-      // ),
-
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
 
-            Obx(()=> InfoRowCard(title1: "From", onTapLeft: ()async {
-              var value = await Get.to(
-                      () => BusDepotSearchScreen(isDeparture: true));
-              if (value != null) {
-                selectedOriginCity.value = value as BusCity;
-                await SharedPref.saveBusCity(value,_SELECT_BUS_ORIGIN_CITY);
-              }
-            }, title2 : selectedOriginCity.value?.cityName ?? "Select City", leftIcon: Icons.pin_drop_outlined,),),
-            Obx(()=>  InfoRowCard(title1: "To",onTapLeft :() async {
-              var value = await Get.to(
-                      () => BusDepotSearchScreen(isDeparture: false));
-              if (value != null) {
-                selectedDestinationCity.value = value as BusCity;
-                await SharedPref.saveBusCity(value,_SELECT_BUS_DESTINATION_CITY);
-              }
-            }, leftIcon: Icons.pin_drop_outlined,title2: selectedDestinationCity.value?.cityName ?? "Select City",),),
+            Stack(
+              alignment: Alignment.centerRight,
+              children: [
+                Column(
+                  children: [
+                    Obx(()=> InfoRowCard(title1: "From", onTapLeft: ()async {
+                      BusCity? value = await Get.to(
+                              () => BusDepotSearchScreen(isDeparture: true));
+
+                      if (value != null && value.cityId > 0) {
+                        if (selectedDestinationCity.value?.cityId == value.cityId) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Error: Source and Destination Station must not be same'),
+                              backgroundColor: Colors.red,
+                            ),
+                          );
+                        } else {
+                          selectedOriginCity.value = value;
+                          await SharedPref.saveBusCity(value,_SELECT_BUS_ORIGIN_CITY);
+                        }
+                      }
+
+
+                      // if (value != null) {
+                      //   selectedOriginCity.value = value as BusCity;
+                      //   await SharedPref.saveBusCity(value,_SELECT_BUS_ORIGIN_CITY);
+                      // }
+
+                    }, title2 : selectedOriginCity.value?.cityName ?? "Select City", leftIcon: Icons.pin_drop_outlined,),),
+
+
+                    Obx(()=>  InfoRowCard(title1: "To",onTapLeft :() async {
+                      BusCity? value = await Get.to(
+                              () => BusDepotSearchScreen(isDeparture: false));
+
+                      if (value != null && value.cityId > 0) {
+                        if (selectedOriginCity.value?.cityId == value.cityId) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Error: Source and Destination Station must not be same'),
+                              backgroundColor: Colors.red,
+                            ),
+                          );
+                        } else {
+                          selectedDestinationCity.value = value;
+                          await SharedPref.saveBusCity(value,_SELECT_BUS_DESTINATION_CITY);
+                        }
+                      }
+
+                      // if (value != null) {
+                      //   selectedDestinationCity.value = value as BusCity;
+                      //   await SharedPref.saveBusCity(value,_SELECT_BUS_DESTINATION_CITY);
+                      // }
+
+
+                    }, leftIcon: Icons.pin_drop_outlined,title2: selectedDestinationCity.value?.cityName ?? "Select City",),),
+                  ],
+                ),
+                Positioned(
+                  right: 20,
+                  child: Material(
+                    color: Colors.white,
+                    shape: const CircleBorder(),
+                    elevation: 4,
+                    child: IconButton(
+                      onPressed: swapStations,
+                      icon: const Icon(
+                        Icons.swap_vert,
+                        color: Colors.blue,
+                      ),
+                      tooltip: "Swap stations",
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
             InfoRowCard(title1: "DATE",title2:formattedDate, title3 : dayStatus, leftIcon: Icons.calendar_month,onTapLeft: () => _selectDate(context),),
 
             SizedBox(height: 40),
@@ -412,4 +436,13 @@ class _BusSearchScreenState extends State<BusSearchScreen> {
       ),
     );
   }
+
+  void swapStations() {
+    final temp = selectedOriginCity.value;
+
+    selectedOriginCity.value = selectedDestinationCity.value;
+    selectedDestinationCity.value = temp;
+  }
+
+
 }
