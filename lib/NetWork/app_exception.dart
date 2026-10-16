@@ -10,11 +10,11 @@ class AppException implements Exception {
 }
 
 class FetchDataException extends AppException {
-  FetchDataException([String? message]) : super(message, 'Error During Communication');
+  FetchDataException([String? message]) : super(message, 'Error During Communication ');
 }
 
 class BadRequestException extends AppException {
-  BadRequestException([String? message]) : super(message, 'Invalid request');
+  BadRequestException([String? message]) : super(message, 'Invalid request ');
 }
 
 class UnauthorisedException extends AppException {
@@ -22,5 +22,5 @@ class UnauthorisedException extends AppException {
 }
 
 class InvalidInputException extends AppException {
-  InvalidInputException([String? message]) : super(message, 'Invalid Inpit');
+  InvalidInputException([String? message]) : super(message, 'Invalid Inpit ');
 }

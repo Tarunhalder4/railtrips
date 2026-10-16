@@ -48,7 +48,7 @@ class PaymentDialogController extends GetxController {
 
     try {
       await TrainApi.loginOrSignup(email, "test");
-
+      codeSent.value = true;
       // Success
       Get.snackbar(
         "Success",
@@ -79,8 +79,6 @@ class PaymentDialogController extends GetxController {
         margin: const EdgeInsets.all(16),
       );
     }
-
-    codeSent.value = true;
     isLoading.value = false;
   }
 

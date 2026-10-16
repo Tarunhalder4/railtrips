@@ -72,9 +72,6 @@ class TrainApi {
 
     try {
       final baseUri = Uri.parse(Url.trainLoginOrSignup);
-
-      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
-
       final response = await http.post(
         baseUri,
         body: jsonEncode({
@@ -93,8 +90,9 @@ class TrainApi {
         final json = jsonDecode(response.body);
         return LoginOrSignupResponse.fromJson(json);
       } else {
+        final responseBody = jsonDecode(response.body);
         throw FetchDataException(
-          'Request failed: ${response.statusCode}',
+          responseBody['error'] ?? 'Request failed: ${response.statusCode}',
         );
       }
     } on SocketException {
@@ -117,13 +115,10 @@ class TrainApi {
 
     try {
       final baseUri = Uri.parse(Url.trainVerifyOtp);
-
-      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
-
       final response = await http.post(
         baseUri,
         body: jsonEncode({
-          'email': "tarunhalder9@gmail.com",
+          'email': email,
           'code': code,
         }),
         headers: {
@@ -139,13 +134,10 @@ class TrainApi {
         var otpVerifyResponse = OtpVerifyResponse.fromJson(json);
         SharedPref.saveDataInString(SharedPref.TRAIN_AUTH_TOKEN, otpVerifyResponse.token ?? "");
         return otpVerifyResponse;
-      } else if (response.statusCode == 400) {
-        throw FetchDataException(
-          response.body,
-        );
       } else {
+        final responseBody = jsonDecode(response.body);
         throw FetchDataException(
-          'Request failed: ${response.statusCode}',
+          responseBody['error'] ?? 'Request failed: ${response.statusCode}',
         );
       }
     } on SocketException {

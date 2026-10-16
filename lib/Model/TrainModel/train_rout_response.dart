@@ -1,8 +1,8 @@
 class TrainRouteResponse{
-  final String number;
-  final String name;
-  final String boardCode;
-  final String leaveCode;
+  final String? number;
+  final String? name;
+  final String? boardCode;
+  final String? leaveCode;
   final List<TrainStop> stops;
 
   TrainRouteResponse({
@@ -28,14 +28,14 @@ class TrainRouteResponse{
 
 class TrainStop {
   final int sequence;
-  final String code;
-  final String name;
-  final String arrival;
-  final String departure;
+  final String? code;
+  final String? name;
+  final String? arrival;
+  final String? departure;
   final int haltMinutes;
   final int day;
   final int distanceKm;
-  final String platform;
+  final String? platform;
   final bool boarding;
   final bool alighting;
 

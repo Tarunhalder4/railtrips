@@ -1,15 +1,13 @@
-import 'package:flutter/foundation.dart';
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/Utils/color_scheme.dart';
-import 'package:makeyourtripapp/user_profile_edit_page_web.dart';
 import 'Screens/NavigationSCreen/navigation_screen.dart';
 import 'Controller/data_source_controller.dart';
 import 'Controller/FlightController/user_profile_data_controller.dart';
 import 'Screens/Utills/UtillsFunction/utills.dart' as utills;
-import 'Utils/shared_pref.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,7 +24,14 @@ Future<void> main() async {
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.immersiveSticky,
   );
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((value) => runApp(MakeYourTripApp()));
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((value) => runApp(
+      // DevicePreview(
+      //   enabled: true,
+      //   builder: (context) => MakeYourTripApp(),
+      // ),
+
+      MakeYourTripApp()
+  ));
 }
 
 class MakeYourTripApp extends StatelessWidget {

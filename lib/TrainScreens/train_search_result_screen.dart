@@ -706,6 +706,7 @@ import 'package:makeyourtripapp/TrainScreens/search_station_screen.dart';
 import 'package:makeyourtripapp/TrainScreens/show_booking_result.dart';
 import 'package:makeyourtripapp/TrainScreens/show_payment_result.dart';
 import 'package:makeyourtripapp/TrainScreens/show_train_route.dart';
+import 'package:makeyourtripapp/TrainScreens/train_filter_bottom_sheet.dart';
 import '../FlightScreens/flight_search_screen2.dart';
 import '../Model/TrainModel/train_station.dart';
 import '../Screens/Utills/UtillsFunction/utills.dart';
@@ -736,13 +737,50 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
   final RxString showError = ''.obs;
   final RxInt selectedIndex = 0.obs;
 
+ // final ScrollController _scrollController = ScrollController();
+
+  // bool _showBottomBar = true;
+  // double _lastOffset = 0;
+  // bool isTatkal = false;
+  // bool isAcOnly = false;
+  // bool isAvailable = false;
+
   final Rxn<TrainSearchResponse> searchResponse = Rxn<TrainSearchResponse>();
 
   @override
   void initState() {
     super.initState();
     searchTrain();
+  //  bottomBarSetUp();
   }
+
+  // void bottomBarSetUp(){
+  //   _scrollController.addListener(() {
+  //     final currentOffset = _scrollController.offset;
+  //
+  //     // List ke top par Bottom Bar show rahega
+  //     if (currentOffset <= 0) {
+  //       if (!_showBottomBar) {
+  //         setState(() => _showBottomBar = true);
+  //       }
+  //       _lastOffset = currentOffset;
+  //       return;
+  //     }
+  //
+  //     // Scroll down: hide, scroll up: show
+  //     if (currentOffset > _lastOffset + 5) {
+  //       if (_showBottomBar) {
+  //         setState(() => _showBottomBar = false);
+  //       }
+  //     } else if (currentOffset < _lastOffset - 5) {
+  //       if (!_showBottomBar) {
+  //         setState(() => _showBottomBar = true);
+  //       }
+  //     }
+  //
+  //     _lastOffset = currentOffset;
+  // });
+  // }
 
   Future<void> searchTrain() async {
     isLoading.value = true;
@@ -770,6 +808,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: white,
+
       body: SafeArea(
         child: Column(
           children: [
@@ -823,6 +862,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                 return RefreshIndicator(
                   onRefresh: searchTrain,
                   child: ListView.builder(
+                     // controller: _scrollController,
                       padding: const EdgeInsets.only(
                         top: 12,
                         bottom: 24,
@@ -849,8 +889,117 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
           ],
         ),
       ),
+
+      // bottomNavigationBar: AnimatedContainer(
+      //   duration: const Duration(milliseconds: 250),
+      //   curve: Curves.easeInOut,
+      //   height: _showBottomBar ? 80 : 0,
+      //   child: Wrap(
+      //     children: [
+      //       BottomAppBar(
+      //         child: SizedBox(
+      //           height: 80, // 65 se 80 kar do
+      //           child: Row(
+      //             mainAxisAlignment: MainAxisAlignment.spaceAround,
+      //             children: [
+      //
+      //               _buildFilterItem("Filter",Icons.filter_list),
+      //
+      //               _buildSwitch(
+      //                 'Tatkal',
+      //                 isTatkal,
+      //                     (value) => setState(() => isTatkal = value),
+      //               ),
+      //
+      //               _buildSwitch(
+      //                 'AC Only',
+      //                 isAcOnly,
+      //                     (value) => setState(() => isAcOnly = value),
+      //               ),
+      //
+      //               _buildSwitch(
+      //                 'Available',
+      //                 isAvailable,
+      //                     (value) => setState(() => isAvailable = value),
+      //               ),
+      //
+      //               _buildFilterItem("Short",Icons.sort),
+      //
+      //             ],
+      //           ),
+      //         ),
+      //       ),
+      //     ],
+      //   ),
+      // ),
+
     );
   }
+
+  // Widget _buildSwitch(
+  //     String title,
+  //     bool value,
+  //     ValueChanged<bool> onChanged,
+  //     ) {
+  //   return Flexible(
+  //     child: Column(
+  //       mainAxisSize: MainAxisSize.min,
+  //       mainAxisAlignment: MainAxisAlignment.center,
+  //       children: [
+  //         SizedBox(
+  //           height: 30,
+  //           child: FittedBox(
+  //             fit: BoxFit.scaleDown,
+  //             child: Switch(
+  //               value: value,
+  //               onChanged: onChanged,
+  //             ),
+  //           ),
+  //         ),
+  //
+  //         Text(
+  //           title,
+  //           maxLines: 1,
+  //           overflow: TextOverflow.ellipsis,
+  //           style: const TextStyle(fontSize: 10),
+  //         ),
+  //
+  //       ],
+  //     ),
+  //   );
+  // }
+  //
+  // Widget _buildFilterItem(
+  //     String title,
+  //     IconData icon
+  //     ) {
+  //   return Flexible(
+  //     child: Column(
+  //       mainAxisSize: MainAxisSize.min,
+  //       mainAxisAlignment: MainAxisAlignment.center,
+  //       children: [
+  //         SizedBox(
+  //           height: 30,
+  //           child: FittedBox(
+  //             fit: BoxFit.scaleDown,
+  //             child:  IconButton(
+  //               onPressed: () {},
+  //               icon: Icon(icon),
+  //             ),
+  //           ),
+  //         ),
+  //
+  //         Text(
+  //           title,
+  //           maxLines: 1,
+  //           overflow: TextOverflow.ellipsis,
+  //           style: const TextStyle(fontSize: 10),
+  //         ),
+  //
+  //       ],
+  //     ),
+  //   );
+  // }
 
   // --------------------------------------------------
   // HEADER
@@ -917,6 +1066,22 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                 case 'payment':
                   Get.to(TrainPaymentHistoryScreen());
                   break;
+
+                case 'filter':
+                 // Get.to(TrainPaymentHistoryScreen());
+
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    backgroundColor: Colors.transparent,
+                    useSafeArea: true,
+                    builder: (context) => TrainFilterBottomSheet(
+                      onApply: (filters) {
+                        // Apply filters to train list
+                      },
+                    ),
+                  );
+                  break;
               }
             },
             itemBuilder: (context) => [
@@ -937,6 +1102,16 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                     Icon(Icons.monetization_on),
                     SizedBox(width: 10),
                     Text('All Payments'),
+                  ],
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'filter',
+                child: Row(
+                  children: [
+                    Icon(Icons.filter_list),
+                    SizedBox(width: 10),
+                    Text('Filter'),
                   ],
                 ),
               ),
@@ -1575,4 +1750,14 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
       ),
     );
   }
+
+
+
+
+  // @override
+  // void dispose() {
+  //   _scrollController.dispose();
+  //   super.dispose();
+  // }
+
 }

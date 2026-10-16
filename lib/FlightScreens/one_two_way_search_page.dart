@@ -28,15 +28,30 @@ class OneAndTwoWaySearchPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Future<void> pickDateRange() async {
+      final DateTime today = DateUtils.dateOnly(DateTime.now());
+
       final DateTime start = CommonButtonWidget.selectedDate.value;
       final DateTime end = CommonButtonWidget.returnDate.value;
-      final DateTimeRange initialRange = start.isAfter(end) ? DateTimeRange(start: end, end: start) : DateTimeRange(start: start, end: end);
+
+      // Past dates ko aaj ki date mein adjust karo
+      final DateTime validStart =
+      start.isBefore(today) ? today : start;
+
+      final DateTime validEnd =
+      end.isBefore(today) ? today : end;
+
+      final DateTimeRange initialRange =
+      validStart.isAfter(validEnd)
+          ? DateTimeRange(start: validEnd, end: validStart)
+          : DateTimeRange(start: validStart, end: validEnd);
+
       final DateTimeRange? range = await showDateRangePicker(
         context: context,
         initialDateRange: initialRange,
-        firstDate: DateTime(2000),
+        firstDate: today, // Past dates disabled
         lastDate: DateTime(2100),
       );
+
       if (range != null) {
         CommonButtonWidget.selectedDate.value = range.start;
         CommonButtonWidget.returnDate.value = range.end;
