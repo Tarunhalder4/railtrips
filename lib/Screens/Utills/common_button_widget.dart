@@ -63,29 +63,47 @@ class CommonButtonWidget {
   static Rx<DateTime> selectedDate = DateTime.now().add(Duration(days: 2)).obs;
   static Rx<DateTime> returnDate = DateTime.now().add(Duration(days: 4)).obs;
 
+  // static Future<void> pickDate(BuildContext context) async {
+  //   final DateTime? picked = await showDatePicker(
+  //     context: context,
+  //     initialDate: selectedDate.value ?? DateTime.now(),
+  //     firstDate: DateTime(2000), // Earliest date
+  //     lastDate: DateTime(2100), // Latest date
+  //   );
+  //   if (picked != null && picked != selectedDate) {
+  //     selectedDate.value = picked;
+  //   }
+  // }
+
   static Future<void> pickDate(BuildContext context) async {
+    final DateTime today = DateUtils.dateOnly(DateTime.now());
+
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: selectedDate.value ?? DateTime.now(),
-      firstDate: DateTime(2000), // Earliest date
-      lastDate: DateTime(2100), // Latest date
+      initialDate: !selectedDate.value.isBefore(today)
+          ? selectedDate.value
+          : today,
+      firstDate: today, // Past dates disabled
+      lastDate: DateTime(2100),
     );
-    if (picked != null && picked != selectedDate) {
+
+    if (picked != null) {
       selectedDate.value = picked;
     }
   }
 
-  static Future<void> returnPickDate(BuildContext context) async {
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: returnDate.value ?? DateTime.now(),
-      firstDate: DateTime(2000), // Earliest date
-      lastDate: DateTime(2100), // Latest date
-    );
-    if (picked != null && picked != selectedDate) {
-      returnDate.value = picked;
-    }
-  }
+
+  // static Future<void> returnPickDate(BuildContext context) async {
+  //   final DateTime? picked = await showDatePicker(
+  //     context: context,
+  //     initialDate: returnDate.value ?? DateTime.now(),
+  //     firstDate: DateTime(2000), // Earliest date
+  //     lastDate: DateTime(2100), // Latest date
+  //   );
+  //   if (picked != null && picked != selectedDate) {
+  //     returnDate.value = picked;
+  //   }
+  // }
 
 
 }

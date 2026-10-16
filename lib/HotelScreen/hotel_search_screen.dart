@@ -30,93 +30,93 @@ class HotelSearchController extends GetxController {
   }
 }
 
-class HotelSearchScreen extends GetView<HotelSearchController> {
-  const HotelSearchScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return GetBuilder<HotelSearchController>(
-      init: HotelSearchController(),
-      builder: (_) {
-        return Scaffold(
-          appBar: AppBar(title: const Text('Search Hotels')),
-          body: SingleChildScrollView(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: SizedBox(
-                  width: screenWidth(context),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Hotel Image
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          hotelJaipur,
-                          height: screenHeight(context) * 0.3,
-                          width: double.infinity,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      SizedBox(height: screenHeight(context) * 0.03),
-                      _LocationField(controller: controller),
-                      SizedBox(height: screenHeight(context) * 0.03),
-                      _DateRangeCard(controller: controller),
-                      SizedBox(height: screenHeight(context) * 0.03),
-                      _GuestCard(controller: controller),
-                      SizedBox(height: screenHeight(context) * 0.1),
-
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: screenWidth(context) * 0.1),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            // Validate inputs
-                            if (controller.cityCode.value.isEmpty) {
-                              Get.snackbar(
-                                'Error',
-                                'Please select a destination city',
-                                backgroundColor: Colors.red,
-                                colorText: Colors.white,
-                              );
-                              return;
-                            }
-
-                            // Format dates as YYYY-MM-DD
-                            String formatDate(DateTime date) {
-                              return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-                            }
-
-                            // Navigate to search results
-                            Get.to(() => HotelSearchResult(
-                                  cityCode: controller.cityCode.value,
-                                  checkIn: formatDate(controller.checkIn.value),
-                                  checkOut: formatDate(controller.checkOut.value),
-                                  rooms: controller.rooms.value,
-                                  adults: controller.adults.value,
-                                  children: controller.children.value,
-                                ));
-                          },
-                          style: ElevatedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                          child: const Text('SEARCH'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
+// class HotelSearchScreen extends GetView<HotelSearchController> {
+//   const HotelSearchScreen({super.key});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return GetBuilder<HotelSearchController>(
+//       init: HotelSearchController(),
+//       builder: (_) {
+//         return Scaffold(
+//           appBar: AppBar(title: const Text('Search Hotels')),
+//           body: SingleChildScrollView(
+//             child: Center(
+//               child: Padding(
+//                 padding: const EdgeInsets.all(20),
+//                 child: SizedBox(
+//                   width: screenWidth(context),
+//                   child: Column(
+//                     crossAxisAlignment: CrossAxisAlignment.stretch,
+//                     children: [
+//                       // Hotel Image
+//                       ClipRRect(
+//                         borderRadius: BorderRadius.circular(12),
+//                         child: Image.asset(
+//                           hotelJaipur,
+//                           height: screenHeight(context) * 0.3,
+//                           width: double.infinity,
+//                           fit: BoxFit.cover,
+//                         ),
+//                       ),
+//                       SizedBox(height: screenHeight(context) * 0.03),
+//                       _LocationField(controller: controller),
+//                       SizedBox(height: screenHeight(context) * 0.03),
+//                       _DateRangeCard(controller: controller),
+//                       SizedBox(height: screenHeight(context) * 0.03),
+//                       _GuestCard(controller: controller),
+//                       SizedBox(height: screenHeight(context) * 0.1),
+//
+//                       Padding(
+//                         padding: EdgeInsets.symmetric(horizontal: screenWidth(context) * 0.1),
+//                         child: ElevatedButton(
+//                           onPressed: () {
+//                             // Validate inputs
+//                             if (controller.cityCode.value.isEmpty) {
+//                               Get.snackbar(
+//                                 'Error',
+//                                 'Please select a destination city',
+//                                 backgroundColor: Colors.red,
+//                                 colorText: Colors.white,
+//                               );
+//                               return;
+//                             }
+//
+//                             // Format dates as YYYY-MM-DD
+//                             String formatDate(DateTime date) {
+//                               return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+//                             }
+//
+//                             // Navigate to search results
+//                             Get.to(() => HotelSearchResult(
+//                                   cityCode: controller.cityCode.value,
+//                                   checkIn: formatDate(controller.checkIn.value),
+//                                   checkOut: formatDate(controller.checkOut.value),
+//                                   rooms: controller.rooms.value,
+//                                   adults: controller.adults.value,
+//                                   children: controller.children.value,
+//                                 ));
+//                           },
+//                           style: ElevatedButton.styleFrom(
+//                             padding: const EdgeInsets.symmetric(vertical: 16),
+//                             shape: RoundedRectangleBorder(
+//                               borderRadius: BorderRadius.circular(8),
+//                             ),
+//                           ),
+//                           child: const Text('SEARCH'),
+//                         ),
+//                       ),
+//                     ],
+//                   ),
+//                 ),
+//               ),
+//             ),
+//           ),
+//         );
+//       },
+//     );
+//   }
+// }
 
 class _LocationField extends StatelessWidget {
   final HotelSearchController controller;

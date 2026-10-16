@@ -57,7 +57,7 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
       if (!mounted) return;
 
       setState(() {
-        _errorMessage = 'Unable to load train route. Please try again.';
+        _errorMessage = 'Unable to load train route. Please try again. $e';
         _isLoading = false;
       });
     }
@@ -88,8 +88,8 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
     return time;
   }
 
-  String _stationName(TrainStop stop) {
-    final name = stop.name.trim();
+  String? _stationName(TrainStop stop) {
+    final name = stop.name?.trim() ??"";
     return name.isEmpty ? stop.code : name;
   }
 
@@ -178,11 +178,11 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
     final firstStop = stops.first;
     final lastStop = stops.last;
 
-    final startCode = route.boardCode.isNotEmpty
+    final startCode = route.boardCode != null && route.boardCode!.isNotEmpty
         ? route.boardCode
         : firstStop.code;
 
-    final endCode = route.leaveCode.isNotEmpty
+    final endCode = route.leaveCode != null &&  route.leaveCode!.isNotEmpty
         ? route.leaveCode
         : lastStop.code;
 
@@ -222,7 +222,7 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      route.name,
+                      route.name ??"",
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.titleLarge?.copyWith(
@@ -247,8 +247,8 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
             children: [
               Expanded(
                 child: _headerStation(
-                  startCode,
-                  _stationName(firstStop),
+                  startCode ??"",
+                  _stationName(firstStop) ?? "",
                   CrossAxisAlignment.start,
                   theme,
                 ),
@@ -263,8 +263,8 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
               ),
               Expanded(
                 child: _headerStation(
-                  endCode,
-                  _stationName(lastStop),
+                  endCode ??"",
+                  _stationName(lastStop) ??"",
                   CrossAxisAlignment.end,
                   theme,
                 ),
@@ -508,7 +508,7 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
-                        _stationName(stop),
+                        _stationName(stop) ??"",
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -556,7 +556,7 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
                       Expanded(
                         child: _timeInfo(
                           'ARRIVAL',
-                          _formatTime(stop.arrival),
+                          _formatTime(stop.arrival ??""),
                           Icons.login_rounded,
                           theme,
                         ),
@@ -565,7 +565,7 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
                       Expanded(
                         child: _timeInfo(
                           'DEPARTURE',
-                          _formatTime(stop.departure),
+                          _formatTime(stop.departure ??""),
                           Icons.logout_rounded,
                           theme,
                         ),
@@ -592,8 +592,8 @@ class _TrainRouteScreenState extends State<TrainRouteScreen> {
                         _formatHalt(stop.haltMinutes),
                         theme,
                       ),
-                      if (stop.platform.trim().isNotEmpty &&
-                          stop.platform.trim() != '-')
+                      if (stop.platform != null  && stop.platform!.trim().isNotEmpty &&
+                          stop.platform?.trim() != '-')
                         _detailChip(
                           Icons.meeting_room_outlined,
                           'Platform ${stop.platform}',
