@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../Model/BusModel/bus_city.dart';
+
 class SharedPref {
   static String USER_TOKEN = "user_token";
   static String TRAIN_TOKEN = "tarin_token";
