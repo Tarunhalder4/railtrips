@@ -731,13 +731,16 @@ class TrainSearchResultScreen extends StatefulWidget {
 
 class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
   final RxList<Train> trainList = <Train>[].obs;
+  final RxList<Train> allTrainList = <Train>[].obs;
 
   final RxBool isLoading = false.obs;
   final RxBool isShowSearch = false.obs;
   final RxString showError = ''.obs;
   final RxInt selectedIndex = 0.obs;
 
- // final ScrollController _scrollController = ScrollController();
+  Map<String, dynamic> filter = {};
+
+  // final ScrollController _scrollController = ScrollController();
 
   // bool _showBottomBar = true;
   // double _lastOffset = 0;
@@ -791,6 +794,11 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
       final TrainSearchResponse response = await TrainApi.searchTrain(widget.from.value.code, widget.to.value.code, "${widget.date.month.toString()}/${widget.date.day.toString()}/${widget.date.year.toString()}");
 
       searchResponse.value = response;
+
+      allTrainList
+        ..clear()
+        ..addAll(response.trains);
+
       trainList.assignAll(response.trains);
 
       if (response.trains.isEmpty) {
@@ -861,8 +869,36 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
 
                 return RefreshIndicator(
                   onRefresh: searchTrain,
-                  child: ListView.builder(
-                     // controller: _scrollController,
+                  child: trainList.isEmpty
+                      ? Center(
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      child: const Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.train,
+                            size: 60,
+                            color: Colors.grey,
+                          ),
+                          SizedBox(height: 12),
+                          Text(
+                            'No trains found',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 6),
+                          Text(
+                            'Try changing your filters.',
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ):ListView.builder(
+                      // controller: _scrollController,
                       padding: const EdgeInsets.only(
                         top: 12,
                         bottom: 24,
@@ -932,7 +968,6 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
       //     ],
       //   ),
       // ),
-
     );
   }
 
@@ -1068,7 +1103,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                   break;
 
                 case 'filter':
-                 // Get.to(TrainPaymentHistoryScreen());
+                  // Get.to(TrainPaymentHistoryScreen());
 
                   showModalBottomSheet(
                     context: context,
@@ -1076,8 +1111,11 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                     backgroundColor: Colors.transparent,
                     useSafeArea: true,
                     builder: (context) => TrainFilterBottomSheet(
+                      initialFilters: filter,
                       onApply: (filters) {
                         // Apply filters to train list
+                        filter = filters;
+                        applyTrainFilters(filter);
                       },
                     ),
                   );
@@ -1120,6 +1158,105 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
         ],
       ),
     );
+  }
+
+  void applyTrainFilters(Map<String, dynamic> filters) {
+    List<Train> filtered = List<Train>.from(allTrainList);
+
+    // 1. Departure Time filter
+    filtered = filtered.where((train) {
+      return matchesTimeFilter(
+        train.departure,
+        filters['departureTime'] ?? 'Any Time',
+      );
+    }).toList();
+
+    // 2. Arrival Time filter
+    filtered = filtered.where((train) {
+      return matchesTimeFilter(
+        train.arrival,
+        filters['arrivalTime'] ?? 'Any Time',
+      );
+    }).toList();
+
+    // 3. AC Only filter
+    if (filters['acOnly'] == true) {
+      final allowedClasses = {'1A', '2A', '3A', '3E', 'CC', 'EC'};
+      filtered = filtered.where((train) {
+        // Train ke fares mein sirf allowed classes rakho
+        train.fares.retainWhere(
+          (fare) => allowedClasses.contains(
+            fare.code.trim().toUpperCase(),
+          ),
+        );
+        // Sirf wahi train rakho jisme AC fare available ho
+        return train.fares.isNotEmpty;
+      }).toList();
+    }
+
+    // 4. Sort
+    switch (filters['sortBy']) {
+      case 'Departure Time':
+        filtered.sort(
+          (a, b) => timeToMinutes(a.departure).compareTo(timeToMinutes(b.departure)),
+        );
+        break;
+
+      case 'Arrival Time':
+        filtered.sort(
+          (a, b) => timeToMinutes(a.arrival).compareTo(timeToMinutes(b.arrival)),
+        );
+        break;
+
+      case 'Duration':
+        filtered.sort(
+          (a, b) => a.travelMinutes.compareTo(b.travelMinutes),
+        );
+        break;
+
+      case 'Train Name':
+        filtered.sort(
+          (a, b) => a.name.compareTo(b.name),
+        );
+        break;
+    }
+
+    // Update observable list
+    trainList.assignAll(filtered);
+  }
+
+  int timeToMinutes(String time) {
+    final parts = time.trim().split(':');
+
+    if (parts.length < 2) return 0;
+
+    final hour = int.tryParse(parts[0]) ?? 0;
+    final minute = int.tryParse(parts[1]) ?? 0;
+
+    return hour * 60 + minute;
+  }
+
+  bool matchesTimeFilter(String time, String filter) {
+    if (filter == 'Any Time') return true;
+
+    final minutes = timeToMinutes(time);
+
+    switch (filter) {
+      case 'Early Morning (00-06)':
+        return minutes >= 0 && minutes < 360;
+
+      case 'Morning (06-12)':
+        return minutes >= 360 && minutes < 720;
+
+      case 'Afternoon (12-18)':
+        return minutes >= 720 && minutes < 1080;
+
+      case 'Night (18-24)':
+        return minutes >= 1080 && minutes < 1440;
+
+      default:
+        return true;
+    }
   }
 
   // --------------------------------------------------
@@ -1751,13 +1888,9 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
     );
   }
 
-
-
-
-  // @override
-  // void dispose() {
-  //   _scrollController.dispose();
-  //   super.dispose();
-  // }
-
+// @override
+// void dispose() {
+//   _scrollController.dispose();
+//   super.dispose();
+// }
 }

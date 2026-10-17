@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class TrainFilterBottomSheet extends StatefulWidget {
@@ -28,7 +27,7 @@ class _TrainFilterBottomSheetState
   String sortBy = 'Departure Time';
 
   final List<String> timeOptions = [
-    'Any Time',
+   // 'Any Time',
     'Early Morning (00-06)',
     'Morning (06-12)',
     'Afternoon (12-18)',
@@ -62,6 +61,30 @@ class _TrainFilterBottomSheetState
       arrivingAt = filters['arrivingAt'] ?? 'Any Station';
       sortBy = filters['sortBy'] ?? 'Departure Time';
     }
+
+   // final filters = widget.initialFilters;
+
+    if (filters != null) {
+      availableOnly = filters['availableOnly'] ?? false;
+      acOnly = filters['acOnly'] ?? false;
+
+      departureTime =
+          filters['departureTime'] ?? 'Any Time';
+
+      arrivalTime =
+          filters['arrivalTime'] ?? 'Any Time';
+
+      departingFrom =
+          filters['departingFrom'] ?? 'Any Station';
+
+      arrivingAt =
+          filters['arrivingAt'] ?? 'Any Station';
+
+      sortBy =
+          filters['sortBy'] ?? 'Departure Time';
+    }
+
+
   }
 
   void resetFilters() {
@@ -141,20 +164,20 @@ class _TrainFilterBottomSheetState
               child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
-                  _sectionTitle('Availability'),
+                  // _sectionTitle('Availability'),
+                  //
+                  // _switchTile(
+                  //   title: 'Available Seats Only',
+                  //   subtitle: 'Show trains with available seats',
+                  //   value: availableOnly,
+                  //   onChanged: (value) {
+                  //     setState(() => availableOnly = value);
+                  //   },
+                  // ),
+                  //
+                  // const Divider(height: 28),
 
-                  _switchTile(
-                    title: 'Available Seats Only',
-                    subtitle: 'Show trains with available seats',
-                    value: availableOnly,
-                    onChanged: (value) {
-                      setState(() => availableOnly = value);
-                    },
-                  ),
-
-                  const Divider(height: 28),
-
-                  _sectionTitle('Class'),
+                  //_sectionTitle('Class'),
 
                   _switchTile(
                     title: 'AC Only',
@@ -173,7 +196,9 @@ class _TrainFilterBottomSheetState
                     options: timeOptions,
                     selected: departureTime,
                     onSelected: (value) {
-                      setState(() => departureTime = value);
+                      setState(() {
+                        departureTime = value.isEmpty ? 'Any Time' : value;
+                      });
                     },
                   ),
 
@@ -185,35 +210,37 @@ class _TrainFilterBottomSheetState
                     options: timeOptions,
                     selected: arrivalTime,
                     onSelected: (value) {
-                      setState(() => arrivalTime = value);
+                      setState(() {
+                        arrivalTime = value.isEmpty ? 'Any Time' : value;
+                      });
                     },
                   ),
 
-                  const SizedBox(height: 24),
-
-                  _sectionTitle('Departing From'),
-
-                  _dropdown(
-                    value: departingFrom,
-                    options: stationOptions,
-                    onChanged: (value) {
-                      setState(() => departingFrom = value);
-                    },
-                  ),
-
-                  const SizedBox(height: 24),
-
-                  _sectionTitle('Arriving At'),
-
-                  _dropdown(
-                    value: arrivingAt,
-                    options: stationOptions,
-                    onChanged: (value) {
-                      setState(() => arrivingAt = value);
-                    },
-                  ),
-
-                  const SizedBox(height: 24),
+                  // const SizedBox(height: 24),
+                  //
+                  // _sectionTitle('Departing From'),
+                  //
+                  // _dropdown(
+                  //   value: departingFrom,
+                  //   options: stationOptions,
+                  //   onChanged: (value) {
+                  //     setState(() => departingFrom = value);
+                  //   },
+                  // ),
+                  //
+                  // const SizedBox(height: 24),
+                  //
+                  // _sectionTitle('Arriving At'),
+                  //
+                  // _dropdown(
+                  //   value: arrivingAt,
+                  //   options: stationOptions,
+                  //   onChanged: (value) {
+                  //     setState(() => arrivingAt = value);
+                  //   },
+                  // ),
+                  //
+                   const SizedBox(height: 24),
 
                   _sectionTitle('Sort By'),
 
@@ -334,31 +361,83 @@ class _TrainFilterBottomSheetState
     );
   }
 
+  // Widget _optionChips({
+  //   required List<String> options,
+  //   required String selected,
+  //   required ValueChanged<String> onSelected,
+  // }) {
+  //   return Wrap(
+  //     spacing: 8,
+  //     runSpacing: 8,
+  //     children: options.map((option) {
+  //       final isSelected = selected == option;
+  //
+  //       return ChoiceChip(
+  //         label: Text(
+  //           option,
+  //           style: TextStyle(
+  //             fontSize: 12,
+  //             color: isSelected ? Colors.white : Colors.black87,
+  //           ),
+  //         ),
+  //         selected: isSelected,
+  //         selectedColor: Colors.blue,
+  //         backgroundColor: Colors.grey.shade100,
+  //         onSelected: (_) => onSelected(option),
+  //       );
+  //     }).toList(),
+  //   );
+  // }
+
+
+
   Widget _optionChips({
     required List<String> options,
     required String selected,
     required ValueChanged<String> onSelected,
   }) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: options.map((option) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: options.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 16,
+        mainAxisSpacing: 16,
+        mainAxisExtent: 42,
+      ),
+      itemBuilder: (context, index) {
+        final option = options[index];
         final isSelected = selected == option;
 
-        return ChoiceChip(
-          label: Text(
-            option,
-            style: TextStyle(
-              fontSize: 12,
-              color: isSelected ? Colors.white : Colors.black87,
+
+        return SizedBox.expand(
+          child: ChoiceChip(
+            label: SizedBox(
+              width: double.infinity,
+              child: Text(
+                option,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isSelected ? Colors.white : Colors.black87,
+                ),
+              ),
             ),
+            selected: isSelected,
+            selectedColor: Colors.blue,
+            backgroundColor: Colors.grey.shade100,
+              onSelected: (value) {
+                if (isSelected) {
+                  onSelected(''); // Deselect
+                } else {
+                  onSelected(option); // Select
+                }
+              },
           ),
-          selected: isSelected,
-          selectedColor: Colors.blue,
-          backgroundColor: Colors.grey.shade100,
-          onSelected: (_) => onSelected(option),
-        );
-      }).toList(),
+        );;
+      },
     );
   }
 
