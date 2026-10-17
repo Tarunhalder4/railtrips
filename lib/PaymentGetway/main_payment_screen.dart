@@ -189,14 +189,14 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
               });
             }
 
-            Get.snackbar(
-              'Success',
-              'Order created successfully. Order ID: ${response.data!.orderId}',
-              backgroundColor: Colors.green.shade600,
-              colorText: Colors.white,
-              snackPosition: SnackPosition.TOP,
-              duration: Duration(seconds: 3),
-            );
+            // Get.snackbar(
+            //   'Success',
+            //   'Order created successfully. Order ID: ${response.data!.orderId}',
+            //   backgroundColor: Colors.green.shade600,
+            //   colorText: Colors.white,
+            //   snackPosition: SnackPosition.TOP,
+            //   duration: Duration(seconds: 3),
+            // );
           } else {
             Get.snackbar(
               'Error',
