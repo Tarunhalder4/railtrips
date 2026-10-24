@@ -243,16 +243,13 @@ class _FlightDetailsPageState extends State<FlightDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    print("tarun detail fragment1");
     final resultModel = widget.resultModel;
     final travellerAndCabinClass = widget.travellerAndCabinClass;
 
     return Scaffold(
       appBar: AppBar(
         leading: InkWell(
-          onTap: () {
-            Get.back();
-          },
+          onTap: () => Get.back(),
           child: Icon(Icons.arrow_back, color: white, size: 20),
         ),
         centerTitle: true,
@@ -264,649 +261,648 @@ class _FlightDetailsPageState extends State<FlightDetailsPage> {
         //Text('Trip to New Delhi',),
         backgroundColor: Colors.blue.shade900,
       ),
-      body: _fareQuoteFuture == null
+      body: SafeArea(child: _fareQuoteFuture == null
           ? const Center(child: Text("Flight data unavailable"))
           : FutureBuilder<Map<String, dynamic>>(
-              future: _fareQuoteFuture,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
+        future: _fareQuoteFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          } else if (snapshot.hasError) {
+            return Center(
+              child: Text(
+                "Error: ${snapshot.error}",
+                textAlign: TextAlign.center,
+              ),
+            );
+          } else if (!snapshot.hasData || snapshot.data == null) {
+            return const Center(child: Text("No data available"));
+          } else {
+            final response = snapshot.data;
+            var fareQuoteResponse =
+            FareQuote.FareQuoteResponse.fromJson(response!);
+
+            if (_ssrFuture == null) {
+              return const Center(child: Text("SSR data not available"));
+            }
+
+            // Check required fields from fare quote response
+            return FutureBuilder<Map<String, dynamic>>(
+              future: _ssrFuture,
+              builder: (context, ssrSnapshot) {
+                if (ssrSnapshot.connectionState ==
+                    ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
-                } else if (snapshot.hasError) {
+                } else if (ssrSnapshot.hasError) {
                   return Center(
-                    child: Text(
-                      "Error: ${snapshot.error}",
-                      textAlign: TextAlign.center,
-                    ),
-                  );
-                } else if (!snapshot.hasData || snapshot.data == null) {
-                  return const Center(child: Text("No data available"));
+                      child: Text(
+                        "SSR Error: ${ssrSnapshot.error}",
+                        textAlign: TextAlign.center,
+                      ));
+                } else if (!ssrSnapshot.hasData ||
+                    ssrSnapshot.data == null) {
+                  return const Center(
+                      child: Text("SSR data not available"));
                 } else {
-                  final response = snapshot.data;
-                  var fareQuoteResponse =
-                      FareQuote.FareQuoteResponse.fromJson(response!);
+                  final ssrResponse = SSR.SsrResponse.fromJson(
+                      ssrSnapshot.data?['Response']!);
 
-                  if (_ssrFuture == null) {
-                    return const Center(child: Text("SSR data not available"));
-                  }
+                  RxDouble totalMealsPrice = 0.0.obs;
+                  final originTimes = getDataTimeSeparated(
+                      resultModel.segments[0].origin.depTime ?? "");
+                  final destinationTimes = getDataTimeSeparated(
+                      resultModel.segments[0].destination.arrTime);
+                  final departureTimelineText =
+                      '${_safeTime(originTimes, 0)} | ${_safeTime(originTimes, 1)} - ${_safeTime(destinationTimes, 1)} | ${formatDuration(resultModel.segments[0].duration)}';
 
-                  // Check required fields from fare quote response
-                  return FutureBuilder<Map<String, dynamic>>(
-                    future: _ssrFuture,
-                    builder: (context, ssrSnapshot) {
-                      if (ssrSnapshot.connectionState ==
-                          ConnectionState.waiting) {
-                        return const Center(child: CircularProgressIndicator());
-                      } else if (ssrSnapshot.hasError) {
-                        return Center(
-                            child: Text(
-                          "SSR Error: ${ssrSnapshot.error}",
-                          textAlign: TextAlign.center,
-                        ));
-                      } else if (!ssrSnapshot.hasData ||
-                          ssrSnapshot.data == null) {
-                        return const Center(
-                            child: Text("SSR data not available"));
-                      } else {
-                        final ssrResponse = SSR.SsrResponse.fromJson(
-                            ssrSnapshot.data?['Response']!);
+                  return Stack(children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 52.0),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            // // Dynamic Required Fields Form
+                            // _buildDynamicRequiredFieldsForm(context, results),
 
-                        print(
-                            "DEBUG: SeatController initialized with ${seatController.selectedSeats.length} seats");
-                        RxDouble totalMealsPrice = 0.0.obs;
-                        final originTimes = getDataTimeSeparated(
-                            resultModel.segments[0].origin.depTime ?? "");
-                        final destinationTimes = getDataTimeSeparated(
-                            resultModel.segments[0].destination.arrTime);
-                        final departureTimelineText =
-                            '${_safeTime(originTimes, 0)} | ${_safeTime(originTimes, 1)} - ${_safeTime(destinationTimes, 1)} | ${formatDuration(resultModel.segments[0].duration)}';
-
-                        return Stack(children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 52.0),
-                            child: SingleChildScrollView(
-                              child: Column(
-                                children: [
-                                  // // Dynamic Required Fields Form
-                                  // _buildDynamicRequiredFieldsForm(context, results),
-
-                                  // Flight Details Section
-                                  Container(
-                                    width: screenWidth(context),
-                                    color: Colors.blue.shade900,
-                                    padding: EdgeInsets.all(16),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          // 'IDR - DEL',
-                                          '${resultModel.segments[0].origin.airport.airportCode ?? ""} - ${resultModel.segments[0].destination.airport.airportCode ?? ""}',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        SizedBox(height: 8),
-                                        Text(
-                                          departureTimelineText,
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 14),
-                                        ),
-                                        SizedBox(height: 8),
-                                        // Text(
-                                        //   'Economy > SAVER',
-                                        //   style: TextStyle(
-                                        //       color: Colors.white70, fontSize: 14),
-                                        // ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  // Baggage Policy Section
-                                  SectionCard(
-                                    title: 'Selects Baggage',
-                                    children: [
-                                      ListTile(
-                                        leading: Icon(Icons.work_outline),
-                                        title: Text('Cabin bag'),
-                                        trailing: Text(resultModel.segments[0].cabinBaggage ?? ""),
-                                      ),
-                                      ListTile(
-                                        leading: Icon(Icons.luggage),
-                                        title: Text('Check-in bag'),
-                                        trailing: Text(resultModel.segments[0].baggage ?? ""),
-                                      ),
-                                      Text("Extra Baggage"),
-                                      Obx(() {
-                                        if (selectedBaggage.isEmpty) {
-                                          return Padding(
-                                            padding: const EdgeInsets.all(16.0),
-                                            child: Text(
-                                                "No Extra Baggage selected"),
-                                          );
-                                        } else {
-                                          return ListView.builder(
-                                            shrinkWrap: true,
-                                            physics:
-                                                NeverScrollableScrollPhysics(),
-                                            itemCount: selectedBaggage.length,
-                                            itemBuilder: (context, index) {
-                                              final baggage =
-                                                  selectedBaggage[index];
-                                              return Padding(
-                                                padding:
-                                                    const EdgeInsets.all(8.0),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Text(
-                                                        "${baggage.weight} Kgs"),
-                                                    Text("${baggage.price}")
-                                                  ],
-                                                ),
-                                              );
-                                            },
-                                          );
-                                        }
-                                      }),
-                                      TextButton(
-                                          onPressed: () {
-                                            Get.to(() => BaggageSelectionScreen(
-                                                ssrResponse: ssrResponse,
-                                                selectedBaggage:
-                                                    selectedBaggage,
-                                                totalNumberOfPerson:
-                                                    travellerAndCabinClass
-                                                            .adult +
-                                                        travellerAndCabinClass
-                                                            .child));
-                                          },
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text('ADD'),
-                                            ],
-                                          )),
-                                    ],
-                                  ),
-
-                                  // Foods Section
-                                  SectionCard(
-                                    title: 'Selects Foods',
-                                    children: [
-                                      Obx(() {
-                                        if (selectedMeals.isEmpty) {
-                                          return Padding(
-                                            padding: const EdgeInsets.all(16.0),
-                                            child: Text("No meal selected"),
-                                          );
-                                        } else {
-                                          return ListView.builder(
-                                            shrinkWrap: true,
-                                            physics:
-                                                NeverScrollableScrollPhysics(),
-                                            itemCount: selectedMeals.length,
-                                            itemBuilder: (context, index) {
-                                              final meal = selectedMeals[index];
-                                              return Padding(
-                                                padding:
-                                                    const EdgeInsets.all(8.0),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Text(
-                                                      "${meal.airlineDescription.split(" ").take(4).join("")}...",
-                                                    ),
-                                                    Text("${meal.price}")
-                                                  ],
-                                                ),
-                                              );
-                                            },
-                                          );
-                                        }
-                                      }),
-                                      TextButton(
-                                          onPressed: () async {
-                                            await Get.to(() =>
-                                                FoodSelectionScreen(
-                                                  ssrResponse: ssrResponse,
-                                                  selectedMeals: selectedMeals,
-                                                  totalNumberOfPerson:
-                                                      travellerAndCabinClass
-                                                              .adult +
-                                                          travellerAndCabinClass
-                                                              .child,
-                                                ));
-
-                                            totalMealsPrice.value = 0.0;
-                                            for (var meal in selectedMeals) {
-                                              totalMealsPrice.value =
-                                                  totalMealsPrice.value +
-                                                      meal.price;
-                                            }
-                                          },
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text('ADD'),
-                                              Obx(
-                                                () => Text("$totalMealsPrice"),
-                                              )
-                                            ],
-                                          )),
-                                    ],
-                                  ),
-
-                                  // Seats Section
-                                  SectionCard(
-                                    title: 'Selects Seats',
-                                    children: [
-                                      Obx(() {
-                                        if (seatController
-                                            .selectedSeats.isEmpty) {
-                                          return Padding(
-                                            padding: const EdgeInsets.all(16.0),
-                                            child: Text("No seat selected"),
-                                          );
-                                        } else {
-                                          return ListView.builder(
-                                            shrinkWrap: true,
-                                            physics:
-                                                NeverScrollableScrollPhysics(),
-                                            itemCount: seatController
-                                                .selectedSeats.length,
-                                            itemBuilder: (context, index) {
-                                              final seat = seatController
-                                                  .selectedSeats[index];
-                                              return Padding(
-                                                padding:
-                                                    const EdgeInsets.all(8.0),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Text(
-                                                      "${seat.code}",
-                                                    ),
-                                                    Text("${seat.price}")
-                                                  ],
-                                                ),
-                                              );
-                                            },
-                                          );
-                                        }
-                                      }),
-                                      TextButton(
-                                        onPressed: () async {
-                                          final result = await Get.to(() =>
-                                              SeatSelectionScreen(
-                                                  ssrResponse: ssrResponse,
-                                                  seatController:
-                                                      seatController,
-                                                  totalNumberOfPerson:
-                                                      travellerAndCabinClass
-                                                              .adult +
-                                                          travellerAndCabinClass
-                                                              .child));
-
-                                          if (result != null) {
-                                            // Update the seat controller with selected seats
-                                            seatController.selectedSeats
-                                                .assignAll(result.toList());
-                                          }
-                                        },
-                                        child: Text('ADD'),
-                                      ),
-                                    ],
-                                  ),
-
-                                  Container(
-                                    width: screenWidth(context),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(8.0),
-                                      color: Colors.white,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.grey.withOpacity(0.2),
-                                          spreadRadius: 1,
-                                          blurRadius: 5,
-                                          offset: Offset(0, 3),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(16.0),
-                                      child: Container(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            SizedBox(height: 16),
-                                            if (travellerAndCabinClass.adult >
-                                                0)
-                                              ShowAdultChildInfantTravellerWidget(
-                                                  //  users: users,
-                                                  adults:
-                                                      flightController.adults,
-                                                  children:
-                                                      flightController.children,
-                                                  infants:
-                                                      flightController.infants,
-                                                  travellerCount:
-                                                      travellerAndCabinClass
-                                                          .adult,
-                                                  travellerType: "adult",
-                                                  fareQuoteResults:
-                                                      fareQuoteResponse
-                                                          .response.results),
-                                            if (travellerAndCabinClass.child >
-                                                0)
-                                              ShowAdultChildInfantTravellerWidget(
-                                                  //  users: users,
-                                                  adults:
-                                                      flightController.adults,
-                                                  children:
-                                                      flightController.children,
-                                                  infants:
-                                                      flightController.infants,
-                                                  travellerCount:
-                                                      travellerAndCabinClass
-                                                          .child,
-                                                  travellerType: "child",
-                                                  fareQuoteResults:
-                                                      fareQuoteResponse
-                                                          .response.results),
-                                            if (travellerAndCabinClass.infant >
-                                                0)
-                                              ShowAdultChildInfantTravellerWidget(
-                                                  //  users: users,
-                                                  adults:
-                                                      flightController.adults,
-                                                  children:
-                                                      flightController.children,
-                                                  infants:
-                                                      flightController.infants,
-                                                  travellerCount:
-                                                      travellerAndCabinClass
-                                                          .infant,
-                                                  travellerType: "infant",
-                                                  fareQuoteResults:
-                                                      fareQuoteResponse
-                                                          .response.results),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          // Price and Continue Button Section
-                          Positioned(
-                            bottom: 0.1,
-                            child: Container(
+                            // Flight Details Section
+                            Container(
                               width: screenWidth(context),
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 24),
-                              color: Colors.grey.shade200,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                              color: Colors.blue.shade900,
+                              padding: EdgeInsets.all(16),
+                              child: Column(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
                                 children: [
-                                  Obx(() => Text(
-                                        "₹ ${calculateOneWayTotalPrice(fareQuoteResponse, selectedMeals, selectedBaggage, seatController.totalSeatPrice()).toStringAsFixed(0)}",
-                                        style: TextStyle(fontSize: 18),
-                                        textAlign: TextAlign.center,
-                                      )),
-                                  ElevatedButton(
-                                    onPressed: () {
-                                      if (travellerAndCabinClass.adult !=
-                                          flightController.adults.length) {
-                                        Get.snackbar(
-                                          'Validation Error',
-                                          'Please add all adults',
-                                          backgroundColor: Colors.red.shade600,
-                                          colorText: Colors.white,
-                                          snackPosition: SnackPosition.TOP,
-                                          duration: Duration(seconds: 3),
-                                          margin: EdgeInsets.all(16),
-                                          borderRadius: 8,
-                                        );
-                                        return;
-                                      }
-
-                                      if (travellerAndCabinClass.child !=
-                                          flightController.children.length) {
-                                        Get.snackbar(
-                                          'Validation Error',
-                                          'Please add all children',
-                                          backgroundColor: Colors.red.shade600,
-                                          colorText: Colors.white,
-                                          snackPosition: SnackPosition.TOP,
-                                          duration: Duration(seconds: 3),
-                                          margin: EdgeInsets.all(16),
-                                          borderRadius: 8,
-                                        );
-                                        return;
-                                      }
-
-                                      if (travellerAndCabinClass.infant !=
-                                          flightController.infants.length) {
-                                        Get.snackbar(
-                                          'Validation Error',
-                                          'Please add all adult infants',
-                                          backgroundColor: Colors.red.shade600,
-                                          colorText: Colors.white,
-                                          snackPosition: SnackPosition.TOP,
-                                          duration: Duration(seconds: 3),
-                                          margin: EdgeInsets.all(16),
-                                          borderRadius: 8,
-                                        );
-                                        return;
-                                      }
-
-                                      // Get the controller instance for form validation
-                                      final controller = Get.put(
-                                          RequiredInformationController());
-
-                                      // Initialize controller with required fields
-                                      controller.initializeWithRequiredFields(
-                                        passportRequired: fareQuoteResponse
-                                                .response
-                                                .results
-                                                .isPassportRequiredAtBook ||
-                                            fareQuoteResponse
-                                                .response
-                                                .results
-                                                .requiredFieldValidators
-                                                .isPassportRequired,
-                                        panRequired: fareQuoteResponse.response
-                                                .results.isPanRequiredAtBook ||
-                                            fareQuoteResponse
-                                                .response
-                                                .results
-                                                .requiredFieldValidators
-                                                .isPanRequired,
-                                        gstRequired: fareQuoteResponse
-                                            .response.results.isGstMandatory,
-                                      );
-
-                                      // Validate form fields directly
-                                      if (!controller
-                                          .validateFieldsDirectly()) {
-                                        return;
-                                      }
-
-                                      print(
-                                          "tarun check requiredFieldValidators ${fareQuoteResponse.response.results.requiredFieldValidators.toJson()}");
-                                      // Comprehensive validation for all required fields
-                                      if (!validateRequiredFields(
-                                        fareQuoteResponse.response.results,
-                                        selectedMeals,
-                                        selectedBaggage,
-                                        seatController.totalSeatPrice(),
-                                        // Pass actual form values from controller
-                                        panNumber: controller.panNumber.value,
-                                        passportNumber:
-                                            controller.passportNumber.value,
-                                        passportExpiryDate:
-                                            controller.passportExpiryDate.value,
-                                        gstNumber: controller.gstNumber.value,
-                                        dateOfBirth: null,
-                                        // This would need to be added to controller if required
-                                        gender:
-                                            null, // This would need to be added to controller if required
-                                      )) {
-                                        return;
-                                      }
-
-                                      List<Passenger> passengerList = [
-                                        ...flightController.adults,
-                                        ...flightController.children,
-                                        ...flightController.infants,
-                                      ];
-
-                                      // Use the same controller instance that was used for validation
-                                      List<Passenger> passengers =
-                                          _getPassengerList(
-                                              passengerList,
-                                              fareQuoteResponse,
-                                              ssrResponse,
-                                              controller,
-                                              selectedMeals,
-                                              selectedBaggage,
-                                              seatController);
-
-                                      final isLcc =
-                                          fareQuoteResponse.response.results.isLCC;
-                                      final bookingRequest = isLcc
-                                          ? BookLCCRequest(
-                                              agentId: SharedPref.agentId,
-                                              traceId: OneAndTwoWaySearchPage.traceId,
-                                              resultIndex: fareQuoteResponse
-                                                  .response.results.resultIndex,
-                                              airlineCode: resultModel.segments[0]
-                                                      .airline.airlineCode ??
-                                                  "",
-                                              domestic: true,
-                                              origin: resultModel.segments[0]
-                                                      .origin.airport.airportCode ??
-                                                  "",
-                                              destination: resultModel
-                                                      .segments[
-                                                          resultModel.segments.length -
-                                                              1]
-                                                      .destination
-                                                      .airport
-                                                      .airportCode ??
-                                                  "",
-                                              journeyDate: convertToDateOnly(
-                                                  resultModel
-                                                          .segments[0]
-                                                          .origin
-                                                          .depTime ??
-                                                      ""),
-                                              isPriceChangeAccepted: true,
-                                              passengers: passengers,
-                                              isLCC: true,
-                                              responseType:
-                                                  SharedPref.RESPONSE_TYPE)
-                                          : BookNonLCCRequest(
-                                              agentId: SharedPref.agentId,
-                                              traceId: OneAndTwoWaySearchPage.traceId,
-                                              resultIndex: fareQuoteResponse
-                                                  .response.results.resultIndex,
-                                              airlineCode: resultModel.segments[0]
-                                                      .airline.airlineCode ??
-                                                  "",
-                                              domestic: true,
-                                              origin: resultModel.segments[0]
-                                                      .origin.airport.airportCode ??
-                                                  "",
-                                              destination: resultModel
-                                                      .segments[
-                                                          resultModel.segments.length -
-                                                              1]
-                                                      .destination
-                                                      .airport
-                                                      .airportCode ??
-                                                  "",
-                                              journeyDate: convertToDateOnly(
-                                                  resultModel
-                                                          .segments[0]
-                                                          .origin
-                                                          .depTime ??
-                                                      ""),
-                                              isPriceChangeAccepted: true,
-                                              passengers:
-                                                  _mapToNonLccPassengers(passengers),
-                                              responseType:
-                                                  SharedPref.RESPONSE_TYPE);
-
-                                      final totalPrice = calculateOneWayTotalPrice(
-                                          fareQuoteResponse,
-                                          selectedMeals,
-                                          selectedBaggage,
-                                          seatController.totalSeatPrice());
-                                      
-                                      // Check if user is logged in before navigating to payment
-                                      final userProfileController = Get.find<UserProfileDataController>();
-                                      if (userProfileController.userId.isNotEmpty) {
-                                        // Navigate to Main Payment Screen
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  MainPaymentScreen(
-                                                    bookingRequest: bookingRequest,
-                                                    bookingType: BookingType.flight,
-                                                    totalAmount: totalPrice,
-                                                  )),
-                                        );
-                                      } else {
-                                        // Navigate to login screen if user is not logged in
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  EmailPhoneVerifyScreen()),
-                                        );
-                                      }
-                                      
-                                      // Alternative: Use Razorpay (commented out)
-                                      // Navigator.push(
-                                      //   context,
-                                      //   MaterialPageRoute(
-                                      //       builder: (context) =>
-                                      //           RazorpayIntegration(
-                                      //             price: totalPrice,
-                                      //             bookLccRequest: bookLCCRequest,
-                                      //             lcc: resultModel.isLCC,
-                                      //           )),
-                                      // );
-                                    },
-                                    child: Text('CONTINUE'),
+                                  Text(
+                                    // 'IDR - DEL',
+                                    '${resultModel.segments[0].origin.airport.airportCode ?? ""} - ${resultModel.segments[0].destination.airport.airportCode ?? ""}',
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold),
                                   ),
+                                  SizedBox(height: 8),
+                                  Text(
+                                    departureTimelineText,
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 14),
+                                  ),
+                                  SizedBox(height: 8),
+                                  // Text(
+                                  //   'Economy > SAVER',
+                                  //   style: TextStyle(
+                                  //       color: Colors.white70, fontSize: 14),
+                                  // ),
                                 ],
                               ),
                             ),
-                          ),
-                        ]);
-                      }
-                    },
-                  );
+
+                            // Baggage Policy Section
+                            SectionCard(
+                              title: 'Selects Baggage',
+                              children: [
+                                ListTile(
+                                  leading: Icon(Icons.work_outline),
+                                  title: Text('Cabin bag'),
+                                  trailing: Text(resultModel.segments[0].cabinBaggage ?? ""),
+                                ),
+                                ListTile(
+                                  leading: Icon(Icons.luggage),
+                                  title: Text('Check-in bag'),
+                                  trailing: Text(resultModel.segments[0].baggage ?? ""),
+                                ),
+                                Text("Extra Baggage"),
+                                Obx(() {
+                                  if (selectedBaggage.isEmpty) {
+                                    return Padding(
+                                      padding: const EdgeInsets.all(16.0),
+                                      child: Text(
+                                          "No Extra Baggage selected"),
+                                    );
+                                  } else {
+                                    return ListView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                      NeverScrollableScrollPhysics(),
+                                      itemCount: selectedBaggage.length,
+                                      itemBuilder: (context, index) {
+                                        final baggage =
+                                        selectedBaggage[index];
+                                        return Padding(
+                                          padding:
+                                          const EdgeInsets.all(8.0),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment
+                                                .spaceBetween,
+                                            children: [
+                                              Text(
+                                                  "${baggage.weight} Kgs"),
+                                              Text("${baggage.price}")
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  }
+                                }),
+                                TextButton(
+                                    onPressed: () {
+                                      Get.to(() => BaggageSelectionScreen(
+                                          ssrResponse: ssrResponse,
+                                          selectedBaggage:
+                                          selectedBaggage,
+                                          totalNumberOfPerson:
+                                          travellerAndCabinClass
+                                              .adult +
+                                              travellerAndCabinClass
+                                                  .child));
+                                    },
+                                    child: Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text('ADD'),
+                                      ],
+                                    )),
+                              ],
+                            ),
+
+                            // Foods Section
+                            SectionCard(
+                              title: 'Selects Foods',
+                              children: [
+                                Obx(() {
+                                  if (selectedMeals.isEmpty) {
+                                    return Padding(
+                                      padding: const EdgeInsets.all(16.0),
+                                      child: Text("No meal selected"),
+                                    );
+                                  } else {
+                                    return ListView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                      NeverScrollableScrollPhysics(),
+                                      itemCount: selectedMeals.length,
+                                      itemBuilder: (context, index) {
+                                        final meal = selectedMeals[index];
+                                        return Padding(
+                                          padding:
+                                          const EdgeInsets.all(8.0),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment
+                                                .spaceBetween,
+                                            children: [
+                                              Text(
+                                                "${meal.airlineDescription.split(" ").take(4).join("")}...",
+                                              ),
+                                              Text("${meal.price}")
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  }
+                                }),
+                                TextButton(
+                                    onPressed: () async {
+                                      await Get.to(() =>
+                                          FoodSelectionScreen(
+                                            ssrResponse: ssrResponse,
+                                            selectedMeals: selectedMeals,
+                                            totalNumberOfPerson:
+                                            travellerAndCabinClass
+                                                .adult +
+                                                travellerAndCabinClass
+                                                    .child,
+                                          ));
+
+                                      totalMealsPrice.value = 0.0;
+                                      for (var meal in selectedMeals) {
+                                        totalMealsPrice.value =
+                                            totalMealsPrice.value +
+                                                meal.price;
+                                      }
+                                    },
+                                    child: Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text('ADD'),
+                                        Obx(
+                                              () => Text("$totalMealsPrice"),
+                                        )
+                                      ],
+                                    )),
+                              ],
+                            ),
+
+                            // Seats Section
+                            SectionCard(
+                              title: 'Selects Seats',
+                              children: [
+                                Obx(() {
+                                  if (seatController
+                                      .selectedSeats.isEmpty) {
+                                    return Padding(
+                                      padding: const EdgeInsets.all(16.0),
+                                      child: Text("No seat selected"),
+                                    );
+                                  } else {
+                                    return ListView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                      NeverScrollableScrollPhysics(),
+                                      itemCount: seatController
+                                          .selectedSeats.length,
+                                      itemBuilder: (context, index) {
+                                        final seat = seatController
+                                            .selectedSeats[index];
+                                        return Padding(
+                                          padding:
+                                          const EdgeInsets.all(8.0),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment
+                                                .spaceBetween,
+                                            children: [
+                                              Text(
+                                                "${seat.code}",
+                                              ),
+                                              Text("${seat.price}")
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  }
+                                }),
+                                TextButton(
+                                  onPressed: () async {
+                                    final result = await Get.to(() =>
+                                        SeatSelectionScreen(
+                                            ssrResponse: ssrResponse,
+                                            seatController:
+                                            seatController,
+                                            totalNumberOfPerson:
+                                            travellerAndCabinClass
+                                                .adult +
+                                                travellerAndCabinClass
+                                                    .child));
+
+                                    if (result != null) {
+                                      // Update the seat controller with selected seats
+                                      seatController.selectedSeats
+                                          .assignAll(result.toList());
+                                    }
+                                  },
+                                  child: Text('ADD'),
+                                ),
+                              ],
+                            ),
+
+                            Container(
+                              width: screenWidth(context),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8.0),
+                                color: Colors.white,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.grey.withOpacity(0.2),
+                                    spreadRadius: 1,
+                                    blurRadius: 5,
+                                    offset: Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: Container(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    children: [
+                                      SizedBox(height: 16),
+                                      if (travellerAndCabinClass.adult >
+                                          0)
+                                        ShowAdultChildInfantTravellerWidget(
+                                          //  users: users,
+                                            adults:
+                                            flightController.adults,
+                                            children:
+                                            flightController.children,
+                                            infants:
+                                            flightController.infants,
+                                            travellerCount:
+                                            travellerAndCabinClass
+                                                .adult,
+                                            travellerType: "adult",
+                                            fareQuoteResults:
+                                            fareQuoteResponse
+                                                .response.results),
+                                      if (travellerAndCabinClass.child >
+                                          0)
+                                        ShowAdultChildInfantTravellerWidget(
+                                          //  users: users,
+                                            adults:
+                                            flightController.adults,
+                                            children:
+                                            flightController.children,
+                                            infants:
+                                            flightController.infants,
+                                            travellerCount:
+                                            travellerAndCabinClass
+                                                .child,
+                                            travellerType: "child",
+                                            fareQuoteResults:
+                                            fareQuoteResponse
+                                                .response.results),
+                                      if (travellerAndCabinClass.infant >
+                                          0)
+                                        ShowAdultChildInfantTravellerWidget(
+                                          //  users: users,
+                                            adults:
+                                            flightController.adults,
+                                            children:
+                                            flightController.children,
+                                            infants:
+                                            flightController.infants,
+                                            travellerCount:
+                                            travellerAndCabinClass
+                                                .infant,
+                                            travellerType: "infant",
+                                            fareQuoteResults:
+                                            fareQuoteResponse
+                                                .response.results),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    // Price and Continue Button Section
+                    Positioned(
+                      bottom: 0.1,
+                      child: Container(
+                        width: screenWidth(context),
+                        padding: EdgeInsets.symmetric(
+                            vertical: 8, horizontal: 24),
+                        color: Colors.grey.shade200,
+                        child: Row(
+                          mainAxisAlignment:
+                          MainAxisAlignment.spaceBetween,
+                          children: [
+                            Obx(() => Text(
+                              "₹ ${calculateOneWayTotalPrice(fareQuoteResponse, selectedMeals, selectedBaggage, seatController.totalSeatPrice()).toStringAsFixed(0)}",
+                              style: TextStyle(fontSize: 18),
+                              textAlign: TextAlign.center,
+                            )),
+                            ElevatedButton(
+                              onPressed: () {
+                                if (travellerAndCabinClass.adult !=
+                                    flightController.adults.length) {
+                                  Get.snackbar(
+                                    'Validation Error',
+                                    'Please add all adults',
+                                    backgroundColor: Colors.red.shade600,
+                                    colorText: Colors.white,
+                                    snackPosition: SnackPosition.TOP,
+                                    duration: Duration(seconds: 3),
+                                    margin: EdgeInsets.all(16),
+                                    borderRadius: 8,
+                                  );
+                                  return;
+                                }
+
+                                if (travellerAndCabinClass.child !=
+                                    flightController.children.length) {
+                                  Get.snackbar(
+                                    'Validation Error',
+                                    'Please add all children',
+                                    backgroundColor: Colors.red.shade600,
+                                    colorText: Colors.white,
+                                    snackPosition: SnackPosition.TOP,
+                                    duration: Duration(seconds: 3),
+                                    margin: EdgeInsets.all(16),
+                                    borderRadius: 8,
+                                  );
+                                  return;
+                                }
+
+                                if (travellerAndCabinClass.infant !=
+                                    flightController.infants.length) {
+                                  Get.snackbar(
+                                    'Validation Error',
+                                    'Please add all adult infants',
+                                    backgroundColor: Colors.red.shade600,
+                                    colorText: Colors.white,
+                                    snackPosition: SnackPosition.TOP,
+                                    duration: Duration(seconds: 3),
+                                    margin: EdgeInsets.all(16),
+                                    borderRadius: 8,
+                                  );
+                                  return;
+                                }
+
+                                // Get the controller instance for form validation
+                                final controller = Get.put(
+                                    RequiredInformationController());
+
+                                // Initialize controller with required fields
+                                controller.initializeWithRequiredFields(
+                                  passportRequired: fareQuoteResponse
+                                      .response
+                                      .results
+                                      .isPassportRequiredAtBook ||
+                                      fareQuoteResponse
+                                          .response
+                                          .results
+                                          .requiredFieldValidators
+                                          .isPassportRequired,
+                                  panRequired: fareQuoteResponse.response
+                                      .results.isPanRequiredAtBook ||
+                                      fareQuoteResponse
+                                          .response
+                                          .results
+                                          .requiredFieldValidators
+                                          .isPanRequired,
+                                  gstRequired: fareQuoteResponse
+                                      .response.results.isGstMandatory,
+                                );
+
+                                // Validate form fields directly
+                                if (!controller
+                                    .validateFieldsDirectly()) {
+                                  return;
+                                }
+
+                                print(
+                                    "tarun check requiredFieldValidators ${fareQuoteResponse.response.results.requiredFieldValidators.toJson()}");
+                                // Comprehensive validation for all required fields
+                                if (!validateRequiredFields(
+                                  fareQuoteResponse.response.results,
+                                  selectedMeals,
+                                  selectedBaggage,
+                                  seatController.totalSeatPrice(),
+                                  // Pass actual form values from controller
+                                  panNumber: controller.panNumber.value,
+                                  passportNumber:
+                                  controller.passportNumber.value,
+                                  passportExpiryDate:
+                                  controller.passportExpiryDate.value,
+                                  gstNumber: controller.gstNumber.value,
+                                  dateOfBirth: null,
+                                  // This would need to be added to controller if required
+                                  gender:
+                                  null, // This would need to be added to controller if required
+                                )) {
+                                  return;
+                                }
+
+                                List<Passenger> passengerList = [
+                                  ...flightController.adults,
+                                  ...flightController.children,
+                                  ...flightController.infants,
+                                ];
+
+                                // Use the same controller instance that was used for validation
+                                List<Passenger> passengers =
+                                _getPassengerList(
+                                    passengerList,
+                                    fareQuoteResponse,
+                                    ssrResponse,
+                                    controller,
+                                    selectedMeals,
+                                    selectedBaggage,
+                                    seatController);
+
+                                final isLcc =
+                                    fareQuoteResponse.response.results.isLCC;
+                                final bookingRequest = isLcc
+                                    ? BookLCCRequest(
+                                    agentId: SharedPref.agentId,
+                                    traceId: OneAndTwoWaySearchPage.traceId,
+                                    resultIndex: fareQuoteResponse
+                                        .response.results.resultIndex,
+                                    airlineCode: resultModel.segments[0]
+                                        .airline.airlineCode ??
+                                        "",
+                                    domestic: true,
+                                    origin: resultModel.segments[0]
+                                        .origin.airport.airportCode ??
+                                        "",
+                                    destination: resultModel
+                                        .segments[
+                                    resultModel.segments.length -
+                                        1]
+                                        .destination
+                                        .airport
+                                        .airportCode ??
+                                        "",
+                                    journeyDate: convertToDateOnly(
+                                        resultModel
+                                            .segments[0]
+                                            .origin
+                                            .depTime ??
+                                            ""),
+                                    isPriceChangeAccepted: true,
+                                    passengers: passengers,
+                                    isLCC: true,
+                                    responseType:
+                                    SharedPref.RESPONSE_TYPE)
+                                    : BookNonLCCRequest(
+                                    agentId: SharedPref.agentId,
+                                    traceId: OneAndTwoWaySearchPage.traceId,
+                                    resultIndex: fareQuoteResponse
+                                        .response.results.resultIndex,
+                                    airlineCode: resultModel.segments[0]
+                                        .airline.airlineCode ??
+                                        "",
+                                    domestic: true,
+                                    origin: resultModel.segments[0]
+                                        .origin.airport.airportCode ??
+                                        "",
+                                    destination: resultModel
+                                        .segments[
+                                    resultModel.segments.length -
+                                        1]
+                                        .destination
+                                        .airport
+                                        .airportCode ??
+                                        "",
+                                    journeyDate: convertToDateOnly(
+                                        resultModel
+                                            .segments[0]
+                                            .origin
+                                            .depTime ??
+                                            ""),
+                                    isPriceChangeAccepted: true,
+                                    passengers:
+                                    _mapToNonLccPassengers(passengers),
+                                    responseType:
+                                    SharedPref.RESPONSE_TYPE);
+
+                                final totalPrice = calculateOneWayTotalPrice(
+                                    fareQuoteResponse,
+                                    selectedMeals,
+                                    selectedBaggage,
+                                    seatController.totalSeatPrice());
+
+                                // Check if user is logged in before navigating to payment
+                                final userProfileController = Get.find<UserProfileDataController>();
+                                if (userProfileController.userId.isNotEmpty) {
+                                  // Navigate to Main Payment Screen
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            MainPaymentScreen(
+                                              bookingRequest: bookingRequest,
+                                              bookingType: BookingType.flight,
+                                              totalAmount: totalPrice,
+                                            )),
+                                  );
+                                } else {
+                                  // Navigate to login screen if user is not logged in
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            EmailPhoneVerifyScreen()),
+                                  );
+                                }
+
+                                // Alternative: Use Razorpay (commented out)
+                                // Navigator.push(
+                                //   context,
+                                //   MaterialPageRoute(
+                                //       builder: (context) =>
+                                //           RazorpayIntegration(
+                                //             price: totalPrice,
+                                //             bookLccRequest: bookLCCRequest,
+                                //             lcc: resultModel.isLCC,
+                                //           )),
+                                // );
+                              },
+                              child: Text('CONTINUE'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ]);
                 }
               },
-            ),
+            );
+          }
+        },
+      ),)
+
     );
   }
 }

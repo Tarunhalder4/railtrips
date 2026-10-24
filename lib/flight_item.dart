@@ -42,8 +42,10 @@ class FlightItem extends StatelessWidget {
               if(oneWay){
                 if (seeMore.value) {
                   seeMore.value = false;
+                  flightDetailMore.value = false;
                 } else {
                   seeMore.value = true;
+                  flightDetailMore.value = true;
                 }
               }
 
@@ -128,8 +130,10 @@ class FlightItem extends StatelessWidget {
                                         if(oneWay){
                                           if (flightDetailMore.value) {
                                             flightDetailMore.value = false;
+                                            seeMore.value = false;
                                           } else {
                                             flightDetailMore.value = true;
+                                            seeMore.value = true;
                                           }
                                         }
                                       }, child: Text("detail",
@@ -306,7 +310,7 @@ class FlightItem extends StatelessWidget {
       List<ResultModel> data, TravellerAndCabinClass travellerAndCabinClass) {
     return Container(
       width: screenWidth(context),
-      height: (200.0 * data[0].segments.length*0.985),
+      height: (220.0 * data[0].segments.length),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.0),
         color: Colors.green[50],
@@ -323,11 +327,13 @@ class FlightItem extends StatelessWidget {
     );
   }
 
-  Widget flightPriceContainer(BuildContext context,
-      List<ResultModel> data, TravellerAndCabinClass travellerAndCabinClass) {
+  Widget flightPriceContainer(
+      BuildContext context,
+      List<ResultModel> data,
+      TravellerAndCabinClass travellerAndCabinClass,
+      ) {
     return Container(
       width: screenWidth(context),
-      height: (270.0 * data.length),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.0),
         color: Colors.green[50],
@@ -336,26 +342,27 @@ class FlightItem extends StatelessWidget {
             color: Colors.grey.withOpacity(0.2),
             spreadRadius: 1,
             blurRadius: 5,
-            offset: Offset(0, 3),
+            offset: const Offset(0, 3),
           ),
         ],
       ),
       child: ListView.separated(
-        separatorBuilder: (context, index) => Divider(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
+        itemCount: data.length,
+        separatorBuilder: (context, index) => const Divider(
           color: Colors.grey,
           thickness: 1,
           indent: 16,
           endIndent: 16,
+          height: 1,
         ),
-        physics: const NeverScrollableScrollPhysics(),
-        shrinkWrap: true,
-        itemCount: data.length,
-        itemBuilder: (context, index1) {
+        itemBuilder: (context, index) {
           return SizedBox(
             width: screenWidth(context),
             child: FlightCarryBag(
-              resultModel: data,
-              index: index1,
+              resultModel: data[index],
               travellerAndCabinClass: travellerAndCabinClass,
             ),
           );
@@ -363,6 +370,7 @@ class FlightItem extends StatelessWidget {
       ),
     );
   }
+
 
   String formatPassengers(int adults, int children, int infants) {
     List<String> parts = [];

@@ -133,7 +133,7 @@ class FilterScreen extends StatelessWidget {
     final stopsLabel = stopsTitle ?? "Stops From New Delhi";
     final departureLabel = departureTitle ?? "Departure From New Delhi";
     final arrivalLabel = arrivalTitle ?? "Arrival at Mumbai";
-    print("tarun filter screen show");
+    print("debug filter screen show");
 
     return ScrollConfiguration(
       behavior: MyBehavior(),
@@ -527,34 +527,36 @@ class FilterScreen extends StatelessWidget {
         ],
       ),
       body: _buildContent(context),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: SizedBox(
-          width: double.infinity,
-          height: 50,
-          child: ElevatedButton(
-            onPressed: () {
-              final base = baseFlights ?? <ResultModel>[];
-              final filteredDeparture = _applyFiltersToList(base);
-              List<ResultModel>? filteredReturn;
-              if (returnFlights != null) {
-                filteredReturn = _applyFiltersToList(returnFlights!);
-              }
-              Get.back(
-                result: FlightFilterResult(
-                  departureFlights: filteredDeparture,
-                  returnFlights: filteredReturn,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: SizedBox(
+            width: double.infinity,
+            height: 50,
+            child: ElevatedButton(
+              onPressed: () {
+                final base = baseFlights ?? <ResultModel>[];
+                final filteredDeparture = _applyFiltersToList(base);
+                List<ResultModel>? filteredReturn;
+                if (returnFlights != null) {
+                  filteredReturn = _applyFiltersToList(returnFlights!);
+                }
+                Get.back(
+                  result: FlightFilterResult(
+                    departureFlights: filteredDeparture,
+                    returnFlights: filteredReturn,
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
                 ),
-              );
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              foregroundColor: Theme.of(context).colorScheme.onPrimary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
               ),
+              child: const Text("Apply"),
             ),
-            child: const Text("Apply"),
           ),
         ),
       ),

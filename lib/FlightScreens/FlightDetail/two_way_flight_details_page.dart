@@ -237,8 +237,6 @@ class _TwoWayFlightDetailsPageState extends State<TwoWayFlightDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    print("tarun two way flight detail page");
-
     return Scaffold(
       appBar: AppBar(
         leading: InkWell(
@@ -255,101 +253,103 @@ class _TwoWayFlightDetailsPageState extends State<TwoWayFlightDetailsPage> {
             fontSize: 15),
         backgroundColor: Colors.blue.shade900,
       ),
-      body: Column(
-        children: [
-          // Button Row for Departure and Return
-          Container(
-            padding: EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Obx(() => ElevatedButton(
-                        onPressed: () {
-                          twoWayController.selectDeparture();
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              twoWayController.isDepartureSelected.value
-                                  ? Colors.blue.shade600
-                                  : Colors.grey.shade400,
-                          foregroundColor: Colors.white,
-                          padding: EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Button Row for Departure and Return
+            Container(
+              padding: EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Obx(() => ElevatedButton(
+                          onPressed: () {
+                            twoWayController.selectDeparture();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                                twoWayController.isDepartureSelected.value
+                                    ? Colors.blue.shade600
+                                    : Colors.grey.shade400,
+                            foregroundColor: Colors.white,
+                            padding: EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
-                        ),
-                        child: Text(
-                          'Departure',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                          child: Text(
+                            'Departure',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                      )),
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: Obx(() => ElevatedButton(
-                        onPressed: () {
-                          twoWayController.selectReturn();
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              !twoWayController.isDepartureSelected.value
-                                  ? Colors.blue.shade600
-                                  : Colors.grey.shade400,
-                          foregroundColor: Colors.white,
-                          padding: EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                        )),
+                  ),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Obx(() => ElevatedButton(
+                          onPressed: () {
+                            twoWayController.selectReturn();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                                !twoWayController.isDepartureSelected.value
+                                    ? Colors.blue.shade600
+                                    : Colors.grey.shade400,
+                            foregroundColor: Colors.white,
+                            padding: EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
-                        ),
-                        child: Text(
-                          'Return',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                          child: Text(
+                            'Return',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                      )),
-                ),
-              ],
+                        )),
+                  ),
+                ],
+              ),
             ),
-          ),
-          // Flight Details Content
-          Expanded(
-            child: Obx(() {
-              final isDeparture = twoWayController.isDepartureSelected.value;
-              final resultModel =
-                  isDeparture ? widget.departureResultModel : widget.returnResultModel;
-
-              if (resultModel == null) {
-                return Center(child: Text("No flight data available"));
-              }
-
-              if (isDeparture &&
-                  twoWayController.departureFareQuote.value == null &&
-                  !twoWayController.isLoadingDeparture.value) {
-                twoWayController.loadDepartureData(
-                    resultModel, dataSourceController);
-              }
-
-              if (!isDeparture &&
-                  twoWayController.returnFareQuote.value == null &&
-                  !twoWayController.isLoadingReturn.value) {
-                twoWayController.loadReturnData(
-                    resultModel, dataSourceController);
-              }
-
-              return _buildFlightDetailsContent(
-                context,
-                resultModel,
-                twoWayController,
-                isDeparture: isDeparture,
-              );
-            }),
-          ),
-        ],
+            // Flight Details Content
+            Expanded(
+              child: Obx(() {
+                final isDeparture = twoWayController.isDepartureSelected.value;
+                final resultModel =
+                    isDeparture ? widget.departureResultModel : widget.returnResultModel;
+        
+                if (resultModel == null) {
+                  return Center(child: Text("No flight data available"));
+                }
+        
+                if (isDeparture &&
+                    twoWayController.departureFareQuote.value == null &&
+                    !twoWayController.isLoadingDeparture.value) {
+                  twoWayController.loadDepartureData(
+                      resultModel, dataSourceController);
+                }
+        
+                if (!isDeparture &&
+                    twoWayController.returnFareQuote.value == null &&
+                    !twoWayController.isLoadingReturn.value) {
+                  twoWayController.loadReturnData(
+                      resultModel, dataSourceController);
+                }
+        
+                return _buildFlightDetailsContent(
+                  context,
+                  resultModel,
+                  twoWayController,
+                  isDeparture: isDeparture,
+                );
+              }),
+            ),
+          ],
+        ),
       ),
     );
   }

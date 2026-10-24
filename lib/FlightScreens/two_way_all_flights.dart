@@ -119,75 +119,74 @@ class TwoWayAllFlights extends StatelessWidget {
     
     RxBool departure = true.obs;
 
-    return WillPopScope(
-      onWillPop: _handlePop,
-      child: Scaffold(
-        appBar: AppBar(
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.filter_list),
-                onPressed: () async {
-                  Get.bottomSheet(
-                    SafeArea(
-                      child: Container(
-                        color: Colors.white,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            ListTile(
-                              title: const Text("Filter Departure"),
-                              onTap: () async {
-                                Get.back();
-                                await _openFilter(context, isReturn: false);
-                              },
-                            ),
-                            ListTile(
-                              title: const Text("Filter Return"),
-                              onTap: () async {
-                                Get.back();
-                                await _openFilter(context, isReturn: true);
-                              },
-                            ),
-                          ],
-                        ),
+    return Scaffold(
+      appBar: AppBar(
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.filter_list),
+              onPressed: () async {
+                Get.bottomSheet(
+                  SafeArea(
+                    child: Container(
+                      color: Colors.white,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ListTile(
+                            title: const Text("Filter Departure"),
+                            onTap: () async {
+                              Get.back();
+                              await _openFilter(context, isReturn: false);
+                            },
+                          ),
+                          ListTile(
+                            title: const Text("Filter Return"),
+                            onTap: () async {
+                              Get.back();
+                              await _openFilter(context, isReturn: true);
+                            },
+                          ),
+                        ],
                       ),
                     ),
-                  );
-                },
-                tooltip: 'Filters',
-              )
-            ],
-            title: Container(
-          child: Column(children: [
-            Row(
-              children: [
-                Text(
-                  "Search Flight",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: isTablet ? 20 : 18,
                   ),
+                );
+              },
+              tooltip: 'Filters',
+            )
+          ],
+          title: Container(
+        child: Column(children: [
+          Row(
+            children: [
+              Text(
+                "Search Flight",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: isTablet ? 20 : 18,
                 ),
-                Spacer(),
-                Column(
-                  children: [
+              ),
+              Spacer(),
+              Column(
+                children: [
+                  Text(
+                    "Departure Date ${travellerDetail.dateTime.day}-${travellerDetail.dateTime.month}-${travellerDetail.dateTime.year}",
+                    style: TextStyle(fontSize: isTablet ? 14 : 12),
+                  ),
+                  if(travellerDetail.returnDateTime?.day != null)
                     Text(
-                      "Departure Date ${travellerDetail.dateTime.day}-${travellerDetail.dateTime.month}-${travellerDetail.dateTime.year}",
+                      "Return Date ${travellerDetail.returnDateTime?.day}-${travellerDetail.returnDateTime?.month}-${travellerDetail.returnDateTime?.year}",
                       style: TextStyle(fontSize: isTablet ? 14 : 12),
-                    ),
-                    if(travellerDetail.returnDateTime?.day != null)
-                      Text(
-                        "Return Date ${travellerDetail.returnDateTime?.day}-${travellerDetail.returnDateTime?.month}-${travellerDetail.returnDateTime?.year}",
-                        style: TextStyle(fontSize: isTablet ? 14 : 12),
-                      )
-                  ],
-                )
-
-              ],
-            ),
-          ]),
-        )),
-        body: FutureBuilder<Map<String, dynamic>>(
+                    )
+                ],
+              )
+    
+            ],
+          ),
+        ]),
+      )),
+      body: SafeArea(
+        child: FutureBuilder<Map<String, dynamic>>(
           future: dataSourceController.useLiveData.value
               ? FlightApi.flightSearch(FlightSearchRequest(
                   agentId: SharedPref.agentId,
@@ -238,7 +237,7 @@ class TwoWayAllFlights extends StatelessWidget {
               ResponseModel responseModel =
                   ResponseModel.fromJson(snapshot.data?["Response"]);
               OneAndTwoWaySearchPage.traceId = responseModel.traceId!;
-
+            
               if (controller.departureSelectedFlight.isEmpty ||
                   controller.returnSelectedFlight.isEmpty) {
                 if (responseModel.results![0].isNotEmpty) {
@@ -252,23 +251,24 @@ class TwoWayAllFlights extends StatelessWidget {
                           [])[0];
                 }
               }
-
+            
               departureFlights.value = groupingFlight(
                   shortByPublishedFare(responseModel.results?[0] ?? []) ?? []);
               returnFlights.value = groupingFlight(
                   shortByPublishedFare(responseModel.results?[1] ?? []) ?? []);
-
+            
               if (allDepartureFlights.isEmpty) {
                 allDepartureFlights = responseModel.results?[0] ?? [];
               }
               if (allReturnFlights.isEmpty) {
                 allReturnFlights = responseModel.results?[1] ?? [];
               }
-
+            
               totalDepFlightCount = departureFlights.length;
               totalReturnFlightCount = returnFlights.length;
-
-              return Stack(
+            
+              return
+                Stack(
                 children: [
                   ////////////// return and departure button //////////////////////////////////
                   Padding(
@@ -332,7 +332,7 @@ class TwoWayAllFlights extends StatelessWidget {
                       ],
                     ),
                   ),
-
+            
                   Padding(
                     padding: EdgeInsets.only(
                       left: isLargeScreen ? width * 0.1 + 20 : (isTablet ? 16 : 20),
@@ -354,7 +354,7 @@ class TwoWayAllFlights extends StatelessWidget {
                       ),
                     ),
                   ),
-
+            
                   ///////////////// show list departure and return flight ////////////////////////
                   Padding(
                       padding: EdgeInsets.only(
@@ -365,14 +365,14 @@ class TwoWayAllFlights extends StatelessWidget {
                       child: Obx(() {
                         final currentFlights =
                             departure.value ? departureFlights : returnFlights;
-
+            
                         if (currentFlights.isEmpty) {
                           return Center(child: Text(
                             'No data available',
                             style: TextStyle(fontSize: isTablet ? 18 : 16),
                           ));
                         }
-
+            
                         return ListView.builder(
                             padding: EdgeInsets.only(
                               bottom: isTablet ? 100 : 200,
@@ -397,7 +397,7 @@ class TwoWayAllFlights extends StatelessWidget {
                                               index
                                           : controllerReturn
                                               .selectedIndex.value = index;
-
+            
                                       departure.value
                                           ? controller.replaceDepartureFlight(
                                               departureFlights[index])
@@ -408,7 +408,7 @@ class TwoWayAllFlights extends StatelessWidget {
                                   ));
                             });
                       })),
-
+            
                   /////////////// show selected departure and return flight ////////////////////
                   Padding(
                     padding: EdgeInsets.only(
@@ -433,7 +433,7 @@ class TwoWayAllFlights extends StatelessWidget {
                       }
                     }),
                   ),
-
+            
                   ////////////// filter button //////////////////////////////////
                   Positioned(
                       bottom: isTablet ? 10 : 5,
@@ -466,7 +466,7 @@ class TwoWayAllFlights extends StatelessWidget {
                                             isSelectedFilter.value =
                                                 selectedFilters
                                                     .contains(filters[index]);
-
+            
                                             if (isSelectedFilter.value) {
                                               filters[index].isSelected.value =
                                                   false;
@@ -478,7 +478,7 @@ class TwoWayAllFlights extends StatelessWidget {
                                               selectedFilters
                                                   .add(filters[index]);
                                             }
-
+            
                                             List<ResultModel> resultModel = [];
                                             if (selectedFilters.isNotEmpty) {
                                               resultModel = filter(
@@ -516,7 +516,7 @@ class TwoWayAllFlights extends StatelessWidget {
                                                               FilterVariables
                                                                   .earlyMorningDepartures)) ??
                                                   [];
-
+            
                                               if (departure.value) {
                                                 departureFlights.value =
                                                     groupingFlight(
@@ -559,7 +559,7 @@ class TwoWayAllFlights extends StatelessWidget {
                                                         []);
                                               }
                                             }
-
+            
                                             Fluttertoast.showToast(
                                               msg:
                                                   "Item count is ${departure.value ? departureFlights.length : returnFlights.length}/${departure.value ? totalDepFlightCount : totalReturnFlightCount} ",
@@ -584,9 +584,9 @@ class TwoWayAllFlights extends StatelessWidget {
               return Center(child: Text('No data available'));
             }
           },
+            ),
       ),
-    )
-    );
+        );
   }
 }
 
@@ -643,7 +643,7 @@ class DepartureAndReturnFlightDetail extends StatelessWidget {
     final isTablet = width > 600;
     
     return Container(
-      height: isTablet ? 140 : 120,
+       height: isTablet ? 140 : 125,
       padding: EdgeInsets.all(isTablet ? 16 : 12),
       margin: EdgeInsets.all(isTablet ? 16 : 12),
       decoration: BoxDecoration(
@@ -781,7 +781,7 @@ class DepartureAndReturnFlightDetail extends StatelessWidget {
                   },
                   child: Text(
                     "BOOK",
-                    style: TextStyle(fontSize: isTablet ? 16 : 14),
+                    style: TextStyle(fontSize: isTablet ? 14 : 12),
                   ),
                 ),
               ),

@@ -10,13 +10,11 @@ import '../Screens/Utills/common_button_widget.dart';
 import 'FlightDetail/one_way_flight_details_page.dart';
 
 class FlightCarryBag extends StatelessWidget {
-  final List<ResultModel> resultModel;
-  final int index;
+  final ResultModel resultModel;
   final TravellerAndCabinClass travellerAndCabinClass;
 
   FlightCarryBag(
       {required this.resultModel,
-      required this.index,
       required this.travellerAndCabinClass});
 
   @override
@@ -32,7 +30,7 @@ class FlightCarryBag extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            resultModel[index].segments[0].supplierFareClass
+            resultModel.segments[0].supplierFareClass
                 ?? "Fare Classification",
             style: TextStyle(
               fontWeight: FontWeight.bold,
@@ -51,7 +49,7 @@ class FlightCarryBag extends StatelessWidget {
               ),
               Spacer(),
               Text(
-                "${FlightConstant.price_symbol} ${resultModel[index].fare.publishedFare.toString()}",
+                "${FlightConstant.price_symbol} ${resultModel.fare.publishedFare.toString()}",
                 style: TextStyle(
                   fontSize: 14,
                   color: Colors.grey,
@@ -69,21 +67,21 @@ class FlightCarryBag extends StatelessWidget {
                     fareDetailRow(
                         icon: Icons.card_travel,
                         label:"Cabin bag",
-                        value: resultModel[index].segments[0].cabinBaggage ?? ""),
+                        value: resultModel.segments[0].cabinBaggage ?? ""),
                     fareDetailRow(
                         icon: Icons.luggage,
                         label: "Check-in",
-                        value: resultModel[index].segments[0].baggage ?? ""),
+                        value: resultModel.segments[0].baggage ?? ""),
 
                     fareDetailRow(
                         icon: Icons.money,
-                        label: resultModel[index].isRefundable == true ? "Refundable" : "Not Refundable",
+                        label: resultModel.isRefundable == true ? "Refundable" : "Not Refundable",
                         value: ""),
 
                     fareDetailRow(
                         icon: Icons.airline_seat_recline_extra,
                         label: "No of seat available",
-                        value: resultModel[index]
+                        value: resultModel
                             .segments[0]
                             .noOfSeatAvailable
                             .toString()),
@@ -97,7 +95,7 @@ class FlightCarryBag extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "${FlightConstant.price_symbol} ${resultModel[index].fare.publishedFare.toString()}",
+                "${FlightConstant.price_symbol} ${resultModel.fare.publishedFare.toString()}",
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -109,7 +107,7 @@ class FlightCarryBag extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                         builder: (context) => FlightDetailsPage(
-                            resultModel: resultModel[index],
+                            resultModel: resultModel,
                             travellerAndCabinClass: travellerAndCabinClass)),
                   );
                 },

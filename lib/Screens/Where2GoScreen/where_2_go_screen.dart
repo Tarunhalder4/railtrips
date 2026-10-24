@@ -24,7 +24,7 @@ class Where2GoScreen extends StatelessWidget {
             children: [
               Container(
                 width: Get.width,
-                color: redCA0,
+                color: Colors.blue ,
                 child: Padding(
                   padding:
                       EdgeInsets.only(bottom: 10, left: 24, right: 24, top: 60),
@@ -93,7 +93,7 @@ class Where2GoScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: white,
                       borderRadius: BorderRadius.circular(30),
-                      border: Border.all(color: redCA0, width: 1),
+                      border: Border.all(color: Colors.blue, width: 1),
                     ),
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -105,10 +105,10 @@ class Where2GoScreen extends StatelessWidget {
                               height: 35, width: 35),
                           CommonTextWidget.PoppinsRegular(
                             text: Lists.where2GoList1[index]["text"],
-                            color: redCA0,
+                            color: Colors.blue,
                             fontSize: 16,
                           ),
-                          Icon(Icons.arrow_forward, color: redCA0, size: 18),
+                          Icon(Icons.arrow_forward, color: Colors.blue, size: 18),
                         ],
                       ),
                     ),
@@ -173,11 +173,11 @@ class Where2GoScreen extends StatelessWidget {
                       children: [
                         CommonTextWidget.PoppinsRegular(
                           text: "View All",
-                          color: redCA0,
+                          color: Colors.blue ,
                           fontSize: 14,
                         ),
                         SizedBox(width: 8),
-                        Icon(Icons.arrow_forward_ios, color: redCA0, size: 18),
+                        Icon(Icons.arrow_forward_ios, color: Colors.blue , size: 18),
                       ],
                     ),
                   ],
@@ -267,7 +267,7 @@ class Where2GoScreen extends StatelessWidget {
                           CommonTextWidget.PoppinsRegular(
                             text: Lists.where2GoList4[index]["text"],
                             color: black2E2,
-                            fontSize: 14,
+                            fontSize: 12,
                           ),
                           CommonTextWidget.PoppinsRegular(
                             text: "5 Places",

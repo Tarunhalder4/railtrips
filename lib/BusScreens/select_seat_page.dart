@@ -95,32 +95,34 @@ class _SelectSeatPageState extends State<SelectSeatPage> {
           );
         }
 
-        return Column(
-          children: [
-            // Route header
-            _buildRouteHeader(),
-
-            // Seat layout
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    // Double deck layout
-                    if (busSeatLayoutResponse != null)
-                      _buildDoubleDeckLayout(busSeatLayoutResponse!),
-
-
-                  ],
+        return SafeArea(
+          child: Column(
+            children: [
+              // Route header
+              _buildRouteHeader(),
+          
+              // Seat layout
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      // Double deck layout
+                      if (busSeatLayoutResponse != null)
+                        _buildDoubleDeckLayout(busSeatLayoutResponse!),
+          
+          
+                    ],
+                  ),
                 ),
               ),
-            ),
-
-            // Bus service info
-            _buildBusServiceInfo(),
-            // Bottom summary
-            _buildBottomSummary(),
-          ],
+          
+              // Bus service info
+              _buildBusServiceInfo(),
+              // Bottom summary
+              _buildBottomSummary(),
+            ],
+          ),
         );
       }),
     );
@@ -350,7 +352,7 @@ class _SelectSeatPageState extends State<SelectSeatPage> {
           child: Container(
             width: seat.width > 1 ? 80 : 45,
             // Wider for berth seats
-            height: seat.height > 1 ? 80 : 45,
+            height: seat.height > 1 ? 80 : 50,
             // Taller for berth seats
             margin: const EdgeInsets.symmetric(horizontal: 2),
             decoration: BoxDecoration(
