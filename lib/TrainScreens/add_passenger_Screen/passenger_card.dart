@@ -121,7 +121,7 @@ class PassengerCard extends StatelessWidget {
 
               // Gender
               Expanded(
-                flex: 4,
+                flex: 3,
                 child: Obx(
                       () => DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -160,7 +160,7 @@ class PassengerCard extends StatelessWidget {
 
               // Berth
               Expanded(
-                flex: 5,
+                flex: 4,
                 child: Obx(
                       () => DropdownButtonFormField<String>(
                     isExpanded: true,

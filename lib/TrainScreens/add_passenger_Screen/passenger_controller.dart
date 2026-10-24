@@ -80,7 +80,6 @@ class PassengerController extends GetxController {
           snackPosition: SnackPosition.TOP,
           margin: const EdgeInsets.all(16),
         );
-
         return false;
       }
 

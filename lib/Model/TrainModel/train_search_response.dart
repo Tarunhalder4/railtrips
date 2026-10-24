@@ -126,6 +126,62 @@ class Train {
           .toList(),
     );
   }
+
+  Train copyWith({
+    String? number,
+    String? name,
+    String? fullName,
+    String? type,
+    String? fromCode,
+    String? fromName,
+    String? departure,
+    String? toCode,
+    String? toName,
+    String? arrival,
+    String? travelTime,
+    int? travelMinutes,
+    String? runningDays,
+    List<String>? runsOn,
+    int? distanceKm,
+    List<String>? classes,
+    String? originCode,
+    String? originName,
+    String? destinationCode,
+    String? destinationName,
+    String? runsFrom,
+    String? runsUntil,
+    List<Fare>? fares,
+  }) {
+    return Train(
+      number: number ?? this.number,
+      name: name ?? this.name,
+      fullName: fullName ?? this.fullName,
+      type: type ?? this.type,
+      fromCode: fromCode ?? this.fromCode,
+      fromName: fromName ?? this.fromName,
+      departure: departure ?? this.departure,
+      toCode: toCode ?? this.toCode,
+      toName: toName ?? this.toName,
+      arrival: arrival ?? this.arrival,
+      travelTime: travelTime ?? this.travelTime,
+      travelMinutes: travelMinutes ?? this.travelMinutes,
+      runningDays: runningDays ?? this.runningDays,
+      runsOn: List<String>.from(runsOn ?? this.runsOn),
+      distanceKm: distanceKm ?? this.distanceKm,
+      classes: List<String>.from(classes ?? this.classes),
+      originCode: originCode ?? this.originCode,
+      originName: originName ?? this.originName,
+      destinationCode: destinationCode ?? this.destinationCode,
+      destinationName: destinationName ?? this.destinationName,
+      runsFrom: runsFrom ?? this.runsFrom,
+      runsUntil: runsUntil ?? this.runsUntil,
+      fares: (fares ?? this.fares)
+          .map((fare) => fare.copyWith())
+          .toList(),
+    );
+  }
+
+
 }
 
 class Fare {
@@ -138,6 +194,18 @@ class Fare {
     required this.adult,
     required this.child,
   });
+
+  Fare copyWith({
+    String? code,
+    int? adult,
+    int? child,
+  }) {
+    return Fare(
+      code: code ?? this.code,
+      adult: adult ?? this.adult,
+      child: child ?? this.child,
+    );
+  }
 
   factory Fare.fromJson(Map<String, dynamic> json) {
     return Fare(

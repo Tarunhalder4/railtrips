@@ -1161,7 +1161,13 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
   }
 
   void applyTrainFilters(Map<String, dynamic> filters) {
-    List<Train> filtered = List<Train>.from(allTrainList);
+    List<Train> filtered = allTrainList.map((train) {
+      return train.copyWith(
+        fares: train.fares.map((fare) {
+          return fare.copyWith();
+        }).toList(),
+      );
+    }).toList();
 
     // 1. Departure Time filter
     filtered = filtered.where((train) {

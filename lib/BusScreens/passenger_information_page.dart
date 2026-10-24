@@ -291,23 +291,25 @@ class PassengerInformationPageState extends State<PassengerInformationPage> {
           ],
         ),
       ),
-      bottomNavigationBar: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey.withValues(alpha: 0.2),
-              spreadRadius: 1,
-              blurRadius: 8,
-              offset: const Offset(0, -2),
-            ),
-          ],
-        ),
-        child: CommonButtonWidget.button(
-          text: 'Continue to Payment',
-          buttonColor: redCA0,
-          onTap: _continueToPayment,
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withValues(alpha: 0.2),
+                spreadRadius: 1,
+                blurRadius: 8,
+                offset: const Offset(0, -2),
+              ),
+            ],
+          ),
+          child: CommonButtonWidget.button(
+            text: 'Continue to Payment',
+            buttonColor: redCA0,
+            onTap: _continueToPayment,
+          ),
         ),
       ),
     );

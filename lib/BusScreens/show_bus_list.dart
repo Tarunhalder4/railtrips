@@ -96,7 +96,7 @@ class _ShowBusListState extends State<ShowBusList> {
           Expanded(child: _buildBusList()),
         ],
       ),
-      bottomNavigationBar: _buildBottomBar(),
+      bottomNavigationBar: SafeArea(child: _buildBottomBar()),
     );
   }
 

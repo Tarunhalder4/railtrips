@@ -25,232 +25,234 @@ class RoundedFlightDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-        padding: EdgeInsets.only(
-          left: 16,
-          right: 16,
-          top: 8,
-          bottom: MediaQuery.of(context)
-              .viewInsets
-              .bottom,
-        ),
-        child: Column(
-          children: [
-            SizedBox(height: 10),
-            Container(
-              height: 3,
-              width: 50,
-              color: CupertinoColors.inactiveGray,
-            ),
-
-            //////////// cancel and title ////////////
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                IconButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  color: Colors.grey,
-                  icon: Icon(Icons.cancel_outlined),
-                ),
-                Text(
-                  "Flight detail & Fare options",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ],
-            ),
-
-            //////////// departure and return button ////////////
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Obx(() => SizedBox(
-                      width: (Get.width/3),
-                      child: OutlinedButton(
-                        onPressed: () {
-                          showDeparture.value = true;
-                        },
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: showDeparture.value
-                              ? CupertinoColors.activeBlue
-                              : Colors.transparent,
-                          foregroundColor: showDeparture.value
-                              ? Colors.white
-                              : CupertinoColors.activeBlue,
-                          side: BorderSide(
-                              color: CupertinoColors.activeBlue, width: 1),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                        child: Text("Departure Fare"),
-                      ),
-                    )),
-                Obx(() => SizedBox(
-                      width: (Get.width/3) ,
-                      child: OutlinedButton(
-                        onPressed: () {
-                          showDeparture.value = false;
-                        },
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: showDeparture.value
-                              ? Colors.transparent
-                              : CupertinoColors.activeBlue,
-                          foregroundColor: showDeparture.value
-                              ? CupertinoColors.activeBlue
-                              : Colors.white,
-                          side: BorderSide(
-                              color: CupertinoColors.activeBlue, width: 1),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                        child: Text("Return Fare"),
-                      ),
-                    )),
-              ],
-            ),
-            SizedBox(height: 10),
-
-            Expanded(
-              child: Container(
-                width: Get.width,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Column(
-                  children: [
-                    ///////////// Header /////////////
-                    Container(
-                      width: Get.width,
-                      decoration: BoxDecoration(
-                        color: CupertinoColors.activeBlue,
-                        borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(18),
-                            topRight: Radius.circular(18)),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Obx(
-                              () => Text(
-                                showDeparture.value
-                                    ? departureFlight[0]
-                                            .segments[0]
-                                            .origin
-                                            .airport
-                                            .cityName ??
-                                        ""
-                                    : returnFlight[0]
-                                            .segments[0]
-                                            .origin
-                                            .airport
-                                            .cityName ??
-                                        "",
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold),
-                              ),
+    return SafeArea(
+      child: Padding(
+          padding: EdgeInsets.only(
+            left: 16,
+            right: 16,
+            top: 8,
+            bottom: MediaQuery.of(context)
+                .viewInsets
+                .bottom,
+          ),
+          child: Column(
+            children: [
+              SizedBox(height: 10),
+              Container(
+                height: 3,
+                width: 50,
+                color: CupertinoColors.inactiveGray,
+              ),
+      
+              //////////// cancel and title ////////////
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  IconButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    color: Colors.grey,
+                    icon: Icon(Icons.cancel_outlined),
+                  ),
+                  Text(
+                    "Flight detail & Fare options",
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+      
+              //////////// departure and return button ////////////
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Obx(() => SizedBox(
+                        width: (Get.width/3),
+                        child: OutlinedButton(
+                          onPressed: () {
+                            showDeparture.value = true;
+                          },
+                          style: OutlinedButton.styleFrom(
+                            backgroundColor: showDeparture.value
+                                ? CupertinoColors.activeBlue
+                                : Colors.transparent,
+                            foregroundColor: showDeparture.value
+                                ? Colors.white
+                                : CupertinoColors.activeBlue,
+                            side: BorderSide(
+                                color: CupertinoColors.activeBlue, width: 1),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(5),
                             ),
-                            SizedBox(width: 5),
-                            Text("->",
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold)),
-                            SizedBox(width: 5),
-                            Obx(
-                              () => Text(
+                          ),
+                          child: Text("Departure"),
+                        ),
+                      )),
+                  Obx(() => SizedBox(
+                        width: (Get.width/3) ,
+                        child: OutlinedButton(
+                          onPressed: () {
+                            showDeparture.value = false;
+                          },
+                          style: OutlinedButton.styleFrom(
+                            backgroundColor: showDeparture.value
+                                ? Colors.transparent
+                                : CupertinoColors.activeBlue,
+                            foregroundColor: showDeparture.value
+                                ? CupertinoColors.activeBlue
+                                : Colors.white,
+                            side: BorderSide(
+                                color: CupertinoColors.activeBlue, width: 1),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          ),
+                          child: Text("Return"),
+                        ),
+                      )),
+                ],
+              ),
+              SizedBox(height: 10),
+      
+              Expanded(
+                child: Container(
+                  width: Get.width,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Column(
+                    children: [
+                      ///////////// Header /////////////
+                      Container(
+                        width: Get.width,
+                        decoration: BoxDecoration(
+                          color: CupertinoColors.activeBlue,
+                          borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(18),
+                              topRight: Radius.circular(18)),
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.all(8.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Obx(
+                                () => Text(
                                   showDeparture.value
                                       ? departureFlight[0]
-                                              .segments[departureFlight[0]
-                                                      .segments
-                                                      .length -
-                                                  1]
-                                              .destination
+                                              .segments[0]
+                                              .origin
                                               .airport
                                               .cityName ??
                                           ""
                                       : returnFlight[0]
-                                              .segments[returnFlight[0]
-                                                      .segments
-                                                      .length -
-                                                  1]
-                                              .destination
+                                              .segments[0]
+                                              .origin
                                               .airport
                                               .cityName ??
                                           "",
                                   style: TextStyle(
                                       color: Colors.white,
-                                      fontWeight: FontWeight.bold)),
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    Expanded(
-                      child: Stack(
-                        children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 85.0),
-                          child: SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.all(10.0),
-                                  child: Obx(
-                                          () => ListView.separated(
-                                        padding: EdgeInsets.zero,
-                                        shrinkWrap: true,
-                                        physics: NeverScrollableScrollPhysics(),
-                                        itemCount: showDeparture.value
-                                            ? departureFlight[0].segments.length
-                                            : returnFlight[0].segments.length,
-                                        itemBuilder: (context, index) {
-                                          return showFlightDetail(
-                                              context,
-                                              showDeparture.value
-                                                  ? departureFlight[0].segments[index]
-                                                  : returnFlight[0].segments[index]);
-                                        },
-                                        separatorBuilder: (context, index) =>
-                                            showGroundDuration(context, showDeparture.value
-                                                ? departureFlight[0].segments[index+1].groundTime
-                                                : returnFlight[0].segments[index+1].groundTime,
-                                                showDeparture.value
-                                                    ? departureFlight[0].segments[index].destination.airport.cityName ??""
-                                                    : returnFlight[0].segments[index].destination.airport.cityName ??""),
-                                      )
-
-                                  ),
+                                      fontWeight: FontWeight.bold),
                                 ),
-                                showDifferentPrice(),
-                              ],
-
-                            ),
+                              ),
+                              SizedBox(width: 5),
+                              Text("->",
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold)),
+                              SizedBox(width: 5),
+                              Obx(
+                                () => Text(
+                                    showDeparture.value
+                                        ? departureFlight[0]
+                                                .segments[departureFlight[0]
+                                                        .segments
+                                                        .length -
+                                                    1]
+                                                .destination
+                                                .airport
+                                                .cityName ??
+                                            ""
+                                        : returnFlight[0]
+                                                .segments[returnFlight[0]
+                                                        .segments
+                                                        .length -
+                                                    1]
+                                                .destination
+                                                .airport
+                                                .cityName ??
+                                            "",
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold)),
+                              )
+                            ],
                           ),
                         ),
-
-                        Positioned(
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            child: showTotalPrice(context))
-
-                      ],
+                      ),
+      
+                      Expanded(
+                        child: Stack(
+                          children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 85.0),
+                            child: SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.all(10.0),
+                                    child: Obx(
+                                            () => ListView.separated(
+                                          padding: EdgeInsets.zero,
+                                          shrinkWrap: true,
+                                          physics: NeverScrollableScrollPhysics(),
+                                          itemCount: showDeparture.value
+                                              ? departureFlight[0].segments.length
+                                              : returnFlight[0].segments.length,
+                                          itemBuilder: (context, index) {
+                                            return showFlightDetail(
+                                                context,
+                                                showDeparture.value
+                                                    ? departureFlight[0].segments[index]
+                                                    : returnFlight[0].segments[index]);
+                                          },
+                                          separatorBuilder: (context, index) =>
+                                              showGroundDuration(context, showDeparture.value
+                                                  ? departureFlight[0].segments[index+1].groundTime
+                                                  : returnFlight[0].segments[index+1].groundTime,
+                                                  showDeparture.value
+                                                      ? departureFlight[0].segments[index].destination.airport.cityName ??""
+                                                      : returnFlight[0].segments[index].destination.airport.cityName ??""),
+                                        )
+      
+                                    ),
+                                  ),
+                                  showDifferentPrice(),
+                                ],
+      
+                              ),
+                            ),
+                          ),
+      
+                          Positioned(
+                              bottom: 0,
+                              left: 0,
+                              right: 0,
+                              child: showTotalPrice(context))
+      
+                        ],
+                      ),
                     ),
-                  ),
-
-                ],
+      
+                  ],
+                ),
               ),
-            ),
-            ),
-          ],
-        ));
+              ),
+            ],
+          )),
+    );
   }
 
   Widget showDifferentPrice() {
@@ -464,7 +466,7 @@ class RoundedFlightDetail extends StatelessWidget {
 
   Widget showDuration(String duration) {
     return SizedBox(
-      height: 30,
+      height: 35,
       width: 50,
       child: Column(
         children: [

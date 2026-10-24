@@ -1,7 +1,12 @@
 import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_navigation/src/snackbar/snackbar.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 bool emailValidation(String email, RxString emailError) {
   if (email.isEmpty) {
@@ -177,3 +182,48 @@ String monthShort(int month) {
 String formatDate(DateTime d) {
   return "${d.day} ${monthShort(d.month)} '${d.year % 100}, ${dowShort(d.weekday)}";
 }
+
+void showSToast(String massage){
+  Fluttertoast.showToast(
+    msg: massage,
+    toastLength: Toast.LENGTH_LONG,
+    gravity: ToastGravity.TOP,
+    backgroundColor: Colors.green,
+    textColor: Colors.white,
+    fontSize: 16.0,
+  );
+}
+
+void showEToast(String massage){
+  Fluttertoast.showToast(
+    msg: massage,
+    toastLength: Toast.LENGTH_LONG,
+    gravity: ToastGravity.TOP,
+    backgroundColor: Colors.red,
+    textColor: Colors.white,
+    fontSize: 16.0,
+  );
+}
+
+void showESnack(String title, String massage){
+  Get.snackbar(
+    title,
+    massage,
+    backgroundColor: Colors.red,
+    colorText: Colors.white,
+    snackPosition: SnackPosition.TOP,
+    margin: const EdgeInsets.all(16),
+  );
+}
+
+void showSSnack(String title, String massage){
+  Get.snackbar(
+    title,
+    massage,
+    backgroundColor: Colors.green,
+    colorText: Colors.white,
+    snackPosition: SnackPosition.TOP,
+    margin: const EdgeInsets.all(16),
+  );
+}
+

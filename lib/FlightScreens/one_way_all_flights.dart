@@ -70,66 +70,65 @@ class OneWayAllFlights extends StatelessWidget {
     final isTablet = width > 600;
     final isLargeScreen = width > 900;
 
-    return WillPopScope(
-      onWillPop: _handlePop,
-      child: Scaffold(
-        appBar: AppBar(
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.filter_list),
-                onPressed: () async {
-                  final baseFlights = allFlights.isNotEmpty
-                      ? allFlights
-                      : (response.isNotEmpty
-                          ? response
-                          : data.expand((item) => item).toList());
-                  final result = await Get.to<FlightFilterResult>(
-                    () => FilterScreen(
-                      baseFlights: baseFlights,
-                      stopsTitle:
-                          "Stops From ${travellerDetail.depAirport.cityName}",
-                      departureTitle:
-                          "Departure From ${travellerDetail.depAirport.cityName}",
-                      arrivalTitle:
-                          "Arrival at ${travellerDetail.arrAirport.cityName}",
-                      showApplyButton: true,
-                      controllerTag: "oneway",
-                    ),
-                  );
-                  if (result != null) {
-                    response = result.departureFlights;
-                    data.value =
-                        groupingFlight(shortByPublishedFare(response) ?? []);
-                    totalFlightCount = data.length;
-                  }
-                },
-                tooltip: 'Filters',
+    return Scaffold(
+      appBar: AppBar(
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.filter_list),
+              onPressed: () async {
+                final baseFlights = allFlights.isNotEmpty
+                    ? allFlights
+                    : (response.isNotEmpty
+                        ? response
+                        : data.expand((item) => item).toList());
+                final result = await Get.to<FlightFilterResult>(
+                  () => FilterScreen(
+                    baseFlights: baseFlights,
+                    stopsTitle:
+                        "Stops From ${travellerDetail.depAirport.cityName}",
+                    departureTitle:
+                        "Departure From ${travellerDetail.depAirport.cityName}",
+                    arrivalTitle:
+                        "Arrival at ${travellerDetail.arrAirport.cityName}",
+                    showApplyButton: true,
+                    controllerTag: "oneway",
+                  ),
+                );
+                if (result != null) {
+                  response = result.departureFlights;
+                  data.value =
+                      groupingFlight(shortByPublishedFare(response) ?? []);
+                  totalFlightCount = data.length;
+                }
+              },
+              tooltip: 'Filters',
+            )
+          ],
+          title: Container(
+        child: Column(children: [
+          Row(
+            children: [
+              Text(
+                "Search Flight",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: isTablet ? 20 : 18,
+                ),
+              ),
+              Spacer(),
+              Text(
+                "Data ${travellerDetail.dateTime.day}-${travellerDetail.dateTime.month}-${travellerDetail.dateTime.year}",
+                style: TextStyle(fontSize: isTablet ? 14 : 12),
               )
             ],
-            title: Container(
-          child: Column(children: [
-            Row(
-              children: [
-                Text(
-                  "Search Flight",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: isTablet ? 20 : 18,
-                  ),
-                ),
-                Spacer(),
-                Text(
-                  "Data ${travellerDetail.dateTime.day}-${travellerDetail.dateTime.month}-${travellerDetail.dateTime.year}",
-                  style: TextStyle(fontSize: isTablet ? 14 : 12),
-                )
-              ],
-            ),
-          ]),
-        )),
-        body: FutureBuilder<Map<String, dynamic>>(
+          ),
+        ]),
+      )),
+      body: SafeArea(
+        child: FutureBuilder<Map<String, dynamic>>(
           future:
               //readJsonFromRoundedTripAssets(),
-
+        
               // ApiCalling.flightSearch(FlightSearchRequest(
               //   originCity: "DEL",
               //   destinationCity: "DXB",
@@ -147,7 +146,7 @@ class OneWayAllFlights extends StatelessWidget {
               //   sourcesAirline: null,
               //   fareType: 2,
               // )),
-
+        
               // FlightApi.flightSearch(FlightSearchRequest(
               //   originCity: "${travellerDetail.depAirport.airportCode}",
               //   destinationCity: "${travellerDetail.arrAirport.airportCode}",
@@ -166,7 +165,7 @@ class OneWayAllFlights extends StatelessWidget {
               //   sourcesAirline: null,
               //   fareType: 2,
               // )),
-
+        
           dataSourceController.useLiveData.value
               ? FlightApi.flightSearch(FlightSearchRequest(
             agentId: SharedPref.agentId,
@@ -188,7 +187,7 @@ class OneWayAllFlights extends StatelessWidget {
                   flightCabinClass: 1,
                   // preferredDepartureTime: DateTime.parse(travellerDetail.dateTime.month < 10 ? "${travellerDetail.dateTime.year}-0${travellerDetail.dateTime.month}-${travellerDetail.dateTime.day} 00:00:00" : "${travellerDetail.dateTime.year}-${travellerDetail.dateTime.month}-${travellerDetail.dateTime.day} 00:00:00"),
                   // preferredArrivalTime: DateTime.parse(travellerDetail.dateTime.month < 10 ? "${travellerDetail.dateTime.year}-0${travellerDetail.dateTime.month}-${travellerDetail.dateTime.day} 00:00:00" : "${travellerDetail.dateTime.year}-${travellerDetail.dateTime.month}-${travellerDetail.dateTime.day} 00:00:00"),
-
+        
                   preferredDepartureTime:
                   "${travellerDetail.dateTime.year % 10000}-${travellerDetail.dateTime.month.toString().padLeft(2, '0')}-${travellerDetail.dateTime.day.toString().padLeft(2, '0')}",
                   preferredArrivalTime:
@@ -199,8 +198,8 @@ class OneWayAllFlights extends StatelessWidget {
             ],
             resultFareType: 0,
           )): readJsonFromAssets(),
-
-
+        
+        
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return Center(child: CircularProgressIndicator());
@@ -210,14 +209,14 @@ class OneWayAllFlights extends StatelessWidget {
               ResponseModel responseModel =
                   ResponseModel.fromJson(snapshot.data?["Response"]);
               OneAndTwoWaySearchPage.traceId = responseModel.traceId!;
-
+        
               response = responseModel.results?[0] ?? [];
               if (allFlights.isEmpty) {
                 allFlights = responseModel.results?[0] ?? [];
               }
               data.value = groupingFlight(shortByPublishedFare(response) ?? []);
               totalFlightCount = data.length;
-
+        
               return Stack(
                 children: [
                   ///////////////// show list departure and return flight ////////////////////////
@@ -252,7 +251,7 @@ class OneWayAllFlights extends StatelessWidget {
                               }));
                     });
                   }),
-
+        
                   ////////////// filter button //////////////////////////////////
                   Positioned(
                       bottom: isTablet ? 10 : 5,
@@ -285,7 +284,7 @@ class OneWayAllFlights extends StatelessWidget {
                                             isSelectedFilter.value =
                                                 selectedFilters
                                                     .contains(filters[index]);
-
+        
                                             if (isSelectedFilter.value) {
                                               filters[index].isSelected.value =
                                                   false;
@@ -297,7 +296,7 @@ class OneWayAllFlights extends StatelessWidget {
                                               selectedFilters
                                                   .add(filters[index]);
                                             }
-
+        
                                             List<ResultModel> resultModel = [];
                                             if (selectedFilters.isNotEmpty) {
                                               resultModel = filter(response,
@@ -330,7 +329,7 @@ class OneWayAllFlights extends StatelessWidget {
                                                               FilterVariables
                                                                   .earlyMorningDepartures)) ??
                                                   [];
-
+        
                                               data.value = groupingFlight(
                                                   shortByPublishedFare(resultModel) ??
                                                       []);
@@ -338,7 +337,7 @@ class OneWayAllFlights extends StatelessWidget {
                                               data.value = groupingFlight(
                                                   shortByPublishedFare(response) ?? []);
                                             }
-
+        
                                             Fluttertoast.showToast(
                                               msg:
                                                   "Item count is ${data.length}/$totalFlightCount ",
@@ -363,9 +362,9 @@ class OneWayAllFlights extends StatelessWidget {
               return Center(child: Text('No data available'));
             }
           },
+            ),
       ),
-    )
-    );
+        );
   }
 }
 

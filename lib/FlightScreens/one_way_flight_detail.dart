@@ -18,7 +18,6 @@ class OneWayFlightDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: Get.width,
       decoration: BoxDecoration(
         color: Colors.green[50],
         borderRadius: BorderRadius.circular(18),
@@ -27,7 +26,6 @@ class OneWayFlightDetail extends StatelessWidget {
         children: [
           ///////////// Header /////////////
           Container(
-            width: Get.width,
             decoration: BoxDecoration(
               color: CupertinoColors.activeBlue,
               borderRadius: BorderRadius.only(
@@ -275,7 +273,7 @@ class OneWayFlightDetail extends StatelessWidget {
 
   Widget showDuration(String duration) {
     return SizedBox(
-      height: 30,
+      height: 35,
       width: 50,
       child: Column(
         children: [

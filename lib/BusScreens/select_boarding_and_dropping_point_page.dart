@@ -192,80 +192,82 @@ class SelectBoardingAndDroppingPointPageState
         ),
         centerTitle: true,
       ),
-      body: Column(
-        children: [
-          // Bus info header
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: whiteF2F,
-              border: Border(bottom: BorderSide(color: greyE9E)),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Bus info header
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: whiteF2F,
+                border: Border(bottom: BorderSide(color: greyE9E)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CommonTextWidget.PoppinsBold(
+                    text: widget.travelName,
+                    fontSize: 16,
+                    color: black2E2,
+                  ),
+                  const SizedBox(height: 4),
+                  CommonTextWidget.PoppinsRegular(
+                    text: widget.busType,
+                    fontSize: 14,
+                    color: grey717,
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Icon(Icons.event_seat, color: redCA0, size: 16),
+                      const SizedBox(width: 4),
+                      CommonTextWidget.PoppinsMedium(
+                        text: 'Selected Seats: ${widget.selectedSeats.length}',
+                        fontSize: 12,
+                        color: grey717,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CommonTextWidget.PoppinsBold(
-                  text: widget.travelName,
-                  fontSize: 16,
-                  color: black2E2,
-                ),
-                const SizedBox(height: 4),
-                CommonTextWidget.PoppinsRegular(
-                  text: widget.busType,
-                  fontSize: 14,
-                  color: grey717,
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Icon(Icons.event_seat, color: redCA0, size: 16),
-                    const SizedBox(width: 4),
-                    CommonTextWidget.PoppinsMedium(
-                      text: 'Selected Seats: ${widget.selectedSeats.length}',
-                      fontSize: 12,
-                      color: grey717,
-                    ),
-                  ],
-                ),
-              ],
+        
+            Expanded(
+              child: Obx(() {
+                if (isLoading.value) {
+                  return const Center(
+                      child: CircularProgressIndicator(color: redCA0));
+                }
+        
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Boarding Points Section
+                      _buildSectionHeader(
+                          'Select Boarding Point', Icons.location_on),
+                      const SizedBox(height: 12),
+                      _buildBoardingPointsList(),
+        
+                      const SizedBox(height: 24),
+        
+                      // Dropping Points Section
+                      _buildSectionHeader(
+                          'Select Dropping Point', Icons.location_off),
+                      const SizedBox(height: 12),
+                      _buildDroppingPointsList(),
+                    ],
+                  ),
+                );
+              }),
             ),
-          ),
-
-          Expanded(
-            child: Obx(() {
-              if (isLoading.value) {
-                return const Center(
-                    child: CircularProgressIndicator(color: redCA0));
-              }
-
-              return SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Boarding Points Section
-                    _buildSectionHeader(
-                        'Select Boarding Point', Icons.location_on),
-                    const SizedBox(height: 12),
-                    _buildBoardingPointsList(),
-
-                    const SizedBox(height: 24),
-
-                    // Dropping Points Section
-                    _buildSectionHeader(
-                        'Select Dropping Point', Icons.location_off),
-                    const SizedBox(height: 12),
-                    _buildDroppingPointsList(),
-                  ],
-                ),
-              );
-            }),
-          ),
-
-          // Bottom bar
-          _buildBottomBar(),
-        ],
+        
+            // Bottom bar
+            _buildBottomBar(),
+          ],
+        ),
       ),
     );
   }
