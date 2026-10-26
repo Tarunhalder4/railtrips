@@ -19,7 +19,7 @@ class SharedPref {
 
   static String _agentId = "";
 
-  static String get agentId => _agentId.isNotEmpty ? _agentId : "";
+  static String get agentId => _agentId.isNotEmpty ? _agentId : "MAK101";
 
   static Future<void> saveAgentId(String id) async {
     _agentId = id;

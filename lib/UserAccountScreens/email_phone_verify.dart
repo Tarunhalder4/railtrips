@@ -189,12 +189,10 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
                 duration: const Duration(seconds: 1),
               );
 
-              print("tarun get back1");
               // Wait a moment for snackbar to show, then go back
               await Future.delayed(const Duration(milliseconds: 500));
               // Go back to previous screen, closing any overlays
               Get.back(closeOverlays: true);
-              print("tarun get back2");
             } catch (e) {
               // Even if profile fetch fails, still go back
               // The profile will be loaded when user opens My Account
