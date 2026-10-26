@@ -717,6 +717,8 @@ class TrainSearchResultScreen extends StatefulWidget {
   Rx<TrainStation> from;
   Rx<TrainStation> to;
   DateTime date;
+  final ScrollController dateScrollController = ScrollController();
+  final RxInt selectedMonth = DateTime.now().month.obs;
 
   TrainSearchResultScreen({
     super.key,
@@ -754,7 +756,30 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
   void initState() {
     super.initState();
     searchTrain();
+
+    widget.dateScrollController.addListener(() {
+      if (DemoData.dates.isEmpty) return;
+
+      // Har card ki actual width + spacing yahan set karein
+      const double itemWidth = 60.0;
+
+      final index = (widget.dateScrollController.offset / itemWidth)
+          .round()
+          .clamp(0, DemoData.dates.length - 1);
+
+      final date = DemoData.dates[index];
+
+      widget.selectedMonth.value = date.month;
+
+
+    });
   //  bottomBarSetUp();
+  }
+
+  @override
+  void dispose() {
+    widget.dateScrollController.dispose();
+    super.dispose();
   }
 
   // void bottomBarSetUp(){
@@ -1278,11 +1303,12 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Transform.rotate(
               angle: 4.7124,
-              child: const Text("Oct"),
+              child: Obx(() => Text(DemoData.months[widget.selectedMonth.value])),
             ),
           ),
           Expanded(
             child: ListView.builder(
+              controller: widget.dateScrollController,
               scrollDirection: Axis.horizontal,
               itemCount: DemoData.dates.length,
               itemBuilder: (context, index) {
@@ -1302,14 +1328,12 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
     );
   }
 
-  Widget buildDateCard(String date, bool isSelected) {
+  Widget buildDateCard(DateTime date, bool isSelected) {
     return GestureDetector(
       onTap: () {
         selectedIndex.value = DemoData.dates.indexOf(date);
-
-        // Note:
-        // Actual API date search ke liye selected date ko
-        // YYYY-MM-DD mein convert karke API dobara call karein.
+        widget.date = date;
+        searchTrain();
       },
       child: Container(
         width: 80,
@@ -1326,7 +1350,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
         child: Column(
           children: [
             Text(
-              date,
+              DemoData.formatDay(date),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -1894,9 +1918,5 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
     );
   }
 
-// @override
-// void dispose() {
-//   _scrollController.dispose();
-//   super.dispose();
-// }
+
 }

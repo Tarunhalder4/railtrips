@@ -147,39 +147,77 @@ class DemoData {
   //   ),
   // ];
 
-  static final List<String> dates = [
-    "Tue, 01",
-    "Wed, 02",
-    "Thu, 03",
-    "Fri, 04",
-    "Sat, 05",
-    "Sun, 06",
-    "Mon, 07",
-    "Tue, 08",
-    "Wed, 09",
-    "Thu, 10",
-    "Fri, 11",
-    "Sat, 12",
-    "Sun, 13",
-    "Mon, 14",
-    "Tue, 15",
-    "Wed, 16",
-    "Thu, 17",
-    "Fri, 18",
-    "Sat, 19",
-    "Sun, 20",
-    "Mon, 21",
-    "Tue, 22",
-    "Wed, 23",
-    "Thu, 24",
-    "Fri, 25",
-    "Sat, 26",
-    "Sun, 27",
-    "Mon, 28",
-    "Tue, 29",
-    "Wed, 30",
+  // static final List<String> dates = [
+  //   "Tue, 01",
+  //   "Wed, 02",
+  //   "Thu, 03",
+  //   "Fri, 04",
+  //   "Sat, 05",
+  //   "Sun, 06",
+  //   "Mon, 07",
+  //   "Tue, 08",
+  //   "Wed, 09",
+  //   "Thu, 10",
+  //   "Fri, 11",
+  //   "Sat, 12",
+  //   "Sun, 13",
+  //   "Mon, 14",
+  //   "Tue, 15",
+  //   "Wed, 16",
+  //   "Thu, 17",
+  //   "Fri, 18",
+  //   "Sat, 19",
+  //   "Sun, 20",
+  //   "Mon, 21",
+  //   "Tue, 22",
+  //   "Wed, 23",
+  //   "Thu, 24",
+  //   "Fri, 25",
+  //   "Sat, 26",
+  //   "Sun, 27",
+  //   "Mon, 28",
+  //   "Tue, 29",
+  //   "Wed, 30",
+  // ];
+
+
+  static final List<DateTime> dates = List.generate(
+    30,
+        (index) => DateTime.now().add(Duration(days: index + 1)),
+  );
+
+
+  static String formatDay(DateTime date) {
+    const weekdays = [
+      "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+    ];
+
+    final day = weekdays[date.weekday - 1];
+    final dayNumber = date.day.toString().padLeft(2, '0');
+
+    return "$day, $dayNumber";
+  }
+
+
+  static List<String> months = [
+    "Jan", "Feb", "Mar", "Apr",
+    "May", "Jun", "Jul", "Aug",
+    "Sep", "Oct", "Nov", "Dec",
   ];
+
+
 }
+
+
+// class DateItem {
+//   final String dayFormat;
+//   final String dateFormat;
+//
+//   DateItem({
+//     required this.dayFormat,
+//     required this.dateFormat,
+//   });
+// }
 
 class TrainData {
   final String originCode;

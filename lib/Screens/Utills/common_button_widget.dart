@@ -60,8 +60,8 @@ class CommonButtonWidget {
     );
   }
 
-  static Rx<DateTime> selectedDate = DateTime.now().add(Duration(days: 2)).obs;
-  static Rx<DateTime> returnDate = DateTime.now().add(Duration(days: 4)).obs;
+  static Rx<DateTime> selectedDate = DateTime.now().add(Duration(days: 1)).obs;
+  static Rx<DateTime> returnDate = DateTime.now().add(Duration(days: 3)).obs;
 
   // static Future<void> pickDate(BuildContext context) async {
   //   final DateTime? picked = await showDatePicker(
