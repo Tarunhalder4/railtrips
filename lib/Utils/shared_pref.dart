@@ -19,7 +19,7 @@ class SharedPref {
 
   static String _agentId = "";
 
-  static String get agentId => _agentId.isNotEmpty ? _agentId : "";
+  static String get agentId => _agentId.isNotEmpty ? _agentId : "TE60000";
 
   static Future<void> saveAgentId(String id) async {
     _agentId = id;
@@ -76,10 +76,10 @@ class SharedPref {
     await prefs.remove(key); // Remove data
   }
 
-  static Future<void> clearAllData() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.clear(); // Clear all stored data
-  }
+  // static Future<void> clearAllData() async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   await prefs.clear(); // Clear all stored data
+  // }
 
   static Future<void> saveUserData(Map<String, dynamic> userData) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
