@@ -192,7 +192,7 @@ class _EmailPhoneVerifyScreenState extends State<EmailPhoneVerifyScreen> {
               // Wait a moment for snackbar to show, then go back
               await Future.delayed(const Duration(milliseconds: 500));
               // Go back to previous screen, closing any overlays
-              //Get.back(closeOverlays: true);
+              Get.back(closeOverlays: true);
               // navigationController.pageIndex.value = 0;
             } catch (e) {
               // Even if profile fetch fails, still go back
