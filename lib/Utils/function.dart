@@ -116,35 +116,6 @@ Future<void> openUrl(String url1) async {
   }
 }
 
-// String dowShort(int weekday) {
-//   print("tarun ${weekday}");
-//   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat','Sun',];
-//   return days[(weekday-5) % 7];
-// }
-//
-// String monthShort(int month) {
-//   const months = [
-//     'Jan',
-//     'Feb',
-//     'Mar',
-//     'Apr',
-//     'May',
-//     'Jun',
-//     'Jul',
-//     'Aug',
-//     'Sep',
-//     'Oct',
-//     'Nov',
-//     'Dec'
-//   ];
-//   return months[month - 1];
-// }
-//
-// String formatDate(DateTime d) {
-//   return '${d.day} ${monthShort(d.month)} \'${d.year % 100}, ${dowShort(d.weekday)}';
-// }
-
-
 String dowShort(int weekday) {
   print("tarun $weekday");
   const days = [
@@ -227,3 +198,17 @@ void showSSnack(String title, String massage){
   );
 }
 
+
+bool isValidCompanyEmail(String email) {
+  final emailRegex = RegExp(
+    r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+  );
+
+  return emailRegex.hasMatch(email.trim());
+}
+
+
+bool isValidContactNumber(String number) {
+  final phoneRegex = RegExp(r'^[6-9][0-9]{9}$');
+  return phoneRegex.hasMatch(number);
+}

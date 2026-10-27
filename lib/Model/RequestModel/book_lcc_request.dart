@@ -699,7 +699,6 @@ class Passenger {
   final String? gstCompanyAddress;
   final String? gstCompanyCity;
   final String? gstCompanyState;
-  final String? gstCompanyPincode;
   final String? mealPreference; // For Non-LCC flights
   final String? seatPreference; // For Non-LCC flights
   final String? specialRequest;
@@ -742,7 +741,6 @@ class Passenger {
     this.gstCompanyAddress,
     this.gstCompanyCity,
     this.gstCompanyState,
-    this.gstCompanyPincode,
     this.mealPreference,
     this.seatPreference,
     this.specialRequest,
@@ -808,7 +806,6 @@ class Passenger {
       gstCompanyAddress: json['gstCompanyAddress'],
       gstCompanyCity: json['gstCompanyCity'],
       gstCompanyState: json['gstCompanyState'],
-      gstCompanyPincode: json['gstCompanyPincode'],
       mealPreference: json['mealPreference'],
       seatPreference: json['seatPreference'],
       specialRequest: json['specialRequest'],
@@ -873,8 +870,6 @@ class Passenger {
       json['gstCompanyAddress'] = gstCompanyAddress;
     if (gstCompanyCity != null) json['gstCompanyCity'] = gstCompanyCity;
     if (gstCompanyState != null) json['gstCompanyState'] = gstCompanyState;
-    if (gstCompanyPincode != null)
-      json['gstCompanyPincode'] = gstCompanyPincode;
     if (specialRequest != null) json['specialRequest'] = specialRequest;
     if (frequentFlyerAirline != null)
       json['ffAirlineCode'] = frequentFlyerAirline;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../Model/RequestModel/book_lcc_request.dart';
+import '../Utils/function.dart';
 
 class RequiredInformationController extends GetxController {
   // Form Key
@@ -23,11 +24,9 @@ class RequiredInformationController extends GetxController {
       TextEditingController();
   final TextEditingController gstCompanyAddressController =
       TextEditingController();
-  final TextEditingController gstCompanyCityController =
+  final TextEditingController gstCompanyEmailController =
       TextEditingController();
-  final TextEditingController gstCompanyStateController =
-      TextEditingController();
-  final TextEditingController gstCompanyPincodeController =
+  final TextEditingController gstCompanyContactNumberController =
       TextEditingController();
 
   // Observable variables for form state
@@ -35,12 +34,16 @@ class RequiredInformationController extends GetxController {
   final RxString passportExpiryDate = ''.obs;
   final RxString passportIssuingCountry = ''.obs;
   final RxString panNumber = ''.obs;
-  final RxString gstNumber = ''.obs;
-  final RxString gstCompanyName = ''.obs;
-  final RxString gstCompanyAddress = ''.obs;
-  final RxString gstCompanyCity = ''.obs;
-  final RxString gstCompanyState = ''.obs;
-  final RxString gstCompanyPincode = ''.obs;
+
+  final RxString gstNumber = '06AACCT6259K1ZZ'.obs;
+  final RxString gstCompanyName = 'TBO Tek Limited'.obs;
+  final RxString gstCompanyAddress = '728, Udyog Vihar Phase-V,Gurgaon'.obs;
+  final RxString gstCompanyEmail = 'vijay@travelboutiqueonline.com'.obs;
+  final RxString gstCompanyContactNumber = '01244998999'.obs;
+
+  // final RxString gstCompanyCity = ''.obs;
+  // final RxString gstCompanyState = ''.obs;
+  // final RxString gstCompanyPincode = ''.obs;
 
   // Validation flags
   final RxBool isPassportValid = false.obs;
@@ -100,7 +103,6 @@ class RequiredInformationController extends GetxController {
 
     // GST field listeners
     gstNumberController.addListener(() {
-      print("=== DEBUG: GST field changed: ${gstNumberController.text} ===");
       gstNumber.value = gstNumberController.text;
       _validateGstFields();
     });
@@ -115,20 +117,20 @@ class RequiredInformationController extends GetxController {
       _validateGstFields();
     });
 
-    gstCompanyCityController.addListener(() {
-      gstCompanyCity.value = gstCompanyCityController.text;
+    gstCompanyEmailController.addListener(() {
+      gstCompanyEmail.value = gstCompanyEmailController.text;
       _validateGstFields();
     });
 
-    gstCompanyStateController.addListener(() {
-      gstCompanyState.value = gstCompanyStateController.text;
+    gstCompanyContactNumberController.addListener(() {
+      gstCompanyContactNumber.value = gstCompanyContactNumberController.text;
       _validateGstFields();
     });
 
-    gstCompanyPincodeController.addListener(() {
-      gstCompanyPincode.value = gstCompanyPincodeController.text;
-      _validateGstFields();
-    });
+    // gstCompanyPincodeController.addListener(() {
+    //   gstCompanyPincode.value = gstCompanyPincodeController.text;
+    //   _validateGstFields();
+    // });
   }
 
   // Set required fields based on booking requirements
@@ -185,13 +187,15 @@ class RequiredInformationController extends GetxController {
         gstCompanyName.value.length >= 2 &&
         gstCompanyAddress.value.isNotEmpty &&
         gstCompanyAddress.value.length >= 10 &&
-        gstCompanyCity.value.isNotEmpty &&
-        gstCompanyCity.value.length >= 2 &&
-        gstCompanyState.value.isNotEmpty &&
-        gstCompanyState.value.length >= 2 &&
-        gstCompanyPincode.value.isNotEmpty &&
-        gstCompanyPincode.value.length == 6 &&
-        _isValidPincode(gstCompanyPincode.value);
+        // gstCompanyCity.value.isNotEmpty &&
+        // gstCompanyCity.value.length >= 2 &&
+        // gstCompanyState.value.isNotEmpty &&
+        // gstCompanyState.value.length >= 2 &&
+        // gstCompanyPincode.value.isNotEmpty &&
+        // gstCompanyPincode.value.length == 6 &&
+        // _isValidPincode(gstCompanyPincode.value) &&
+        isValidCompanyEmail(gstCompanyEmail.value) &&
+        isValidContactNumber(gstCompanyContactNumber.value);
 
     isGstValid.value = isValid;
   }
@@ -271,52 +275,52 @@ class RequiredInformationController extends GetxController {
   }
 
   // Alternative validation method that doesn't rely on form key
-  bool validateFormFields() {
-    // Check required field validations directly
-    if (isPassportRequired.value && !isPassportValid.value) {
-      Get.snackbar(
-        'Validation Error',
-        'Please fill all passport details correctly',
-        backgroundColor: Colors.red.shade600,
-        colorText: Colors.white,
-        snackPosition: SnackPosition.TOP,
-        duration: Duration(seconds: 3),
-        margin: EdgeInsets.all(16),
-        borderRadius: 8,
-      );
-      return false;
-    }
-
-    if (isPanRequired.value && !isPanValid.value) {
-      Get.snackbar(
-        'Validation Error',
-        'Please enter a valid PAN number',
-        backgroundColor: Colors.red.shade600,
-        colorText: Colors.white,
-        snackPosition: SnackPosition.TOP,
-        duration: Duration(seconds: 3),
-        margin: EdgeInsets.all(16),
-        borderRadius: 8,
-      );
-      return false;
-    }
-
-    if (isGstRequired.value && !isGstValid.value) {
-      Get.snackbar(
-        'Validation Error',
-        'Please fill all GST details correctly',
-        backgroundColor: Colors.red.shade600,
-        colorText: Colors.white,
-        snackPosition: SnackPosition.TOP,
-        duration: Duration(seconds: 3),
-        margin: EdgeInsets.all(16),
-        borderRadius: 8,
-      );
-      return false;
-    }
-
-    return true;
-  }
+  // bool validateFormFields() {
+  //   // Check required field validations directly
+  //   if (isPassportRequired.value && !isPassportValid.value) {
+  //     Get.snackbar(
+  //       'Validation Error',
+  //       'Please fill all passport details correctly',
+  //       backgroundColor: Colors.red.shade600,
+  //       colorText: Colors.white,
+  //       snackPosition: SnackPosition.TOP,
+  //       duration: Duration(seconds: 3),
+  //       margin: EdgeInsets.all(16),
+  //       borderRadius: 8,
+  //     );
+  //     return false;
+  //   }
+  //
+  //   if (isPanRequired.value && !isPanValid.value) {
+  //     Get.snackbar(
+  //       'Validation Error',
+  //       'Please enter a valid PAN number',
+  //       backgroundColor: Colors.red.shade600,
+  //       colorText: Colors.white,
+  //       snackPosition: SnackPosition.TOP,
+  //       duration: Duration(seconds: 3),
+  //       margin: EdgeInsets.all(16),
+  //       borderRadius: 8,
+  //     );
+  //     return false;
+  //   }
+  //
+  //   if (isGstRequired.value && !isGstValid.value) {
+  //     Get.snackbar(
+  //       'Validation Error',
+  //       'Please fill all GST details correctly',
+  //       backgroundColor: Colors.red.shade600,
+  //       colorText: Colors.white,
+  //       snackPosition: SnackPosition.TOP,
+  //       duration: Duration(seconds: 3),
+  //       margin: EdgeInsets.all(16),
+  //       borderRadius: 8,
+  //     );
+  //     return false;
+  //   }
+  //
+  //   return true;
+  // }
 
   // Direct validation method that checks field values immediately
   bool validateFieldsDirectly() {
@@ -525,7 +529,7 @@ class RequiredInformationController extends GetxController {
         );
         return false;
       }
-      if (gstCompanyCity.value.isEmpty) {
+      if (gstCompanyEmail.value.isEmpty) {
         Get.snackbar(
           'Validation Error',
           'City is required',
@@ -538,75 +542,10 @@ class RequiredInformationController extends GetxController {
         );
         return false;
       }
-      if (gstCompanyCity.value.length < 2) {
+      if (gstCompanyContactNumber.value.length < 2) {
         Get.snackbar(
           'Validation Error',
           'City must be at least 2 characters',
-          backgroundColor: Colors.red.shade600,
-          colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
-          duration: Duration(seconds: 3),
-          margin: EdgeInsets.all(16),
-          borderRadius: 8,
-        );
-        return false;
-      }
-      if (gstCompanyState.value.isEmpty) {
-        Get.snackbar(
-          'Validation Error',
-          'State is required',
-          backgroundColor: Colors.red.shade600,
-          colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
-          duration: Duration(seconds: 3),
-          margin: EdgeInsets.all(16),
-          borderRadius: 8,
-        );
-        return false;
-      }
-      if (gstCompanyState.value.length < 2) {
-        Get.snackbar(
-          'Validation Error',
-          'State must be at least 2 characters',
-          backgroundColor: Colors.red.shade600,
-          colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
-          duration: Duration(seconds: 3),
-          margin: EdgeInsets.all(16),
-          borderRadius: 8,
-        );
-        return false;
-      }
-      if (gstCompanyPincode.value.isEmpty) {
-        Get.snackbar(
-          'Validation Error',
-          'Pincode is required',
-          backgroundColor: Colors.red.shade600,
-          colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
-          duration: Duration(seconds: 3),
-          margin: EdgeInsets.all(16),
-          borderRadius: 8,
-        );
-        return false;
-      }
-      if (gstCompanyPincode.value.length != 6) {
-        Get.snackbar(
-          'Validation Error',
-          'Pincode must be 6 digits',
-          backgroundColor: Colors.red.shade600,
-          colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
-          duration: Duration(seconds: 3),
-          margin: EdgeInsets.all(16),
-          borderRadius: 8,
-        );
-        return false;
-      }
-      if (!_isValidPincode(gstCompanyPincode.value)) {
-        Get.snackbar(
-          'Validation Error',
-          'Pincode must contain only numbers',
           backgroundColor: Colors.red.shade600,
           colorText: Colors.white,
           snackPosition: SnackPosition.TOP,
@@ -637,12 +576,10 @@ class RequiredInformationController extends GetxController {
           gstCompanyName.value.isNotEmpty ? gstCompanyName.value : null,
       'gstCompanyAddress':
           gstCompanyAddress.value.isNotEmpty ? gstCompanyAddress.value : null,
-      'gstCompanyCity':
-          gstCompanyCity.value.isNotEmpty ? gstCompanyCity.value : null,
-      'gstCompanyState':
-          gstCompanyState.value.isNotEmpty ? gstCompanyState.value : null,
-      'gstCompanyPincode':
-          gstCompanyPincode.value.isNotEmpty ? gstCompanyPincode.value : null,
+      'gstCompanyEmail':
+      gstCompanyEmail.value.isNotEmpty ? gstCompanyEmail.value : null,
+      'gstCompanyContactNumber':
+      gstCompanyContactNumber.value.isNotEmpty ? gstCompanyContactNumber.value : null,
     };
   }
 
@@ -705,14 +642,11 @@ class RequiredInformationController extends GetxController {
       gstCompanyAddress: gstCompanyAddressController.text.isNotEmpty
           ? gstCompanyAddressController.text
           : null,
-      gstCompanyCity: gstCompanyCityController.text.isNotEmpty
-          ? gstCompanyCityController.text
+      gstCompanyCity: gstCompanyEmailController.text.isNotEmpty
+          ? gstCompanyEmailController.text
           : null,
-      gstCompanyState: gstCompanyStateController.text.isNotEmpty
-          ? gstCompanyStateController.text
-          : null,
-      gstCompanyPincode: gstCompanyPincodeController.text.isNotEmpty
-          ? gstCompanyPincodeController.text
+      gstCompanyState: gstCompanyContactNumberController.text.isNotEmpty
+          ? gstCompanyContactNumberController.text
           : null,
       mealPreference: passenger.mealPreference,
       seatPreference: passenger.seatPreference,
@@ -797,9 +731,8 @@ class RequiredInformationController extends GetxController {
     gstNumberController.dispose();
     gstCompanyNameController.dispose();
     gstCompanyAddressController.dispose();
-    gstCompanyCityController.dispose();
-    gstCompanyStateController.dispose();
-    gstCompanyPincodeController.dispose();
+    gstCompanyEmailController.dispose();
+    gstCompanyContactNumberController.dispose();
     super.onClose();
   }
 }

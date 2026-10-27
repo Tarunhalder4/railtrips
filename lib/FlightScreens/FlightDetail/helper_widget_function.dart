@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../Screens/Utills/common_text_widget.dart';
+import '../../Utils/function.dart';
 
 Widget buildPanNumberField({
   TextEditingController? panNumberController,
@@ -109,8 +110,7 @@ Widget buildPassportDetailsField({
               lastDate: DateTime.now().add(const Duration(days: 3650)),
             );
             if (picked != null) {
-              final formattedDate =
-                  "${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}";
+              final formattedDate = "${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}";
               passportExpiryDateController?.text = formattedDate;
               onPassportExpiryDateChanged?.call(formattedDate);
             }
@@ -158,15 +158,13 @@ Widget buildGstDetailsField({
   TextEditingController? gstNumberController,
   TextEditingController? gstCompanyNameController,
   TextEditingController? gstCompanyAddressController,
-  TextEditingController? gstCompanyCityController,
-  TextEditingController? gstCompanyStateController,
-  TextEditingController? gstCompanyPincodeController,
+  TextEditingController? gstCompanyEmailController,
+  TextEditingController? gstCompanyContractNumberController,
   Function(String)? onGstNumberChanged,
   Function(String)? onGstCompanyNameChanged,
   Function(String)? onGstCompanyAddressChanged,
-  Function(String)? onGstCompanyCityChanged,
-  Function(String)? onGstCompanyStateChanged,
-  Function(String)? onGstCompanyPincodeChanged,
+  Function(String)? onGstCompanyEmailChanged,
+  Function(String)? onGstCompanyContractNumberChanged,
 }) {
   return Padding(
     padding: const EdgeInsets.only(bottom: 16),
@@ -182,7 +180,7 @@ Widget buildGstDetailsField({
         TextFormField(
           controller: gstNumberController,
           decoration: InputDecoration(
-            hintText: "GST Number (e.g., 22AAAAA0000A1Z5)",
+            hintText: "GST Number",
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -194,8 +192,7 @@ Widget buildGstDetailsField({
               return 'GST Number is required';
             }
             // GST number format validation (15 characters: 2 state code + 10 PAN + 1 entity + 1 Z + 1 check digit)
-            final gstRegex = RegExp(
-                r'^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$');
+            final gstRegex = RegExp(r'^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$');
             if (!gstRegex.hasMatch(value.toUpperCase())) {
               return 'Please enter valid GST number format';
             }
@@ -250,21 +247,23 @@ Widget buildGstDetailsField({
           children: [
             Expanded(
               child: TextFormField(
-                controller: gstCompanyCityController,
+                controller: gstCompanyEmailController,
+                keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
-                  hintText: "City",
+                  hintText: "Email",
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  prefixIcon: const Icon(Icons.location_city),
+                  prefixIcon: const Icon(Icons.email),
                 ),
-                onChanged: onGstCompanyCityChanged,
+                onChanged: onGstCompanyEmailChanged,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'City is required';
+                    return 'Email is required';
                   }
-                  if (value.length < 2) {
-                    return 'City must be at least 2 characters';
+
+                  if (isValidCompanyEmail(value)) {
+                    return 'Please entry valid Email';
                   }
                   return null;
                 },
@@ -273,52 +272,29 @@ Widget buildGstDetailsField({
             const SizedBox(width: 8),
             Expanded(
               child: TextFormField(
-                controller: gstCompanyStateController,
+                controller: gstCompanyContractNumberController,
+                keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
-                  hintText: "State",
+                  hintText: "Contract No.",
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  prefixIcon: const Icon(Icons.map),
+                  prefixIcon: const Icon(Icons.phone),
                 ),
-                onChanged: onGstCompanyStateChanged,
+                onChanged: onGstCompanyContractNumberChanged,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'State is required';
+                    return 'Contact Number is required';
                   }
-                  if (value.length < 2) {
-                    return 'State must be at least 2 characters';
+
+                  if (isValidContactNumber(value)) {
+                    return 'Please enter valid contract number';
                   }
                   return null;
                 },
               ),
             ),
           ],
-        ),
-        const SizedBox(height: 8),
-        TextFormField(
-          controller: gstCompanyPincodeController,
-          decoration: InputDecoration(
-            hintText: "Pincode",
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            prefixIcon: const Icon(Icons.pin_drop),
-          ),
-          onChanged: onGstCompanyPincodeChanged,
-          keyboardType: TextInputType.number,
-          validator: (value) {
-            if (value == null || value.isEmpty) {
-              return 'Pincode is required';
-            }
-            if (value.length != 6) {
-              return 'Pincode must be 6 digits';
-            }
-            if (!RegExp(r'^[0-9]{6}$').hasMatch(value)) {
-              return 'Pincode must contain only numbers';
-            }
-            return null;
-          },
         ),
       ],
     ),
