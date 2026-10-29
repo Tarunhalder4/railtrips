@@ -12,6 +12,7 @@ import '../../Utils/function.dart';
 import '../../Utils/shared_pref.dart';
 import '../../NetWork/ApiCalling/b2c_user_account_api.dart';
 import 'dart:io';
+import '../Utills/common_button_widget.dart';
 
 class EditProfileScreen extends StatefulWidget {
   EditProfileScreen({Key? key}) : super(key: key);
@@ -75,7 +76,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Scaffold(
       backgroundColor: white,
       appBar: AppBar(
-        backgroundColor: redCA0,
         automaticallyImplyLeading: false,
         elevation: 0,
         centerTitle: true,
@@ -83,11 +83,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           onTap: () {
             Get.back();
           },
-          child: Icon(Icons.arrow_back, color: white, size: 20),
+          child: Icon(Icons.arrow_back, size: 20),
         ),
         title: CommonTextWidget.PoppinsSemiBold(
           text: "Edit Profile",
-          color: white,
           fontSize: 18,
         ),
         actions: [
@@ -98,7 +97,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     _updateUser();
                   },
             child: Padding(
-              padding: EdgeInsets.only(right: 24, top: 20),
+              padding: EdgeInsets.only(right: 24),
               child: _isUploading
                   ? Padding(
                       padding: EdgeInsets.all(8.0),
@@ -113,7 +112,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     )
                   : CommonTextWidget.PoppinsMedium(
                       text: "Save",
-                      color: white,
                       fontSize: 13,
                     ),
             ),
@@ -229,14 +227,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     fit: BoxFit.cover,
                                     errorBuilder: (context, error, stackTrace) {
                                       return Image.asset(
-                                        myAccountImage,
+                                        appIcon,
                                         height: 90,
                                         width: 90,
                                         fit: BoxFit.cover,
                                       );
                                     },
                                   )
-                                : Image.asset(myAccountImage, height: 90, width: 90),
+                                : Image.asset(appIcon, height: 90, width: 90),
                         SvgPicture.asset(editIcon),
                       ],
                     ),
@@ -250,6 +248,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 10),
                 CommonTextFieldWidget.TextFormField8(
+                  readOnly: false,
                   keyboardType: TextInputType.name,
                   controller: fullNameController,
                   hintText: "Entry Your Full Name",
@@ -259,22 +258,47 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ),
                 ),
                 SizedBox(height: 22),
-                CommonTextWidget.PoppinsMedium(
-                  text: "Gender",
-                  color: black2E2,
-                  fontSize: 14,
-                ),
-                SizedBox(height: 10),
                 CommonTextFieldWidget.TextFormField8(
+                  readOnly: true,
                   keyboardType: TextInputType.text,
                   controller: genderController,
-                  hintText: "Entry your Gander",
-                  suffixIcon: Padding(
-                    padding: EdgeInsets.all(16),
-                    child: SvgPicture.asset(genderIcon),
-                  ),
+                  hintText: "Select Gender",
+                  suffixIcon: const Icon(Icons.keyboard_arrow_down),
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      builder: (context) {
+                        return Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ListTile(
+                              title: const Text("Male"),
+                              onTap: () {
+                                genderController.text = "Male";
+                                Navigator.pop(context);
+                              },
+                            ),
+                            ListTile(
+                              title: const Text("Female"),
+                              onTap: () {
+                                genderController.text = "Female";
+                                Navigator.pop(context);
+                              },
+                            ),
+                            ListTile(
+                              title: const Text("Other"),
+                              onTap: () {
+                                genderController.text = "Other";
+                                Navigator.pop(context);
+                              },
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
                 ),
-                SizedBox(height: 22),
+                SizedBox(height: 10),
                 CommonTextWidget.PoppinsMedium(
                   text: "Date of Birth",
                   color: black2E2,
@@ -282,11 +306,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 10),
                 CommonTextFieldWidget.TextFormField8(
+                  onTap: () async {
+                    await CommonButtonWidget.pickDatePast(context);
+
+                    final date = CommonButtonWidget.selectedDatePast.value;
+
+                    dateOfBirthController.text = "${date.day.toString().padLeft(2, '0')}/"
+                        "${date.month.toString().padLeft(2, '0')}/"
+                        "${date.year}";
+                  },
+                  readOnly: true,
                   keyboardType: TextInputType.text,
                   controller: dateOfBirthController,
                   hintText: "Enter your DOB",
                   suffixIcon: Padding(
-                    padding: EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(16),
                     child: SvgPicture.asset(calendarIcon),
                   ),
                 ),
@@ -298,6 +332,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 10),
                 CommonTextFieldWidget.TextFormField8(
+                  readOnly: false,
                   keyboardType: TextInputType.text,
                   controller: nationalityController,
                   hintText: "India",
@@ -314,6 +349,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 10),
                 CommonTextFieldWidget.TextFormField8(
+                  readOnly: false,
                   keyboardType: TextInputType.emailAddress,
                   controller: emailIdController,
                   hintText: "Enter your Email",
@@ -330,6 +366,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 10),
                 CommonTextFieldWidget.TextFormField8(
+                  readOnly: false,
                   keyboardType: TextInputType.number,
                   controller: mobileNumberController,
                   hintText: "Entry you Mobile No.",
@@ -347,6 +384,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 10),
                 CommonTextFieldWidget.TextFormField8(
+                  readOnly: false,
                   keyboardType: TextInputType.streetAddress,
                   controller: addressController,
                   hintText: "Enter your Address",
@@ -359,6 +397,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 10),
                 CommonTextFieldWidget.TextFormField8(
+                  readOnly: false,
                   keyboardType: TextInputType.text,
                   controller: stateController,
                   hintText: "Enter your State",
@@ -371,6 +410,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 10),
                 CommonTextFieldWidget.TextFormField8(
+                  readOnly: false,
                   keyboardType: TextInputType.number,
                   controller: pincodeController,
                   hintText: "Enter your Pincode",

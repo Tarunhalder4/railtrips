@@ -75,6 +75,20 @@ class CommonButtonWidget {
   //   }
   // }
 
+  static Rx<DateTime> selectedDatePast = DateTime(1900, 1, 1).obs;
+  static Future<void> pickDatePast(BuildContext context) async {
+    final DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1900, 1, 1), // Past dates allowed
+      lastDate: DateTime.now(),        // Future dates not allowed
+    );
+
+    if (pickedDate != null) {
+      selectedDatePast.value = pickedDate;
+    }
+  }
+
   static Future<void> pickDate(BuildContext context) async {
     final DateTime today = DateUtils.dateOnly(DateTime.now());
 

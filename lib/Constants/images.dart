@@ -363,6 +363,7 @@ const String bookingOptionImage7 = "assets/images/bookingOptionImage7.png";
 const String bookingOptionImage8 = "assets/images/bookingOptionImage8.png";
 const String bookingOptionImage9 = "assets/images/bookingOptionImage9.png";
 const String selectTimingImage = "assets/images/selectTimingImage.png";
+const String appIcon = "assets/app_icon/tripelco_logo.png";
 const String myAccountImage = "assets/images/myAccountImage.png";
 const String wishListImage1 = "assets/images/wishListImage1.png";
 const String wishListImage2 = "assets/images/wishListImage2.png";

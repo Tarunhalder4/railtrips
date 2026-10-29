@@ -377,8 +377,10 @@ class CommonTextFieldWidget {
     );
   }
 
-  static TextFormField8({controller, keyboardType, hintText, suffixIcon}) {
+  static TextFormField8({controller, keyboardType, hintText, suffixIcon,required bool readOnly, VoidCallback? onTap,}) {
     return TextFormField(
+      readOnly: readOnly,
+      onTap: onTap,
       keyboardType: keyboardType,
       cursorColor: black2E2,
       controller: controller,
