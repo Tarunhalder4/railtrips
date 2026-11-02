@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:makeyourtripapp/Utils/color_scheme.dart';
-import 'Screens/NavigationSCreen/navigation_screen.dart';
-import 'Controller/data_source_controller.dart';
-import 'Controller/FlightController/user_profile_data_controller.dart';
-import 'Screens/Utills/UtillsFunction/utills.dart' as utills;
-import 'Utils/shared_pref.dart';
+import 'package:makeyourtripapp/app/theme/color_scheme.dart';
+import 'core/widgets/navigationBar/navigation_screen.dart';
+import 'core/utils/utills.dart' as utills;
+import 'features/buses/presentation/controller/data_source_controller.dart';
+import 'core/storage/shared_pref.dart';
+import 'features/flights/presentation/controller/user_profile_data_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

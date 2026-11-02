@@ -71,7 +71,7 @@ dependencies:
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/app_icon/tripelco_logo.png"
+  image_path: "assets/image/common/appIcon.png"
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
@@ -106,12 +106,16 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/images/
-    - assets/app_icon/
-    - assets/images/SelectCountryScreenImages/
-    - assets/images/BottomNavigationIcons/
-    - assets/images/SImage/
-    - assets/json/data.json
+    - assets/image/
+    - assets/image/common/
+    - assets/image/home/
+    - assets/image/home/BottomNavigationIcons/
+    - assets/image/flight/
+    - assets/image/flight/AirlineLogo/
+    - assets/image/profile/
+    - assets/image/profile/SelectCountryScreenImages/
+    - assets/image/whereToGo/
+
     - assets/json/fare_quote_response.json
     - assets/json/fare_quote_response1.json
     - assets/json/rounded_city_search_response.json
@@ -130,9 +134,9 @@ flutter:
     - assets/json/new_hotel_search_response.json
     - assets/json/new_hotel_list_response.json
     - assets/json/new_hotel_detail_response.json
-    - assets/images/AirlineLogo/
-    - assets/images/FlightLogo/
+
     - assets/fonts/
+
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 
@@ -182,6 +186,6 @@ flutter:
 
 flutter_native_splash:
   color: "#FFFFFF"
-  image: assets/app_icon/tripelco_logo.png
+  image: "assets/image/common/appIcon.png"
   android: true
   ios: true
