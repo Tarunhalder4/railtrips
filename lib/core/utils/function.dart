@@ -15,8 +15,7 @@ bool emailValidation(String email, RxString emailError) {
   }
 
   // Validate email format
-  if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
-      .hasMatch(email)) {
+  if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(email)) {
     emailError.value = "Please enter a valid email address.";
     return false;
   }
@@ -27,18 +26,15 @@ bool emailValidation(String email, RxString emailError) {
 bool emailValidationWithOptional(String email, RxString emailError) {
   if (email.isEmpty) {
     return true;
-  }else{
+  } else {
     // Validate email format
-    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
-        .hasMatch(email)) {
+    if (!RegExp(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").hasMatch(email)) {
       emailError.value = "Please enter a valid email address.";
       return false;
     }
-
   }
   return true;
 }
-
 
 bool mobileValidation(String mobileNumber, RxString mobileNumberError) {
   if (mobileNumber.isEmpty) {
@@ -60,7 +56,6 @@ bool mobileValidation(String mobileNumber, RxString mobileNumberError) {
   return true;
 }
 
-
 bool mobileValidationWithOptional(String mobileNumber, RxString mobileNumberError) {
   if (mobileNumber.isEmpty) {
     return true;
@@ -75,7 +70,6 @@ bool mobileValidationWithOptional(String mobileNumber, RxString mobileNumberErro
   return true;
 }
 
-
 Future<File?> pickImage() async {
   final ImagePicker picker = ImagePicker();
   final XFile? image = await picker.pickImage(source: ImageSource.gallery);
@@ -85,7 +79,6 @@ Future<File?> pickImage() async {
   }
   return null;
 }
-
 
 final String upiUri = 'upi://pay?pa=yespay.acfsATA089047@yesbankltd&pn=Ashwanikumar&am=10.00&cu=INR&tr=DGFN87c1d07';
 
@@ -97,7 +90,6 @@ Future<void> launchUPI() async {
     throw 'Could not launch UPI app';
   }
 }
-
 
 String convertToDateOnly(String inputDateTime) {
   final dateTime = DateTime.parse(inputDateTime);
@@ -154,7 +146,7 @@ String formatDate(DateTime d) {
   return "${d.day} ${monthShort(d.month)} '${d.year % 100}, ${dowShort(d.weekday)}";
 }
 
-void showSToast(String massage){
+void showSToast(String massage) {
   Fluttertoast.showToast(
     msg: massage,
     toastLength: Toast.LENGTH_LONG,
@@ -165,7 +157,7 @@ void showSToast(String massage){
   );
 }
 
-void showEToast(String massage){
+void showEToast(String massage) {
   Fluttertoast.showToast(
     msg: massage,
     toastLength: Toast.LENGTH_LONG,
@@ -176,7 +168,7 @@ void showEToast(String massage){
   );
 }
 
-void showESnack(String title, String massage){
+void showESnack(String title, String massage) {
   Get.snackbar(
     title,
     massage,
@@ -187,7 +179,7 @@ void showESnack(String title, String massage){
   );
 }
 
-void showSSnack(String title, String massage){
+void showSSnack(String title, String massage) {
   Get.snackbar(
     title,
     massage,
@@ -197,7 +189,6 @@ void showSSnack(String title, String massage){
     margin: const EdgeInsets.all(16),
   );
 }
-
 
 bool isValidCompanyEmail(String email) {
   final emailRegex = RegExp(
@@ -207,8 +198,17 @@ bool isValidCompanyEmail(String email) {
   return emailRegex.hasMatch(email.trim());
 }
 
-
 bool isValidContactNumber(String number) {
   final phoneRegex = RegExp(r'^[6-9][0-9]{9}$');
   return phoneRegex.hasMatch(number);
+}
+
+Future<void> launchPrivacyPolicy(String urls) async {
+  final Uri url = Uri.parse(urls);
+  if (!await launchUrl(
+    url,
+    mode: LaunchMode.externalApplication,
+  )) {
+    throw Exception('Could not launch Privacy Policy');
+  }
 }

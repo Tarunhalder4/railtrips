@@ -357,11 +357,6 @@ void _showCancellationChargesDialog(BuildContext context,
 Widget _buildCancellationChargesDisplay(
     Map<String, dynamic> chargesData, String? requestType) {
   try {
-    // Debug: Print the received data
-    print("=== CANCELLATION CHARGES DATA ===");
-    print("tarun Raw chargesData: $chargesData");
-    print("tarun RequestType: $requestType");
-
     // Parse the JSON data to get RefundAmount and CancellationCharge
     dynamic data;
     // Try different possible data structures

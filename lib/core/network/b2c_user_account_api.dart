@@ -19,7 +19,6 @@ class B2cUserAccountApi {
     required String mobile,
     required String email,
   }) async {
-    print("tarun generateOTP Api call");
     checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
@@ -27,7 +26,6 @@ class B2cUserAccountApi {
       String token =
           await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
-      print("tarun $token");
       final Map<String, String> requestBody = {
         "Mobile": mobile,
         "Email": email,
@@ -64,7 +62,6 @@ class B2cUserAccountApi {
     required String mobileOTP,
     required String emailOTP,
   }) async {
-    print("tarun verifyOTP Api call");
     checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
@@ -111,7 +108,6 @@ class B2cUserAccountApi {
     required String email,
     required String name,
   }) async {
-    print("tarun createOrGetCustomer Api call");
     checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
@@ -151,7 +147,6 @@ class B2cUserAccountApi {
   static Future<B2cCustomerProfileModel> getCustomerProfile(
     String customerId,
   ) async {
-    print("tarun getCustomerProfile Api call");
     checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
@@ -195,7 +190,6 @@ class B2cUserAccountApi {
     required String state,
     required String pincode,
   }) async {
-    print("tarun updateCustomerProfile Api call");
     checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
@@ -230,17 +224,10 @@ class B2cUserAccountApi {
     return responseJson;
   }
 
-  /// Upload Profile Picture
-  ///
-  /// [customerId] - Customer ID
-  /// [imageFile] - Image file to upload
-  ///
-  /// Returns: Map with status and ErrorMsg
   static Future<Map<String, dynamic>> uploadProfilePic({
     required String customerId,
     required File imageFile,
   }) async {
-    print("tarun uploadProfilePic Api call");
     checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
@@ -273,14 +260,9 @@ class B2cUserAccountApi {
       );
       request.files.add(multipartFile);
 
-      print("tarun Uploading file: $fileName, path: ${imageFile.path}, size: ${await imageFile.length()} bytes");
-
       // Send request
       var streamedResponse = await request.send().timeout(const Duration(seconds: 60));
       var response = await http.Response.fromStream(streamedResponse);
-      
-      print("tarun Upload response status: ${response.statusCode}");
-      print("tarun Upload response body: ${response.body}");
 
       responseJson = _response(response);
     } on SocketException {

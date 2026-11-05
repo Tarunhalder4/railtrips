@@ -15,7 +15,6 @@ class EDSPLApi {
     required String referenceId,
     required String amount,
   }) async {
-    print("tarun EDSPL getIdfcFirstBankUPIIntent API call");
     UpiIntentResponse responseData;
     try {
       final uri = Uri.parse(Url.idfcFirstBankUPIIntent);
@@ -50,25 +49,20 @@ class EDSPLApi {
 
   /// Handle response for UPI Intent API
   static UpiIntentResponse _responseUpiIntent(http.Response response) {
-    print("tarun EDSPL UPI Intent API ${response.statusCode}");
-    print("tarun EDSPL UPI Intent Response: ${response.body}");
     switch (response.statusCode) {
       case 200:
         final Map<String, dynamic> jsonData = jsonDecode(response.body);
         return UpiIntentResponse.fromJson(jsonData);
       case 400:
-        print("tarun ${response.body.toString()}");
         showErrorToast(response.body.toString());
         throw BadRequestException(response.body.toString());
       case 401:
       case 403:
       case 404:
       case 500:
-        print("tarun ${response.body.toString()}");
         showErrorToast(response.body.toString());
         throw UnauthorisedException(response.body.toString());
       default:
-        print("tarun ${response.body.toString()}");
         showErrorToast(response.body.toString());
         throw FetchDataException(
             'Error occurred while communicating with server with status code: ${response.statusCode}');

@@ -418,16 +418,13 @@ class HotelApi {
         final Map<String, dynamic> jsonData = jsonDecode(response.body);
         return jsonData;
       case 400:
-        showErrorToast(response.body.toString());
         throw BadRequestException(response.body.toString());
       case 500:
       case 404:
       case 401:
       case 403:
-      showErrorToast(response.body.toString());
         throw UnauthorisedException(response.body.toString());
       default:
-        showErrorToast(response.body.toString());
         throw FetchDataException('Error accured while communicating with server' + 'with status code' + response.statusCode.toString());
     }
   }

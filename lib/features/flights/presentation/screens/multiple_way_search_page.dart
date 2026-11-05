@@ -4,7 +4,7 @@ import 'package:makeyourtripapp/app/theme/colors.dart';
 import 'package:makeyourtripapp/core/constants/images.dart';
 import 'package:makeyourtripapp/core/widgets/utils/common_button_widget.dart';
 import 'package:makeyourtripapp/features/flights/presentation/screens/traveller_selection_page.dart';
-import '../../data/models/ResponseModel/pnr_details_model.dart';
+import '../../data/models/ResponseModel/response_model.dart';
 import 'airport_search_page.dart';
 
 class TravelItem {

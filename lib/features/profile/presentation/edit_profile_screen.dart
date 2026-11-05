@@ -4,6 +4,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/app/theme/colors.dart';
 import 'package:makeyourtripapp/core/constants/images.dart';
+import 'package:makeyourtripapp/core/constants/url.dart';
 import 'package:makeyourtripapp/core/widgets/utils/common_textfeild_widget.dart';
 import 'package:makeyourtripapp/main.dart';
 import '../../../core/utils/function.dart';
@@ -221,7 +222,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               )
                             : userProfileController.userId.isNotEmpty && userProfileController.userImage.value.isNotEmpty
                                 ? Image.network(
-                                    "https://flight.go2trip.in/ProfileImages/${userProfileController.userImage.value}",
+                                    "${Url.customerProfileImage}${userProfileController.userImage.value}",
                                     height: 90,
                                     width: 90,
                                     fit: BoxFit.cover,
@@ -235,7 +236,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     },
                                   )
                                 : Image.asset(appIcon, height: 90, width: 90),
-                        SvgPicture.asset(editIcon),
                       ],
                     ),
                   ),

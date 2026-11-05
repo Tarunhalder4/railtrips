@@ -8,7 +8,7 @@ import 'package:makeyourtripapp/core/widgets/utils/common_button_widget.dart';
 import 'package:makeyourtripapp/features/flights/presentation/screens/traveller_selection_page.dart';
 import '../../../../core/utils/utills.dart';
 import '../../../../core/utils/animated_page.dart';
-import '../../data/models/ResponseModel/pnr_details_model.dart';
+import '../../data/models/ResponseModel/response_model.dart';
 import 'airport_search_page.dart';
 import 'flight_search_screen2.dart';
 import 'one_way_all_flights.dart';
@@ -83,6 +83,7 @@ class OneAndTwoWaySearchPage extends StatelessWidget {
                               ),
                             );
                             final selected = value as Airport;
+                            print("tarun ${selected.cityName}1");
                             final depKey = "${selected.cityName} ${selected.airportCode}";
                             final arrKey = "${rxAirportArr.value.cityName} ${rxAirportArr.value.airportCode}";
                             if (depKey == arrKey) {

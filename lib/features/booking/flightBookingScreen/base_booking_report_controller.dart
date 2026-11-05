@@ -70,8 +70,6 @@ abstract class BaseBookingReportController extends GetxController {
 
       allBookingLength = allBookings.length;
 
-      print("tarun1 bookingReports1 ${allBookings.length}");
-
       // Check if there's more data
       hasMoreData.value = allBookings.length < totalRecords;
 

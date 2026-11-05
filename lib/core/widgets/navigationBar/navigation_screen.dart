@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/app/theme/colors.dart';
-import 'package:makeyourtripapp/core/constants/images.dart';
 import 'package:makeyourtripapp/features/profile/presentation/my_account_screen.dart';
 import 'package:makeyourtripapp/features/booking/myTripeScreen/my_trip_screen.dart';
-import 'package:makeyourtripapp/features/whereToGo/where_2_go_screen.dart';
+import '../../../features/support/general _booking_queries_screen.dart';
 import 'navigation_controller.dart';
 import '../../../features/auth/email_phone_verify.dart';
 import '../../../features/flights/presentation/controller/user_profile_data_controller.dart';
-import '../appDrawer/drawer_screen.dart';
-import '../home/home_screen3.dart';
+import '../home/home_screen.dart';
 
 class NavigationScreen extends StatelessWidget {
   final NavigationController navigationController = Get.put(NavigationController());
@@ -18,15 +15,10 @@ class NavigationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("tarun duration 3 navigation screen");
     final GlobalKey<ScaffoldState> key = GlobalKey();
     return Scaffold(
       key: key,
       backgroundColor: white,
-      drawer: Drawer(
-        backgroundColor: white,
-        child: DrawerScreen(),
-      ),
       bottomNavigationBar: SafeArea(
         top: false,
         child: buildMyNavBar(context),
@@ -46,144 +38,23 @@ class NavigationScreen extends StatelessWidget {
     );
   }
 
-  // buildMyNavBar(BuildContext context) {
-  //   return Container(
-  //     height: 75,
-  //     decoration: BoxDecoration(
-  //       color: white,
-  //       boxShadow: [
-  //         BoxShadow(
-  //           color: greyB9B.withOpacity(0.25),
-  //           blurRadius: 10,
-  //           spreadRadius: 1,
-  //         ),
-  //       ],
-  //     ),
-  //     child: Padding(
-  //       padding: EdgeInsets.only(top: 10),
-  //       child: Row(
-  //         mainAxisAlignment: MainAxisAlignment.spaceAround,
-  //         children: [
-  //           /////////////////   Home
-  //           InkWell(
-  //             enableFeedback: false,
-  //             onTap: () {
-  //               navigationController.pageIndex.value = 0;
-  //             },
-  //             child: Obx(
-  //               () => Column(
-  //                 children: [
-  //                   SvgPicture.asset(
-  //                     navigationController.pageIndex.value == 0 ? homeSelectedIcon : homeUnSelectedIcon,
-  //                   ),
-  //                   SizedBox(height: 6),
-  //                   CommonTextWidget.PoppinsMedium(
-  //                     text: "Home",
-  //                     color: navigationController.pageIndex.value == 0 ? Colors.blue : greyAAA,
-  //                     fontSize: 12,
-  //                   ),
-  //                 ],
-  //               ),
-  //             ),
-  //           ),
-  //
-  //           /////////////////  My Trip
-  //           InkWell(
-  //             enableFeedback: false,
-  //             onTap: () {
-  //               navigationController.pageIndex.value = 1;
-  //             },
-  //             child: Obx(
-  //               () => Column(
-  //                 children: [
-  //                   SvgPicture.asset(
-  //                     navigationController.pageIndex.value == 1 ? suitcaseSelectedIcon : suitcaseUnselectedIcon,
-  //                   ),
-  //                   SizedBox(height: 6),
-  //                   CommonTextWidget.PoppinsMedium(
-  //                     text: "My Trip",
-  //                     color: navigationController.pageIndex.value == 1 ? Colors.blue : greyAAA,
-  //                     fontSize: 12,
-  //                   ),
-  //                 ],
-  //               ),
-  //             ),
-  //           ),
-  //
-  //           /////////////////   Where2Go
-  //           InkWell(
-  //             enableFeedback: false,
-  //             onTap: () {
-  //               navigationController.pageIndex.value = 2;
-  //             },
-  //             child: Obx(
-  //               () => Column(
-  //                 children: [
-  //                   SvgPicture.asset(
-  //                     navigationController.pageIndex.value == 2 ? rightArrowSelectedIcon : rightArrowUnSelectedIcon,
-  //                   ),
-  //                   SizedBox(height: 6),
-  //                   CommonTextWidget.PoppinsMedium(
-  //                     text: "Where2Go",
-  //                     color: navigationController.pageIndex.value == 2 ? Colors.blue : greyAAA,
-  //                     fontSize: 12,
-  //                   ),
-  //                 ],
-  //               ),
-  //             ),
-  //           ),
-  //
-  //           /////////////////   My Account
-  //           InkWell(
-  //             enableFeedback: false,
-  //             onTap: () {
-  //               navigationController.pageIndex.value = 3;
-  //             },
-  //             child: Obx(
-  //               () => Column(
-  //                 children: [
-  //                   SvgPicture.asset(
-  //                     navigationController.pageIndex.value == 3 ? userSelectedIcon : userUnselectedIcon,
-  //                   ),
-  //                   SizedBox(height: 6),
-  //                   CommonTextWidget.PoppinsMedium(
-  //                     text: "My Account",
-  //                     color: navigationController.pageIndex.value == 3 ? Colors.blue : greyAAA,
-  //                     fontSize: 12,
-  //                   ),
-  //                 ],
-  //               ),
-  //             ),
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
-
-
-
   Widget buildMyNavBar(BuildContext context) {
-    final List<Map<String, String>> items = [
+    final List<Map<String, dynamic>> items = [
       {
         'title': 'Home',
-        'selectedIcon': homeSelectedIcon,
-        'unselectedIcon': homeUnSelectedIcon,
+        'selectedIcon': Icons.home,
       },
       {
         'title': 'My Trip',
-        'selectedIcon': suitcaseSelectedIcon,
-        'unselectedIcon': suitcaseUnselectedIcon,
+        'selectedIcon': Icons.confirmation_number_outlined,
       },
       {
-        'title': 'Where2Go',
-        'selectedIcon': rightArrowSelectedIcon,
-        'unselectedIcon': rightArrowUnSelectedIcon,
+        'title': 'Support',
+        'selectedIcon': Icons.headset_mic,
       },
       {
         'title': 'My Account',
-        'selectedIcon': userSelectedIcon,
-        'unselectedIcon': userUnselectedIcon,
+        'selectedIcon': Icons.person,
       },
     ];
 
@@ -208,11 +79,18 @@ class NavigationScreen extends StatelessWidget {
         child: SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+            padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
             child: Row(
               children: List.generate(items.length, (index) {
                 final item = items[index];
                 final isSelected = selectedIndex == index;
+
+                Widget iconWidget;
+                  iconWidget = Icon(
+                    item['selectedIcon'],
+                    size: 25,
+                    color: isSelected ? Colors.blue : greyAAA,
+                  );
 
                 return Expanded(
                   child: InkWell(
@@ -244,13 +122,7 @@ class NavigationScreen extends StatelessWidget {
                             scale: isSelected ? 1.12 : 1.0,
                             duration: const Duration(milliseconds: 250),
                             curve: Curves.easeOutBack,
-                            child: SvgPicture.asset(
-                              isSelected
-                                  ? item['selectedIcon']!
-                                  : item['unselectedIcon']!,
-                              width: 25,
-                              height: 25,
-                            ),
+                            child: iconWidget, // <-- Yahan updated widget use kiya
                           ),
                           const SizedBox(height: 5),
                           AnimatedDefaultTextStyle(
@@ -261,9 +133,7 @@ class NavigationScreen extends StatelessWidget {
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w500,
-                              color: isSelected
-                                  ? Colors.blue
-                                  : greyAAA,
+                              color: isSelected ? Colors.blue : greyAAA,
                             ),
                             child: Text(
                               item["title"]!,
@@ -299,7 +169,6 @@ class NavigationScreen extends StatelessWidget {
     });
   }
 
-
   Widget getCurrentPage() {
     switch (navigationController.pageIndex.value) {
       case 0:
@@ -309,7 +178,7 @@ class NavigationScreen extends StatelessWidget {
         return MyTripScreen();
 
       case 2:
-        return Where2GoScreen();
+        return GeneralBookingQueriesScreen();
 
       case 3:
         return userProfileController.userId.isNotEmpty ? MyAccountScreen() : EmailPhoneVerifyScreen();
