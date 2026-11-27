@@ -1,4 +1,6 @@
 class Url {
+  static final String companyUrl = "https://agents.tripelco.com";
+
   static final String _base_url = "https://travelapi.tripelco.com/api/"; /////////////// testing Api base Url
 
   static final String _flight_base_url = _base_url;
@@ -57,7 +59,7 @@ class Url {
   // train Api
   static String trainStation = "$train_base_url/api/stations";
   static String trainSearch = "$train_base_url/api/trains";
-  static String trainBook = "$train_base_url/api/bookings";
+  static String trainBook = "$train_base_url/api/bookings123456789";
 
 
   static String trainLoginOrSignup = "$train_base_url/api/loginorsignup";
@@ -131,6 +133,7 @@ class Url {
   /////// train token generate credentials end
 
 
+  static final bool featureDiable = false;
   static int user_account_token_expiry_duration = 20 * 60 * 1000; // 20 min.
 
 }

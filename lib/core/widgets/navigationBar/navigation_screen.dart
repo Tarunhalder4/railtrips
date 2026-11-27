@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/app/theme/colors.dart';
+import 'package:makeyourtripapp/core/constants/url.dart';
 import 'package:makeyourtripapp/features/profile/presentation/my_account_screen.dart';
 import 'package:makeyourtripapp/features/booking/myTripeScreen/my_trip_screen.dart';
 import '../../../features/support/general _booking_queries_screen.dart';

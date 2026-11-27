@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:makeyourtripapp/core/constants/url.dart';
 import 'package:makeyourtripapp/core/network/train_api.dart';
 import 'package:makeyourtripapp/features/payments/payment_webview_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -31,7 +32,7 @@ void main() {
     home: MainPaymentScreen(
       bookingRequest: null,
       bookingType: BookingType.flight,
-      totalAmount: 10,
+      totalAmount: 1,
     ),
     // home: UpiPaymentPage(),
   ));
@@ -61,9 +62,9 @@ class MainPaymentScreen extends StatefulWidget {
 
 class _MainPaymentScreenState extends State<MainPaymentScreen> {
   PgListResponse? pgListResponse;
-  bool isLoading = false;
-  bool isCheckingOrderStatus = false; // Loading state for checking order status
-  bool isBookingInProgress = false; // Loading state for booking process
+  RxBool isLoading = false.obs;
+  RxBool isCheckingOrderStatus = false.obs; // Loading state for checking order status
+  RxBool isBookingInProgress = false.obs; // Loading state for booking process
   String? creatingOrderForPgCode; // Track which PG is being processed
   Timer? _statusPollingTimer; // Timer for polling order status
   BuildContext? _navigatorContext; // Store context for navigation
@@ -75,9 +76,8 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
   }
 
   Future<void> _loadPgList() async {
-    setState(() {
-      isLoading = true;
-    });
+
+      isLoading.value = true;
 
     try {
       final response = await PgMasterApi.getPgList();
@@ -94,9 +94,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
         duration: Duration(seconds: 3),
       );
     } finally {
-      setState(() {
-        isLoading = false;
-      });
+        isLoading.value = false;
     }
   }
 
@@ -138,7 +136,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
       String pgCode = pgItem.PGCode ?? ""; // Use the key name as pgCode
       double payAmount = totalAmount; // Default amount (must be integer, not double)
       String agency = 'Technical team'; // Default agency
-      String returnUrl = 'https://go2trip.in'; // Default return URL
+      String returnUrl = Url.companyUrl; // Default return URL
 
       // Call createOrder API
       final response = await PgMasterApi.createOrder(
@@ -175,7 +173,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
                 // Show loading indicator
                 if (mounted) {
                   setState(() {
-                    isCheckingOrderStatus = true;
+                    isCheckingOrderStatus.value = true;
                   });
                 }
                 // Add a small delay to ensure navigation is complete
@@ -425,7 +423,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
       // Hide loading indicator on error
       if (mounted) {
         setState(() {
-          isCheckingOrderStatus = false;
+          isCheckingOrderStatus.value = false;
         });
       }
       Get.snackbar(
@@ -446,9 +444,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
     required String pgCode,
   }) async {
     if (mounted) {
-      setState(() {
-        isCheckingOrderStatus = true;
-      });
+      isCheckingOrderStatus.value = true;
     }
 
     try {
@@ -468,9 +464,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
         _statusPollingTimer?.cancel();
         _statusPollingTimer = null;
         if (mounted) {
-          setState(() {
-            isCheckingOrderStatus = false;
-          });
+            isCheckingOrderStatus.value = false;
         }
         _bookTicket(
           orderId: resolvedOrderId,
@@ -494,9 +488,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           );
         });
         if (mounted) {
-          setState(() {
-            isCheckingOrderStatus = true;
-          });
+            isCheckingOrderStatus.value = true;
         }
         return;
       }
@@ -505,9 +497,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
         _statusPollingTimer?.cancel();
         _statusPollingTimer = null;
         if (mounted) {
-          setState(() {
-            isCheckingOrderStatus = false;
-          });
+            isCheckingOrderStatus.value = false;
         }
         final message = orderResponse['ErrorMsg']?.toString().isNotEmpty == true ? orderResponse['ErrorMsg'].toString() : [errorCode, detailedErrorCode].where((v) => v.isNotEmpty).join(" | ");
         Get.snackbar(
@@ -524,9 +514,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
       _statusPollingTimer?.cancel();
       _statusPollingTimer = null;
       if (mounted) {
-        setState(() {
-          isCheckingOrderStatus = false;
-        });
+          isCheckingOrderStatus.value = false;
       }
       Get.snackbar(
         'Payment Status',
@@ -540,9 +528,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
       _statusPollingTimer?.cancel();
       _statusPollingTimer = null;
       if (mounted) {
-        setState(() {
-          isCheckingOrderStatus = false;
-        });
+          isCheckingOrderStatus.value = false;
       }
       Get.snackbar(
         'Error',
@@ -586,9 +572,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
 
     // Hide loading indicator
     if (mounted) {
-      setState(() {
-        isCheckingOrderStatus = false;
-      });
+        isCheckingOrderStatus.value = false;
     }
 
     try {
@@ -640,9 +624,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
 
         // Show progress bar
         if (mounted) {
-          setState(() {
-            isBookingInProgress = true;
-          });
+            isBookingInProgress.value = true;
         }
 
         try {
@@ -669,9 +651,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
             if (bookingResponse.bookResult?.busBookingStatus == "Confirmed") {
               // Hide progress bar
               if (mounted) {
-                setState(() {
-                  isBookingInProgress = false;
-                });
+                  isBookingInProgress.value = false;
               }
 
               // Navigate to PaymentSuccessScreenHotel
@@ -687,9 +667,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
             } else {
               // Booking not confirmed
               if (mounted) {
-                setState(() {
-                  isBookingInProgress = false;
-                });
+                  isBookingInProgress.value = false;
               }
 
               String errorMsg = bookingResponse.bookResult?.error?.errorMessage ?? 'Bus booking was not confirmed. Please try again.';
@@ -713,9 +691,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           } else {
             // Hold seat failed
             if (mounted) {
-              setState(() {
-                isBookingInProgress = false;
-              });
+                isBookingInProgress.value = false;
             }
 
             String errorMsg = busHoldSeatResponse.blockResult?.error?.errorMessage ?? 'Failed to hold seat. Please try again.';
@@ -738,9 +714,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           }
         } catch (e) {
           if (mounted) {
-            setState(() {
-              isBookingInProgress = false;
-            });
+              isBookingInProgress.value = false;
           }
           await _refundPayment(
             agentId: agentId,
@@ -758,9 +732,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
 
         // Show progress bar
         if (mounted) {
-          setState(() {
-            isBookingInProgress = true;
-          });
+            isBookingInProgress.value = true;
         }
 
         try {
@@ -768,9 +740,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
 
           // Hide progress bar
           if (mounted) {
-            setState(() {
-              isBookingInProgress = false;
-            });
+              isBookingInProgress.value = false;
           }
 
           if (bookingResponse.status.code == "200") {
@@ -806,9 +776,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           }
         } catch (e) {
           if (mounted) {
-            setState(() {
-              isBookingInProgress = false;
-            });
+              isBookingInProgress.value = false;
           }
           await _refundPayment(
             agentId: agentId,
@@ -826,9 +794,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
 
         // Show progress bar
         if (mounted) {
-          setState(() {
-            isBookingInProgress = true;
-          });
+            isBookingInProgress.value = true;
         }
 
         try {
@@ -836,9 +802,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
 
           // Hide progress bar
           if (mounted) {
-            setState(() {
-              isBookingInProgress = false;
-            });
+              isBookingInProgress.value = false;
           }
 
           if (bookingResponse.bookingId.isNotEmpty) {
@@ -876,9 +840,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           }
         } catch (e) {
           if (mounted) {
-            setState(() {
-              isBookingInProgress = false;
-            });
+              isBookingInProgress.value = false;
           }
           await _refundPayment(
             agentId: agentId,
@@ -959,7 +921,17 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
         orderId: orderId,
         pgCode: pgCode,
       );
+      Get.snackbar(
+        'Booking Error',
+        'Failed to book ticket: Your Amount is refunded',
+        backgroundColor: Colors.red.shade600,
+        colorText: Colors.white,
+        snackPosition: SnackPosition.TOP,
+        duration: Duration(seconds: 2),
+      );
+      isCheckingOrderStatus.value = false;
     } catch (e) {
+      isCheckingOrderStatus.value = false;
       print("refundPayment error: $e");
     }
   }
@@ -1001,9 +973,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
 
     // Hide loading indicator when showing dialog
     if (mounted) {
-      setState(() {
-        isCheckingOrderStatus = false;
-      });
+        isCheckingOrderStatus.value = false;
     }
 
     // Capture context before async gap to avoid warnings
@@ -1292,150 +1262,173 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           ),
         ],
       ),
-      body: Stack(
-        children: [
-          isLoading
-              ? Center(
+      body: SafeArea( child:
+        Stack(
+          children: [
+            Obx(() {
+              return isLoading.value
+                  ? Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.blue.shade900),
+                      strokeWidth: 3,
+                    ),
+                    SizedBox(height: 20),
+                    Text(
+                      'Loading Payment Gateways...',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+                  : pgListResponse == null
+                  ? Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.error_outline,
+                      size: 64,
+                      color: Colors.grey.shade400,
+                    ),
+                    SizedBox(height: 16),
+                    Text(
+                      'No data available',
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                    SizedBox(height: 20),
+                    ElevatedButton.icon(
+                      onPressed: _loadPgList,
+                      icon: Icon(Icons.refresh),
+                      label: Text('Retry'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue.shade900,
+                        foregroundColor: Colors.white,
+                        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+                  : pgListResponse!.pgList.isEmpty
+                  ? Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.payment_outlined,
+                      size: 64,
+                      color: Colors.grey.shade400,
+                    ),
+                    SizedBox(height: 16),
+                    Text(
+                      'No payment gateways available',
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+                  : Column(
+                children: [
+                  // List Section
+                  Expanded(
+                    child: ListView.builder(
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      itemCount: pgListResponse!.pgList.length,
+                      itemBuilder: (context, index) {
+                        return _buildPgListItem(
+                          pgListResponse!.pgList[index],
+                          index,
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              );
+            }),
+            // Loading overlay for checking order status
+            Obx(() {
+              return isCheckingOrderStatus.value
+                  ? Container(
+                color: Colors.black.withOpacity(0.3),
+                child: Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.blue.shade900),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          Colors.blue.shade900,
+                        ),
                         strokeWidth: 3,
                       ),
                       SizedBox(height: 20),
                       Text(
-                        'Loading Payment Gateways...',
+                        'Checking Payment Status...',
                         style: TextStyle(
                           fontSize: 16,
-                          color: Colors.grey.shade600,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
                   ),
-                )
-              : pgListResponse == null
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.error_outline,
-                            size: 64,
-                            color: Colors.grey.shade400,
-                          ),
-                          SizedBox(height: 16),
-                          Text(
-                            'No data available',
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.grey.shade600,
-                            ),
-                          ),
-                          SizedBox(height: 20),
-                          ElevatedButton.icon(
-                            onPressed: _loadPgList,
-                            icon: Icon(Icons.refresh),
-                            label: Text('Retry'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue.shade900,
-                              foregroundColor: Colors.white,
-                              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  : pgListResponse!.pgList.isEmpty
-                      ? Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.payment_outlined,
-                                size: 64,
-                                color: Colors.grey.shade400,
-                              ),
-                              SizedBox(height: 16),
-                              Text(
-                                'No payment gateways available',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  color: Colors.grey.shade600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      : Column(
-                          children: [
-                            // List Section
-                            Expanded(
-                              child: ListView.builder(
-                                padding: EdgeInsets.symmetric(vertical: 16),
-                                itemCount: pgListResponse!.pgList.length,
-                                itemBuilder: (context, index) {
-                                  return _buildPgListItem(
-                                    pgListResponse!.pgList[index],
-                                    index,
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
+                ),
+              )
+                  : SizedBox.shrink();
+            }),
+
+
+            // Loading overlay for booking process
+            Obx(() {
+              return isBookingInProgress.value
+                  ? Container(
+                color: Colors.black.withOpacity(0.3),
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CircularProgressIndicator(
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          Colors.blue.shade900,
                         ),
-          // Loading overlay for checking order status
-          if (isCheckingOrderStatus)
-            Container(
-              color: Colors.black.withOpacity(0.3),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.blue.shade900),
-                      strokeWidth: 3,
-                    ),
-                    SizedBox(height: 20),
-                    Text(
-                      'Checking Payment Status...',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500,
+                        strokeWidth: 3,
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          // Loading overlay for booking process
-          if (isBookingInProgress)
-            Container(
-              color: Colors.black.withOpacity(0.3),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.blue.shade900),
-                      strokeWidth: 3,
-                    ),
-                    SizedBox(height: 20),
-                    Text(
-                      widget.bookingType == BookingType.bus ? 'Booking Bus Ticket...' : 'Booking Hotel...',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500,
+                      SizedBox(height: 20),
+                      Text(
+                        widget.bookingType == BookingType.bus
+                            ? 'Booking Bus Ticket...'
+                            : 'Booking Hotel...',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ),
-        ],
-      ),
+              )
+                  : SizedBox.shrink();
+            })
+
+          ],
+        ),
+      )
+
+
     );
   }
 }

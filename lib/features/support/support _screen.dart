@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:makeyourtripapp/core/constants/url.dart';
 import 'package:makeyourtripapp/features/support/general%20_booking_queries_screen.dart';
 
 class SupportScreen extends StatefulWidget {
@@ -142,7 +143,17 @@ class _SupportScreenState extends State<SupportScreen> {
                     ),
                     onTap: () {
                       // Handle tap
-                      Get.to(() => GeneralBookingQueriesScreen());
+                      if(Url.featureDiable){
+                        Get.to(() => GeneralBookingQueriesScreen());
+                      }else{
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            duration: Duration(milliseconds: 2000),
+                            content: Text('coming Soon'),
+                            backgroundColor: Colors.green,
+                          ),
+                        );
+                      }
                     },
                   );
                 },

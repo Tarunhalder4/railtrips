@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../../core/network/pg_master_api.dart';
 import '../../core/widgets/utils/common_text_widget.dart';
@@ -26,13 +27,12 @@ class PaymentWebViewScreen extends StatefulWidget {
 
 class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
   late final WebViewController _webViewController;
-  bool _isLoading = true;
+  final RxBool _isLoading = true.obs;
   Timer? _statusPollingTimer;
 
   @override
   void initState() {
     super.initState();
-    print("tarun open webview 3");
     _initializeWebView();
     // Start checking order status after a delay
     _startStatusPolling();
@@ -40,7 +40,6 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
 
   void _initializeWebView() {
     try {
-      print("tarun initializing WebView with URL: ${widget.paymentUrl}");
       _webViewController = WebViewController()
         ..setJavaScriptMode(JavaScriptMode.unrestricted)
         ..setNavigationDelegate(
@@ -48,26 +47,41 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
             onPageStarted: (String url) {
               print("tarun page started: $url");
               if (mounted) {
-                setState(() {
-                  _isLoading = true;
-                });
+                  _isLoading.value = true;
               }
             },
+
+            onNavigationRequest: (NavigationRequest request) async {
+              print("tarun page on Navigation Request");
+
+              final uri = Uri.parse(request.url);
+
+              if (uri.scheme == 'upi') {
+                await launchUrl(
+                  uri,
+                  mode: LaunchMode.externalApplication,
+                );
+
+                return NavigationDecision.prevent;
+              }
+
+              return NavigationDecision.navigate;
+            },
+
             onPageFinished: (String url) {
               print("tarun page finished: $url");
 
-              if(url == "https://go2trip.in/"){
+              if(url == "https://go2trip.in/" || url == "https://agents.tripelco.com/"){
                 // Close the WebView screen when return URL is reached
                 if (mounted) {
                   Navigator.of(context).pop();
                 }
+                _isLoading.value = false;
                 return;
               }
 
               if (mounted) {
-                setState(() {
-                  _isLoading = false;
-                });
+                  _isLoading.value = false;
               }
               // Check if URL contains success/failure indicators
               _checkUrlForPaymentStatus(url);
@@ -75,9 +89,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
             onWebResourceError: (WebResourceError error) {
               print("tarun webview error: ${error.description}");
               if (mounted) {
-                setState(() {
-                  _isLoading = false;
-                });
+                  _isLoading.value = false;
                 Get.snackbar(
                   'Error',
                   'Failed to load payment page: ${error.description}',
@@ -318,32 +330,42 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
           onPressed: () => Get.back(),
         ),
       ),
-      body: Stack(
-        children: [
-          WebViewWidget(controller: _webViewController),
-          if (_isLoading)
-            Container(
-              color: Colors.white,
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.blue.shade900),
-                    ),
-                    SizedBox(height: 16),
-                    Text(
-                      'Loading payment page...',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.grey.shade600,
+      body:  SafeArea(
+        child: Stack(
+          children: [
+            WebViewWidget(controller: _webViewController),
+
+            Obx(() {
+              return _isLoading.value
+                  ? Container(
+                color: Colors.white,
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CircularProgressIndicator(
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          Colors.blue.shade900,
+                        ),
                       ),
-                    ),
-                  ],
+                      SizedBox(height: 16),
+                      Text(
+                        'Loading payment page...',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.grey.shade600,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-        ],
+              )
+                  : SizedBox.shrink();
+            })
+
+          ],
+        ),
       ),
     );
   }
