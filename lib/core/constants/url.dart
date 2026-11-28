@@ -121,6 +121,8 @@ class Url {
   static String idfcFirstBankUPIIntent = "${_edspl_base_url}PgMasterApi/IdfcFirstBankUPIIntent";
   // EDSPL Payment APIs endPoints end
 
+  static final TAG = "tarun";
+
   /////// token generate credentials start
   static final String user_name = "Tech";
   static final String password = "Tech8878";
@@ -137,3 +139,5 @@ class Url {
   static int user_account_token_expiry_duration = 20 * 60 * 1000; // 20 min.
 
 }
+
+final String TAG = "tarun";
