@@ -1,17 +1,17 @@
 class Url {
-  static final String companyUrl = "https://agents.tripelco.com";
+  static final String companyUrl = "https://makeontrips.com/";
 
-  static final String _base_url = "https://travelapi.tripelco.com/api/"; /////////////// testing Api base Url
+  static final String _base_url = "https://travelapi.makeontrips.com/api/"; /////////////// testing Api base Url
 
   static final String _flight_base_url = _base_url;
   static final String _bus_base_url = _base_url;
   static final String _hotel_base_url = "${_base_url}v2/Hotel/";
   static final String train_base_url = "https://railapi.railtips.com";
 
-  static final String _pg_base_url = "https://travelapi.tripelco.com/api/";
+  static final String _pg_base_url = "https://travelapi.makeontrips.com/api/";
 
   // B2c for mobile Customer API base url
-  static final String _b2c_user_account_base_url = "https://travelapi.tripelco.com/api/";
+  static final String _b2c_user_account_base_url = "https://travelapi.makeontrips.com/api/";
 
   // web Customer API base url
   static final String _web_user_account_base_url = "https://appservices.go2trip.in/api/";
