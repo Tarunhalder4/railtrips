@@ -1,0 +1,227 @@
+lib/
+├── app/
+│   ├── routes/
+│   │   ├── app_pages.dart
+│   │   └── app_routes.dart
+│   ├── bindings/
+│   │   └── initial_binding.dart
+│   ├── theme/
+│   │   ├── app_theme.dart
+│   │   ├── app_colors.dart
+│   │   └── app_text_styles.dart
+│   └── localization/
+│
+├── core/
+│   ├── network/
+│   │   ├── api_client.dart
+│   │   ├── api_endpoints.dart
+│   │   ├── auth_interceptor.dart
+│   │   └── network_info.dart
+│   ├── errors/
+│   │   ├── app_exception.dart
+│   │   └── app_failure.dart
+│   ├── storage/
+│   │   ├── token_storage.dart
+│   │   └── local_storage.dart
+│   ├── utils/
+│   ├── constants/
+│   └── widgets/
+│
+├── features/
+│   ├── auth/
+│   ├── flights/
+│   ├── buses/
+│   ├── hotels/
+│   ├── railways/
+│   ├── bookings/
+│   ├── payments/
+│   ├── profile/
+│   └── support/
+│
+└── main.dart
+
+
+lib/
+└── features/
+    └── flights/
+        ├── data/
+        │   ├── datasources/
+        │   │   ├── flight_remote_datasource.dart
+        │   │   └── flight_local_datasource.dart
+        │   ├── models/
+        │   │   ├── flight_model.dart
+        │   │   ├── flight_search_request.dart
+        │   │   └── flight_booking_model.dart
+        │   └── repositories/
+        │       └── flight_repository_impl.dart
+        │
+        ├── domain/
+        │   ├── entities/
+        │   │   └── flight.dart
+        │   ├── repositories/
+        │   │   └── flight_repository.dart
+        │   └── usecases/
+        │       ├── search_flights.dart
+        │       ├── get_flight_details.dart
+        │       └── book_flight.dart
+        │
+        └── presentation/
+            ├── bindings/
+            │   └── flight_binding.dart
+            ├── controllers/
+            │   ├── flight_search_controller.dart
+            │   └── flight_booking_controller.dart
+            ├── pages/
+            │   ├── flight_search_page.dart
+            │   ├── flight_results_page.dart
+            │   ├── flight_details_page.dart
+            │   └── flight_booking_page.dart
+            └── widgets/
+                ├── flight_card.dart
+                ├── flight_filter_sheet.dart
+                └── flight_search_form.dart
+
+
+features/payments/
+├── data/
+│   ├── datasources/
+│   │   ├── payment_remote_datasource.dart
+│   │   └── payment_gateway_datasource.dart
+│   ├── models/
+│   │   ├── payment_order_model.dart
+│   │   └── payment_status_model.dart
+│   └── repositories/
+│       └── payment_repository_impl.dart
+├── domain/
+│   ├── entities/
+│   │   └── payment_transaction.dart
+│   ├── repositories/
+│   │   └── payment_repository.dart
+│   └── usecases/
+│       ├── create_payment_order.dart
+│       ├── verify_payment.dart
+│       └── get_payment_status.dart
+└── presentation/
+    ├── bindings/
+    │   └── payment_binding.dart
+    ├── controllers/
+    │   └── payment_controller.dart
+    ├── pages/
+    │   ├── payment_page.dart
+    │   ├── payment_status_page.dart
+    │   └── transaction_history_page.dart
+    └── widgets/
+        └── payment_method_card.dart
+
+
+
+
+
+
+features/
+├── auth/
+│   ├── data/
+│   ├── domain/
+│   └── presentation/
+├── profile/
+│   ├── data/
+│   ├── domain/
+│   └── presentation/
+├── bookings/
+│   ├── data/
+│   ├── domain/
+│   └── presentation/
+└── support/
+    ├── data/
+    ├── domain/
+    └── presentation/
+
+
+
+test/
+├── core/
+│   └── network/
+├── features/
+│   ├── auth/
+│   │   ├── data/
+│   │   └── presentation/
+│   ├── flights/
+│   │   ├── data/
+│   │   ├── domain/
+│   │   └── presentation/
+│   ├── railways/
+│   ├── bookings/
+│   └── payments/
+└── helpers/
+
+
+
+assets/
+└── images/
+    ├── common/
+    │   ├── app_logo.png
+    │   ├── app_logo_white.png
+    │   ├── placeholder.png
+    │   ├── no_data.png
+    │   ├── no_internet.png
+    │   └── error.png
+    │
+    ├── home/
+    │   ├── home_banner.png
+    │   ├── flight_banner.png
+    │   ├── bus_banner.png
+    │   ├── hotel_banner.png
+    │   └── train_banner.png
+    │
+    ├── flights/
+    │   ├── flight_placeholder.png
+    │   ├── departure.png
+    │   ├── arrival.png
+    │   └── seat.png
+    │
+    ├── buses/
+    │   ├── bus_placeholder.png
+    │   ├── sleeper_bus.png
+    │   └── seater_bus.png
+    │
+    ├── hotels/
+    │   ├── hotel_placeholder.png
+    │   ├── room_placeholder.png
+    │   └── hotel_banner.png
+    │
+    ├── railways/
+    │   ├── train_placeholder.png
+    │   ├── railway_station.png
+    │   ├── berth.png
+    │   └── coach.png
+    │
+    ├── auth/
+    │   ├── login_banner.png
+    │   ├── signup_banner.png
+    │   └── otp_verification.png
+    │
+    ├── payments/
+    │   ├── payment_success.png
+    │   ├── payment_failed.png
+    │   └── payment_pending.png
+    │
+    └── profile/
+        ├── profile_placeholder.png
+        └── empty_bookings.png
+
+
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/images/common/
+    - assets/images/home/
+    - assets/images/flights/
+    - assets/images/buses/
+    - assets/images/hotels/
+    - assets/images/railways/
+    - assets/images/auth/
+    - assets/images/payments/
+    - assets/images/profile/

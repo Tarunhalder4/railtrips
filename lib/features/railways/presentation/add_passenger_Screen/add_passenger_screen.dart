@@ -1,0 +1,138 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:makeyourtripapp/features/railways/presentation/add_passenger_Screen/passenger_card.dart';
+import 'package:makeyourtripapp/features/railways/presentation/add_passenger_Screen/passenger_controller.dart';
+import '../account_or_payment_dialog/account_Dialog.dart';
+
+class AddPassengerScreen extends StatelessWidget {
+  final String trainNumber;
+  final String from;
+  final String to;
+  final String date;
+  final String classCode;
+  final String price;
+
+  AddPassengerScreen({
+    super.key,
+    required this.trainNumber,
+    required this.from,
+    required this.to,
+    required this.date,
+    required this.classCode,
+    required this.price,
+  });
+
+  final PassengerController controller = Get.put(PassengerController());
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Add Passenger Details"),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: Obx(
+                () => ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: controller.passengers.length,
+                  itemBuilder: (context, index) {
+                    final passenger = controller.passengers[index];
+        
+                    return PassengerCard(
+                      index: index,
+                      passenger: passenger,
+                      controller: controller,
+                    );
+                  },
+                ),
+              ),
+            ),
+        
+            // Mobile Number
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: TextFormField(
+                // key: mobileValidationKey,
+                controller: controller.mobileController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: "Mobile Number",
+                  hintText: "Enter Mobile Number",
+                  prefixIcon: const Icon(
+                    Icons.phone_android,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
+        
+            // Add Passenger button
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                16,
+                8,
+                16,
+                32,
+              ),
+              child: Obx(
+                () => OutlinedButton.icon(
+                  onPressed: controller.passengers.length >= 6 ? null : controller.addPassenger,
+                  icon: const Icon(Icons.add),
+                  label: Text(
+                    controller.passengers.length >= 6 ? "Maximum 6 Passengers" : "Add Passenger",
+                  ),
+                ),
+              ),
+            ),
+        
+            // Continue button
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                16,
+                0,
+                16,
+                20,
+              ),
+              child: SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton(
+                  onPressed: () {
+                    {
+                      if (!controller.validatePassengers()) {
+                        return;
+                      }
+        
+                      final request = controller.createBookingRequest(
+                        trainNumber: trainNumber,
+                        from: from,
+                        to: to,
+                        date: date,
+                        classCode: classCode,
+                        mobile: controller.mobileController.text.trim(),
+                      );
+        
+                      showAccountDialog(context, request, price);
+                    }
+                  },
+                  child: const Text(
+                    "Continue",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
