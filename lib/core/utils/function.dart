@@ -108,7 +108,7 @@ Future<void> openUrl(String url1) async {
   }
 }
 
-String dowShort(int weekday) {
+String intChangeInWeekday(int weekday) {
   print("tarun $weekday");
   const days = [
     'Mon',
@@ -143,7 +143,7 @@ String monthShort(int month) {
 }
 
 String formatDate(DateTime d) {
-  return "${d.day} ${monthShort(d.month)} '${d.year % 100}, ${dowShort(d.weekday)}";
+  return "${d.day} ${monthShort(d.month)} '${d.year % 100}, ${intChangeInWeekday(d.weekday)}";
 }
 
 void showSToast(String massage) {

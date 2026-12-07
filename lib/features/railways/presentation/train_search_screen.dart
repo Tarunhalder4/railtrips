@@ -154,7 +154,7 @@ class TrainSearchScreen extends StatelessWidget {
 
                       from: Rx(selectedStationFrom.value),
                       to: Rx(selectedStationTo.value),
-                      date: CommonButtonWidget.selectedDate.value,
+                      date: CommonButtonWidget.selectedDate,
                     ))
                   }else{
                     ScaffoldMessenger.of(context).showSnackBar(
