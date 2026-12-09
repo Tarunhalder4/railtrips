@@ -10,6 +10,7 @@ import 'package:makeyourtripapp/main.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../../../core/network/b2c_user_account_api.dart';
 import '../../../core/utils/function.dart';
+import '../../../core/utils/utills.dart';
 import '../../flights/presentation/controller/user_profile_data_controller.dart';
 
 class MyAccountScreen extends StatelessWidget {
@@ -270,7 +271,16 @@ class MyAccountScreen extends StatelessWidget {
                         launchPrivacyPolicy("https://tripelco.com/Home/TermsAndConditions");
                       },
                       iconColor: Theme.of(context).colorScheme.primary),
+                  const SizedBox(height: 16),
 
+                  _buildMenuCard(
+                      icon: Icons.share,
+                      title: "Share App",
+                      subtitle: "Share app to other",
+                      onTap: () {
+                        shareApp();
+                      },
+                      iconColor: Theme.of(context).colorScheme.primary),
                   const SizedBox(height: 16),
 
 
@@ -307,7 +317,6 @@ class MyAccountScreen extends StatelessWidget {
                       logout();
                     },
                   ),
-
                   const SizedBox(height: 40),
                 ],
               ),

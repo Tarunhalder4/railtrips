@@ -10,6 +10,7 @@ import 'package:makeyourtripapp/core/storage/shared_pref.dart';
 import '../constants/url.dart';
 import '../../features/flights/presentation/screens/traveller_selection_page.dart';
 import 'function.dart';
+import 'package:share_plus/share_plus.dart';
 
 Future<bool> isConnected() async {
   var connectivityResult = await Connectivity().checkConnectivity();
@@ -311,4 +312,18 @@ double screenWidth(BuildContext context) {
 double screenHeight(BuildContext context) {
   //  return MediaQuery.of(context).size.height;
   return Get.height;
+}
+
+Future<void> shareApp() async {
+  await SharePlus.instance.share(
+    ShareParams(
+      text: '''
+Check out this amazing app!
+
+Download now:
+https://play.google.com/store/apps/details?id=com.tripelco.app
+''',
+      subject: 'Download Our App',
+    ),
+  );
 }

@@ -135,7 +135,7 @@ class Url {
   /////// train token generate credentials end
 
 
-  static final bool featureDiable = false;
+  static final bool featureDiable = true;
   static int user_account_token_expiry_duration = 20 * 60 * 1000; // 20 min.
 
 }
