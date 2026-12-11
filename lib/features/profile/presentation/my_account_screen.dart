@@ -5,6 +5,7 @@ import 'package:makeyourtripapp/core/widgets/utils/log_out.dart';
 import 'package:makeyourtripapp/features/profile/presentation/edit_profile_screen.dart';
 import 'package:makeyourtripapp/core/widgets/utils/common_text_widget.dart';
 import 'package:makeyourtripapp/core/storage/shared_pref.dart';
+import 'package:makeyourtripapp/features/profile/presentation/passenger_details_bottom_sheet.dart';
 import 'package:makeyourtripapp/features/support/my_rewards_screen.dart';
 import 'package:makeyourtripapp/main.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -12,11 +13,14 @@ import '../../../core/network/b2c_user_account_api.dart';
 import '../../../core/utils/function.dart';
 import '../../../core/utils/utills.dart';
 import '../../flights/presentation/controller/user_profile_data_controller.dart';
+import '../data/PassengerModel.dart';
 
 class MyAccountScreen extends StatelessWidget {
   MyAccountScreen({Key? key}) : super(key: key);
 
   final UserProfileDataController userProfileController = Get.find<UserProfileDataController>();
+  final RxBool showAddPassenger = false.obs;
+  RxList<PassengerModel> passengers = <PassengerModel>[].obs;
 
   Future<void> loadUserProfile() async {
     try {
@@ -39,6 +43,11 @@ class MyAccountScreen extends StatelessWidget {
         userProfileController.updateFromResponse(userData);
       }
     }
+    loadPassengers();
+  }
+
+  Future<void> loadPassengers() async {
+    passengers.value = await SharedPref.getPassengerData();
   }
 
   @override
@@ -68,7 +77,8 @@ class MyAccountScreen extends StatelessWidget {
               color: Colors.black87,
             ),
           ),
-          body: ScrollConfiguration(
+          body: SafeArea(
+              child: ScrollConfiguration(
             behavior: MyBehavior(),
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -98,35 +108,35 @@ class MyAccountScreen extends StatelessWidget {
                               // Avatar with PRO Badge
                               userProfileController.userId.isNotEmpty && userProfileController.userImage.value.isNotEmpty
                                   ? ClipRRect(
-                                borderRadius: BorderRadius.circular(50),
-                                child: Image.network(
-                                  "${Url.customerProfileImage}${userProfileController.userImage.value}",
-                                  height: 70,
-                                  width: 70,
-                                  fit: BoxFit.cover,
-                                  loadingBuilder: (context, child, loadingProgress) {
-                                    if (loadingProgress == null) {
-                                      return child;
-                                    }
+                                      borderRadius: BorderRadius.circular(50),
+                                      child: Image.network(
+                                        "${Url.customerProfileImage}${userProfileController.userImage.value}",
+                                        height: 70,
+                                        width: 70,
+                                        fit: BoxFit.cover,
+                                        loadingBuilder: (context, child, loadingProgress) {
+                                          if (loadingProgress == null) {
+                                            return child;
+                                          }
 
-                                    return Container(
-                                      height: 70,
-                                      width: 70,
-                                      alignment: Alignment.center,
-                                      color: Colors.grey.shade100,
-                                      child: SizedBox(
-                                        height: 25,
-                                        width: 25,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          color: Theme.of(context).colorScheme.primary,
-                                        ),
+                                          return Container(
+                                            height: 70,
+                                            width: 70,
+                                            alignment: Alignment.center,
+                                            color: Colors.grey.shade100,
+                                            child: SizedBox(
+                                              height: 25,
+                                              width: 25,
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2,
+                                                color: Theme.of(context).colorScheme.primary,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                        errorBuilder: (context, error, stackTrace) => _buildDefaultAvatar(),
                                       ),
-                                    );
-                                  },
-                                  errorBuilder: (context, error, stackTrace) => _buildDefaultAvatar(),
-                                ),
-                              )
+                                    )
                                   : _buildDefaultAvatar(),
                               const SizedBox(width: 16),
 
@@ -167,67 +177,27 @@ class MyAccountScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-
                       ],
                     ),
                   ),
+                  const SizedBox(height: 16),
 
-
-                  // // --- 3. Saved Passengers Card (Custom Design) ---
-                  // Container(
-                  //   padding: const EdgeInsets.all(16),
-                  //   decoration: BoxDecoration(
-                  //     color: Colors.white,
-                  //     borderRadius: BorderRadius.circular(16),
-                  //     boxShadow: [
-                  //       BoxShadow(
-                  //         color: Colors.black.withOpacity(0.04),
-                  //         blurRadius: 10,
-                  //         offset: const Offset(0, 4),
-                  //       ),
-                  //     ],
-                  //   ),
-                  //   child:
-                  //   Column(
-                  //     crossAxisAlignment: CrossAxisAlignment.start,
-                  //     children: [
-                  //       Row(
-                  //         children: [
-                  //           Container(
-                  //             height: 40,
-                  //             width: 40,
-                  //             decoration: BoxDecoration(
-                  //               color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                  //               shape: BoxShape.circle,
-                  //             ),
-                  //             child: Icon(Icons.people_outline, color: Theme.of(context).colorScheme.primary, size: 22),
-                  //           ),
-                  //           const SizedBox(width: 12),
-                  //           Column(
-                  //             crossAxisAlignment: CrossAxisAlignment.start,
-                  //             children: [
-                  //               CommonTextWidget.PoppinsSemiBold(text: "Saved Passengers", fontSize: 15),
-                  //               CommonTextWidget.PoppinsRegular(text: "Add/edit passenger info", color: Colors.grey, fontSize: 12),
-                  //             ],
-                  //           ),
-                  //         ],
-                  //       ),
-                  //       const SizedBox(height: 16),
-                  //       InkWell(
-                  //         onTap: () {},
-                  //         child: Text(
-                  //           "+ Add Passenger",
-                  //           style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 14, fontWeight: FontWeight.w600),
-                  //         ),
-                  //       ),
-                  //       const SizedBox(height: 8),
-                  //       Text(
-                  //         "No Passengers are added",
-                  //         style: TextStyle(color: Colors.grey.shade700, fontSize: 13),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
+                  Obx(() {
+                    return _buildMenuCard(
+                        context: context,
+                        showAddPassenger: showAddPassenger.value,
+                        icon: Icons.person,
+                        title: "Save Passenger Information",
+                        subtitle: "Add/Edit passenger Information",
+                        onTap: () {
+                          if (showAddPassenger.value) {
+                            showAddPassenger.value = false;
+                          } else {
+                            showAddPassenger.value = true;
+                          }
+                        },
+                        iconColor: Theme.of(context).colorScheme.primary);
+                  }),
 
                   const SizedBox(height: 16),
 
@@ -283,7 +253,6 @@ class MyAccountScreen extends StatelessWidget {
                       iconColor: Theme.of(context).colorScheme.primary),
                   const SizedBox(height: 16),
 
-
                   FutureBuilder<PackageInfo>(
                     future: PackageInfo.fromPlatform(),
                     builder: (context, snapshot) {
@@ -297,13 +266,12 @@ class MyAccountScreen extends StatelessWidget {
 
                       final info = snapshot.data!;
                       return _buildMenuCard(
-                          icon: Icons.app_blocking,
-                          title: "App Version",
-                          subtitle: "${info.version}+${info.buildNumber}",
-                          iconColor: Theme.of(context).colorScheme.primary,
-                          onTap: () {},
-                        );
-
+                        icon: Icons.app_blocking,
+                        title: "App Version",
+                        subtitle: "${info.version}+${info.buildNumber}",
+                        iconColor: Theme.of(context).colorScheme.primary,
+                        onTap: () {},
+                      );
                     },
                   ),
                   const SizedBox(height: 16),
@@ -321,7 +289,7 @@ class MyAccountScreen extends StatelessWidget {
                 ],
               ),
             ),
-          ),
+          )),
         );
       },
     );
@@ -341,64 +309,128 @@ class MyAccountScreen extends StatelessWidget {
   }
 
   // Reusable Widget for Menu Cards
-  Widget _buildMenuCard({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required VoidCallback onTap,
-    Color iconColor = Colors.green,
-  }) {
+  Widget _buildMenuCard({required IconData icon, required String title, required String subtitle, required VoidCallback onTap, Color iconColor = Colors.green, bool showAddPassenger = false, BuildContext? context}) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Container(
-              height: 44,
-              width: 44,
-              decoration: BoxDecoration(
-                color: iconColor.withOpacity(0.1),
-                shape: BoxShape.circle,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.04),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
               ),
-              child: Icon(icon, color: iconColor, size: 22),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            ],
+          ),
+          child: Column(
+            children: [
+              Row(
                 children: [
-                  CommonTextWidget.PoppinsSemiBold(
-                    text: title,
-                    fontSize: 15,
-                    color: Colors.black87,
-                  ),
-                  const SizedBox(height: 2),
-                  if (subtitle.isNotEmpty)
-                    CommonTextWidget.PoppinsRegular(
-                      text: subtitle,
-                      fontSize: 12,
-                      color: Colors.grey.shade600,
+                  Container(
+                    height: 44,
+                    width: 44,
+                    decoration: BoxDecoration(
+                      color: iconColor.withOpacity(0.1),
+                      shape: BoxShape.circle,
                     ),
+                    child: Icon(icon, color: iconColor, size: 22),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CommonTextWidget.PoppinsSemiBold(
+                          text: title,
+                          fontSize: 15,
+                          color: Colors.black87,
+                        ),
+                        const SizedBox(height: 2),
+                        if (subtitle.isNotEmpty)
+                          CommonTextWidget.PoppinsRegular(
+                            text: subtitle,
+                            fontSize: 12,
+                            color: Colors.grey.shade600,
+                          ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
                 ],
               ),
-            ),
-            const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
-          ],
-        ),
-      ),
+              const SizedBox(height: 8),
+              if (showAddPassenger) ...[
+                GestureDetector(
+                  onTap: () async {
+                    if (context != null) {
+                      final result = await showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        // Allows the sheet to take up more space when keyboard opens
+                        backgroundColor: Colors.white,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                        ),
+                        builder: (context) {
+                          return const PassengerDetailsBottomSheet();
+                        },
+                      );
+
+                      if (result == true) {
+                        await loadPassengers();
+                      }
+                    }
+                  },
+                  child: const Text(
+                    "+ Add Passenger",
+                    style: TextStyle(
+                      color: Colors.green,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+                Obx(() {
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: passengers.length,
+                    itemBuilder: (context, index) {
+                      final passenger = passengers[index];
+
+                      return Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "${passenger.fullName} ${passenger.gender}, ${passenger.age}, ${passenger.nationality}",
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () {
+                              // Edit passenger
+                            },
+                            icon: const Icon(Icons.edit, size: 18),
+                          ),
+                          IconButton(
+                            onPressed: () {
+                              // Delete passenger
+                              SharedPref.removePassenger(index);
+                              loadPassengers();
+                            },
+                            icon: const Icon(Icons.delete, size: 18),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                })
+              ]
+            ],
+          )),
     );
   }
 }
