@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/buses/data/models/bus_city.dart';
-import '../../features/profile/data/PassengerModel.dart';
+import '../../features/profile/data/passenger_model.dart';
 
 class SharedPref {
   static String USER_TOKEN = "user_token";
@@ -15,7 +15,8 @@ class SharedPref {
   static String AGENT_ID_KEY = "agent_id";
   static String USER_PROFILE = "user_profile";
   static String RESPONSE_TYPE = "3";
-  static String HOTEL_AGENT_ID =  SharedPref.agentId;   /////////// gototrip
+  static String PASSENGER_LIST = "passenger_list";
+  static String HOTEL_AGENT_ID = SharedPref.agentId; /////////// gototrip
 
   static String _agentId = "";
 
@@ -29,6 +30,7 @@ class SharedPref {
   static Future<void> loadAgentId() async {
     _agentId = await getDataString(AGENT_ID_KEY) ?? "";
   }
+
   //static String AGENT_ID = "LLF101";   /////////// bil payment
 
   // static String RAZORPAY_KEYS = "rzp_test_f2TCOBCw4SyMNh";
@@ -102,7 +104,6 @@ class SharedPref {
     return null; // Return null if no data found
   }
 
-
   static Future<void> saveBusCity(BusCity? city, String key) async {
     final prefs = await SharedPreferences.getInstance();
     if (city == null) {
@@ -130,40 +131,48 @@ class SharedPref {
     );
   }
 
-
-  static savePassengerData( PassengerModel newPassenger) async {
+  static Future<void> updatePassengerData(PassengerModel updatedPassenger) async {
     final prefs = await SharedPreferences.getInstance();
-    final String? existingData = prefs.getString('passenger_list');
+    final String? existingData = prefs.getString(PASSENGER_LIST);
+    List<dynamic> list = existingData != null ? jsonDecode(existingData) : [];
+    final index = list.indexWhere(
+      (item) => item['id'] == updatedPassenger.id,
+    );
+    if (index != -1) {
+      list[index] = updatedPassenger.toJson();
+      await prefs.setString(
+        PASSENGER_LIST,
+        jsonEncode(list),
+      );
+    }
+  }
+
+  static savePassengerData(PassengerModel newPassenger) async {
+    final prefs = await SharedPreferences.getInstance();
+    final String? existingData = prefs.getString(PASSENGER_LIST);
     List<dynamic> list = existingData != null ? jsonDecode(existingData) : [];
     list.add(newPassenger.toJson());
-    prefs.setString('passenger_list', jsonEncode(list));
+    prefs.setString(PASSENGER_LIST, jsonEncode(list));
   }
 
   static Future<List<PassengerModel>> getPassengerData() async {
     final prefs = await SharedPreferences.getInstance();
-    final String? existingData = prefs.getString('passenger_list');
+    final String? existingData = prefs.getString(PASSENGER_LIST);
     if (existingData == null) {
       return [];
     }
     final List<dynamic> list = jsonDecode(existingData);
-    return list
-        .map((item) => PassengerModel.fromJson(item))
-        .toList();
+    return list.map((item) => PassengerModel.fromJson(item)).toList();
   }
 
   static Future<void> removePassenger(int index) async {
     final prefs = await SharedPreferences.getInstance();
-
-    final String? existingData = prefs.getString('passenger_list');
-
+    final String? existingData = prefs.getString(PASSENGER_LIST);
     if (existingData == null) return;
-
     final List<dynamic> list = jsonDecode(existingData);
-
     if (index >= 0 && index < list.length) {
       list.removeAt(index);
-      await prefs.setString('passenger_list', jsonEncode(list));
+      await prefs.setString(PASSENGER_LIST, jsonEncode(list));
     }
   }
-
 }

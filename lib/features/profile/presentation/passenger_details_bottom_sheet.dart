@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:makeyourtripapp/core/storage/shared_pref.dart';
-import 'package:makeyourtripapp/features/profile/data/PassengerModel.dart';
+import 'package:makeyourtripapp/features/profile/data/passenger_model.dart';
 
 class PassengerDetailsBottomSheet extends StatefulWidget {
-  const PassengerDetailsBottomSheet({super.key});
+  final PassengerModel? passenger;
+
+  const PassengerDetailsBottomSheet({
+    super.key,
+    this.passenger,
+  });
 
   @override
   State<PassengerDetailsBottomSheet> createState() => _PassengerDetailsBottomSheetState();
@@ -22,6 +27,25 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
 
   final _formKey = GlobalKey<FormState>();
 
+  bool get isUpdate => widget.passenger != null;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final passenger = widget.passenger;
+
+    if (passenger != null) {
+      _nameController.text = passenger.fullName ?? '';
+      _ageController.text = passenger.age.toString() ?? '';
+      _passportController.text = passenger.passportNumber ?? '';
+      _dobController.text = passenger.dateOfBirth ?? '';
+
+      _selectedGender = passenger.gender ?? 'Male';
+      _selectedNationality = passenger.nationality ?? 'India - IN';
+    }
+  }
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -33,6 +57,7 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
 
   @override
   Widget build(BuildContext context) {
+    final passenger = widget.passenger;
     // Padding to handle keyboard overlap
     return SafeArea(
         child: Padding(
@@ -214,8 +239,12 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
                         child: ElevatedButton(
                           onPressed: () {
                             if (_formKey.currentState!.validate()) {
-                              // Save passenger data
-                              SharedPref.savePassengerData(PassengerModel(nationality: _selectedNationality ?? "India", fullName: _nameController.text, age: _ageController.text, dateOfBirth: _dobController.text, gender: _selectedGender));
+
+                              if (passenger != null) {
+                                SharedPref.updatePassengerData(PassengerModel(id: passenger.id, nationality: _selectedNationality ?? "India", fullName: _nameController.text, age: _ageController.text, dateOfBirth: _dobController.text, gender: _selectedGender));
+                              } else {
+                                SharedPref.savePassengerData(PassengerModel(id: DateTime.now().microsecond, nationality: _selectedNationality ?? "India", fullName: _nameController.text, age: _ageController.text, dateOfBirth: _dobController.text, gender: _selectedGender));
+                              }
                               // Add your save logic here
                               if (context.mounted) {
                                 Navigator.pop(context, true);
@@ -230,7 +259,12 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: const Text('ADD', style: TextStyle(fontWeight: FontWeight.bold)),
+                          child: Text(
+                            passenger != null ? 'UPDATE' : 'ADD',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                       ),
                     ],

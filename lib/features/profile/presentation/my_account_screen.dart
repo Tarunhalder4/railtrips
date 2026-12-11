@@ -13,7 +13,7 @@ import '../../../core/network/b2c_user_account_api.dart';
 import '../../../core/utils/function.dart';
 import '../../../core/utils/utills.dart';
 import '../../flights/presentation/controller/user_profile_data_controller.dart';
-import '../data/PassengerModel.dart';
+import '../data/passenger_model.dart';
 
 class MyAccountScreen extends StatelessWidget {
   MyAccountScreen({Key? key}) : super(key: key);
@@ -295,6 +295,28 @@ class MyAccountScreen extends StatelessWidget {
     );
   }
 
+  Future<void> openPassengerBottomSheet({PassengerModel? passenger, required BuildContext context}) async {
+    final result = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(20),
+        ),
+      ),
+      builder: (context) {
+        return PassengerDetailsBottomSheet(
+          passenger: passenger,
+        );
+      },
+    );
+
+    if (result == true) {
+      await loadPassengers();
+    }
+  }
+
   // Helper widget for Default Avatar
   Widget _buildDefaultAvatar() {
     return Container(
@@ -367,22 +389,7 @@ class MyAccountScreen extends StatelessWidget {
                 GestureDetector(
                   onTap: () async {
                     if (context != null) {
-                      final result = await showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        // Allows the sheet to take up more space when keyboard opens
-                        backgroundColor: Colors.white,
-                        shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                        ),
-                        builder: (context) {
-                          return const PassengerDetailsBottomSheet();
-                        },
-                      );
-
-                      if (result == true) {
-                        await loadPassengers();
-                      }
+                      openPassengerBottomSheet(context: context);
                     }
                   },
                   child: const Text(
@@ -395,6 +402,7 @@ class MyAccountScreen extends StatelessWidget {
                   ),
                 ),
                 Obx(() {
+                  print("tarun passengers.length ${passengers.length}");
                   return ListView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -411,7 +419,7 @@ class MyAccountScreen extends StatelessWidget {
                           ),
                           IconButton(
                             onPressed: () {
-                              // Edit passenger
+                              openPassengerBottomSheet(context: context, passenger: passenger);
                             },
                             icon: const Icon(Icons.edit, size: 18),
                           ),
