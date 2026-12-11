@@ -30,12 +30,13 @@ Future<void> main() async {
   );
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((value) => runApp(
-      // DevicePreview(
-      //   enabled: true,
-      //   builder: (context) => MakeYourTripApp(),
-      // ),
+      DevicePreview(
+        enabled: true,
+        builder: (context) => MakeYourTripApp(),
+      )
 
-      MakeYourTripApp()));
+      //MakeYourTripApp()
+  ));
 }
 
 class MakeYourTripApp extends StatelessWidget {
