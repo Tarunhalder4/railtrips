@@ -13,7 +13,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.OutputStream
 
 class MainActivity : FlutterActivity(){
-    private val CHANNEL = "com.tarun.flutter/save_pdf"
+    private val CHANNEL = "com.release.flutter/save_pdf"
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

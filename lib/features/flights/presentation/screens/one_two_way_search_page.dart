@@ -83,7 +83,6 @@ class OneAndTwoWaySearchPage extends StatelessWidget {
                               ),
                             );
                             final selected = value as Airport;
-                            print("tarun ${selected.cityName}1");
                             final depKey = "${selected.cityName} ${selected.airportCode}";
                             final arrKey = "${rxAirportArr.value.cityName} ${rxAirportArr.value.airportCode}";
                             if (depKey == arrKey) {

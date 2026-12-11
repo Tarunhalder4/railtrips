@@ -31,7 +31,6 @@ class BusSearchController extends GetxController {
       final busSearchResponse = BusSearchResponse.fromJson(response);
 
       if (busSearchResponse.busSearchResult.responseStatus == 1) {
-        print("tarun bus response success");
         busResults.value = busSearchResponse.busSearchResult.busResults;
         origin.value = busSearchResponse.busSearchResult.origin;
         destination.value = busSearchResponse.busSearchResult.destination;

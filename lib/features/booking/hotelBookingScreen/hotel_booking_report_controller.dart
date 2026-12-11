@@ -44,8 +44,6 @@ class HotelBookingReportController extends BaseBookingReportController {
       // Call the Hotel API
       final data = await HotelApi.hotelBookingReport(request);
       final bookingReports = BookingReportModel.fromJson(data).data;
-      print("tarun1 bookingReports ${bookingReports.length}");
-
       // Update total records
       totalRecords = bookingReports.length;
 
@@ -56,15 +54,11 @@ class HotelBookingReportController extends BaseBookingReportController {
       }
 
       allBookingLength = allBookings.length;
-
-      print("tarun1 bookingReports1 ${allBookings.length}");
-
       // Check if there's more data
       hasMoreData.value = allBookings.length < totalRecords;
 
       isLoading.value = false;
     } catch (e) {
-      print("Error loading bookings: $e");
       isLoading.value = false;
       isLoading.value = false;
     }

@@ -19,7 +19,6 @@ class RazorpayApi {
     required String receipt,
     Map<String, String>? notes,
   }) async {
-    print("tarun Razorpay createOrder API call");
     RazorpayCreateOrderResponse responseData;
     try {
       final uri = Uri.parse(Url.razorpayCreateOrder);
@@ -58,19 +57,16 @@ class RazorpayApi {
         final Map<String, dynamic> jsonData = jsonDecode(response.body);
         return RazorpayCreateOrderResponse.fromJson(jsonData);
       case 400:
-        print("tarun ${response.body.toString()}");
         showErrorToast(response.body.toString());
         throw BadRequestException(response.body.toString());
       case 500:
       case 404:
       case 401:
       case 403:
-        print("tarun ${response.body.toString()}");
         showErrorToast(response.body.toString());
         throw UnauthorisedException(response.body.toString());
       default:
         showErrorToast(response.body.toString());
-        print("tarun ${response.body.toString()}");
         throw FetchDataException(
             'Error occurred while communicating with server' +
                 ' with status code ' +

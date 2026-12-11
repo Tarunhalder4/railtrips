@@ -11,7 +11,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 class MainActivity : FlutterFragmentActivity() {
-    private val channelName = "com.tarun.flutter/save_pdf"
+    private val channelName = "com.release.flutter/save_pdf"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../../core/constants/url.dart';
 import '../../../data/models/ResponseModel/ssr_response.dart';
 import '../../controller/baggage_selection_controller.dart';
 
@@ -352,7 +353,7 @@ class BaggageSelectionScreen extends StatelessWidget {
                           onPressed: () {
                             controller.updateSelectedBaggage();
                             if (selectedBaggage.isNotEmpty) {
-                              print("tarun ${selectedBaggage[0].toJson()}");
+                              print("$TAG ${selectedBaggage[0].toJson()}");
                             }
                             Get.back(result: selectedBaggage);
                           },

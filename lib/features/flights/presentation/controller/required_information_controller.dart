@@ -587,9 +587,9 @@ class RequiredInformationController extends GetxController {
   Passenger updatePassengerWithFormData(Passenger passenger) {
     // Ensure contact information is not empty - use defaults if needed
     String contactNo =
-        passenger.contactNo.isNotEmpty ? passenger.contactNo : "8700592711";
+        passenger.contactNo.isNotEmpty ? passenger.contactNo : "9098111122";
     String email =
-        passenger.email.isNotEmpty ? passenger.email : "tarunhalder9@gmail.com";
+        passenger.email.isNotEmpty ? passenger.email : "sumanserma@gmail.com";
     String dateOfBirth =
         passenger.dateOfBirth.isNotEmpty ? passenger.dateOfBirth : "";
 

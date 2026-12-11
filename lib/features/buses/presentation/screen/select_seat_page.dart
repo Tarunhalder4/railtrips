@@ -62,15 +62,12 @@ class _SelectSeatPageState extends State<SelectSeatPage> {
         busSeatLayoutResponse = model;
         isLoading.value = false;
       } else {
-        print('tarun Loaded1');
         final data = await utils.readSeatLayoutUpperLowerJsonFromAssets();
-        print('tarun Loaded2');
         final model = BusSeatLayoutResponse.fromJson(data);
         busSeatLayoutResponse = model;
         isLoading.value = false;
       }
     } catch (e) {
-      print('tarun Error loading seat layout data: $e');
       isLoading.value = false;
     }
   }

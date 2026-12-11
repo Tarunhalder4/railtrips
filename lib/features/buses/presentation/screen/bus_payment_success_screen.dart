@@ -202,10 +202,6 @@ class _BusPaymentSuccessScreenState extends State<BusPaymentSuccessScreen> {
         BookTicketResponse response =
             BookTicketResponse.fromJson(bookingResponse);
         // Parse the response
-        
-        // Print full API response for debugging
-        print("tarun Full Booking API Response: ${bookingResponse.toString()}");
-        print("tarun BookResult: ${response.bookResult?.toJson()}");
 
         if (response.bookResult?.responseStatus == 1) {
           // Booking successful
@@ -217,10 +213,6 @@ class _BusPaymentSuccessScreenState extends State<BusPaymentSuccessScreen> {
             _pnr = response.bookResult?.ticketNo ?? response.bookResult?.travelOperatorPNR ?? '';
             _errorMessage = '';
           });
-          print("tarun Booking Success - PNR: $_pnr, Booking ID: $_bookingId");
-          print("tarun Invoice Amount: ${response.bookResult?.invoiceAmount}");
-          print("tarun Bus Booking Status: ${response.bookResult?.busBookingStatus}");
-          print("tarun Trace ID: ${response.bookResult?.traceId}");
         } else {
           // Booking failed - show error message
           String errorMsg = response.bookResult?.error?.errorMessage ?? 
@@ -230,7 +222,6 @@ class _BusPaymentSuccessScreenState extends State<BusPaymentSuccessScreen> {
             _isBookingSuccess = false;
             _errorMessage = errorMsg;
           });
-          print("tarun Booking Failed: $errorMsg");
         }
       } else {
         // Hold seat failed
@@ -241,10 +232,8 @@ class _BusPaymentSuccessScreenState extends State<BusPaymentSuccessScreen> {
           _isBookingSuccess = false;
           _errorMessage = errorMsg;
         });
-        print("tarun Hold Seat Failed: $errorMsg");
       }
     } catch (e) {
-      print("tarun Bus booking error: $e");
       setState(() {
         _isBookingInProgress = false;
         _isBookingSuccess = false;

@@ -6,6 +6,7 @@ import 'package:makeyourtripapp/core/network/flight_api.dart';
 import 'package:makeyourtripapp/features/payments/main_payment_screen.dart';
 import 'package:makeyourtripapp/features/payments/booking_type_enum.dart';
 import 'package:makeyourtripapp/features/auth/email_phone_verify.dart';
+import '../../../../../core/constants/url.dart';
 import '../../../../../core/widgets/utils/common_text_widget.dart';
 import '../../controller/one_way_flight_controller.dart';
 import '../../controller/user_profile_data_controller.dart';
@@ -737,9 +738,6 @@ class _FlightDetailsPageState extends State<FlightDetailsPage> {
                                     .validateFieldsDirectly()) {
                                   return;
                                 }
-
-                                print(
-                                    "tarun check requiredFieldValidators ${fareQuoteResponse.response.results.requiredFieldValidators.toJson()}");
                                 // Comprehensive validation for all required fields
                                 if (!validateRequiredFields(
                                   fareQuoteResponse.response.results,

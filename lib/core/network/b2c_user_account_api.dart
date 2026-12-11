@@ -288,7 +288,7 @@ class B2cUserAccountApi {
     required String mobileOTP,
     required String emailOTP,
   }) async {
-    print("tarun updateMobileEmail Api call");
+    print("$TAG updateMobileEmail Api call");
     checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
@@ -327,7 +327,7 @@ class B2cUserAccountApi {
   ///
   /// Returns: Image bytes (Uint8List) or throws exception on error
   static Future<List<int>> getCustomerImage(String imageName) async {
-    print("tarun getCustomerImage Api call");
+    print("$TAG getCustomerImage Api call");
     checkAndSaveFlightToken();
     try {
       if (imageName.isEmpty) {
@@ -354,8 +354,7 @@ class B2cUserAccountApi {
       if (response.statusCode == 200) {
         return response.bodyBytes;
       } else {
-        print("tarun Image fetch failed with status: ${response.statusCode}");
-        print("tarun ${response.body}");
+        print("$TAG ${response.body}");
         throw FetchDataException('Failed to fetch image: ${response.statusCode}');
       }
     } on SocketException {
@@ -365,14 +364,12 @@ class B2cUserAccountApi {
 
   /// Handle API response
   static Map<String, dynamic> _response(http.Response response) {
-    print("tarun ${response.statusCode}");
-    print("tarun ${response.body}");
     switch (response.statusCode) {
       case 200:
         final Map<String, dynamic> jsonData = jsonDecode(response.body);
         return jsonData;
       case 400:
-        print("tarun ${response.body.toString()}");
+        print("$TAG ${response.body.toString()}");
         showErrorToast(response.body.toString());
         throw BadRequestException(response.body.toString());
       case 500:
@@ -381,11 +378,11 @@ class B2cUserAccountApi {
       case 403:
       case 402:
         showErrorToast(response.body.toString());
-        print("tarun ${response.body.toString()}");
+        print("$TAG ${response.body.toString()}");
         throw UnauthorisedException(response.body.toString());
       default:
         showErrorToast(response.body.toString());
-        print("tarun ${response.body.toString()}");
+        print("$TAG ${response.body.toString()}");
         throw FetchDataException(
             'Error accured while communicating with server' +
                 'with status code' +

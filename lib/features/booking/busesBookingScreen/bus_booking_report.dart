@@ -78,10 +78,6 @@ class BusBookingReport extends StatefulWidget {
 
       return RxList<BookingData>.from(completedList);
     } else if (statusFilter == MyTripScreen.CONFIRMED) {
-      for (var book in allBookings) {
-        print("tarun1: ${book.departureDate}");
-      }
-
       return RxList<BookingData>.from(allBookings);
     } else {
       return allBookings;
@@ -173,13 +169,10 @@ class _BusBookingReportState extends State<BusBookingReport> {
 
         // Results count (reactive)
         Obx(() {
-          print(
-              "tarun1 controller.allBookings ${controller.allBookings.length}");
           List<BookingData> data = [];
           // data = filter(controller.allBookings, widget.statusFilter);
           data.addAll(BusBookingReport.filter(
               controller.allBookings, widget.statusFilter, true));
-          print("tarun1 data ${data.length}");
 
           //final int currentLength = controller.allBookings.length;
           final int currentLength = data.length;

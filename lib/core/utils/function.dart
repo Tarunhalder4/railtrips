@@ -109,7 +109,6 @@ Future<void> openUrl(String url1) async {
 }
 
 String dowShort(int weekday) {
-  print("tarun $weekday");
   const days = [
     'Mon',
     'Tue',

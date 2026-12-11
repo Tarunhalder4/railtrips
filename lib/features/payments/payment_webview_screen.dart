@@ -45,15 +45,12 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
         ..setNavigationDelegate(
           NavigationDelegate(
             onPageStarted: (String url) {
-              print("tarun page started: $url");
               if (mounted) {
                   _isLoading.value = true;
               }
             },
 
             onNavigationRequest: (NavigationRequest request) async {
-              print("tarun page on Navigation Request");
-
               final uri = Uri.parse(request.url);
 
               if (uri.scheme == 'upi') {
@@ -69,8 +66,6 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
             },
 
             onPageFinished: (String url) {
-              print("tarun page finished: $url");
-
               if(url == "https://go2trip.in/" || url == "https://agents.tripelco.com/"){
                 // Close the WebView screen when return URL is reached
                 if (mounted) {
@@ -87,7 +82,6 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
               _checkUrlForPaymentStatus(url);
             },
             onWebResourceError: (WebResourceError error) {
-              print("tarun webview error: ${error.description}");
               if (mounted) {
                   _isLoading.value = false;
                 Get.snackbar(
@@ -102,9 +96,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
           ),
         )
         ..loadRequest(Uri.parse(widget.paymentUrl));
-      print("tarun WebView initialized successfully");
     } catch (e) {
-      print("tarun WebView initialization error: $e");
       if (mounted) {
         Get.snackbar(
           'Error',

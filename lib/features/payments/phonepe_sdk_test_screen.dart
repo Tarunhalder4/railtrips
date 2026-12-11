@@ -92,11 +92,8 @@ class _PhonePeSdkTestScreenState extends State<PhonePeSdkTestScreen> {
         // clientVersion: clientVersion,
         // grantType: grantType,
       );
-      print("tarun accessTokenResponse $accessTokenResponse");
       final result = accessTokenResponse["result"] ?? "";
       final accessToken = result["access_token"] ?? "";
-
-      print("tarun accessToken $accessToken");
       if (accessToken.isEmpty) {
         setState(() {
           _status = "Access token empty.";
@@ -162,8 +159,6 @@ class _PhonePeSdkTestScreenState extends State<PhonePeSdkTestScreen> {
         payloadJson,
         appSchema,
       );
-
-      print("tarun response kab aa rha hai $response");
 
       final responce1 = {
            // "orderId": orderId,

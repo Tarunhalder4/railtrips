@@ -10,7 +10,6 @@ class HotelSearchResponse {
   });
 
   factory HotelSearchResponse.fromJson(Map<String, dynamic> json) {
-    print("tarun data aa rha hai 1 ");
     return HotelSearchResponse(
       status: json['Status'] != null ? Status.fromJson(json['Status']) : null,
       hotelResult: json['HotelResult'] != null

@@ -618,7 +618,6 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           throw Exception("Unsupported booking request type");
         }
       } else if (widget.bookingType == BookingType.bus) {
-        print("tarun dus hold tikect");
         // Bus booking
         final busRequest = widget.bookingRequest as BusBookingRequest;
 
@@ -744,7 +743,6 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           }
 
           if (bookingResponse.status.code == "200") {
-            print("tarun hotelbooking ${bookingResponse.booking.bookingStatus}");
             // Navigate to hotel payment success screen
             Navigator.of(context).pushReplacement(
               MaterialPageRoute(
@@ -806,9 +804,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           }
 
           if (bookingResponse.bookingId.isNotEmpty) {
-            //print("tarun hotelbooking ${bookingResponse.booking.bookingStatus}");
             // Navigate to hotel payment success screen
-
             Navigator.of(context).pushReplacement(
               MaterialPageRoute(
                 builder: (context) => PaymentSuccessScreenHotel(
@@ -1071,7 +1067,7 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
           },
         );
       } catch (e) {
-        print("tarun error showing dialog: $e");
+        print("$TAG error showing dialog: $e");
       }
     });
   }
@@ -1153,8 +1149,6 @@ class _MainPaymentScreenState extends State<MainPaymentScreen> {
             final keyName = pgItem.keyName.toLowerCase();
             if (keyName.contains('phonepe')) {
               Map<String, String> result = await Get.to(() => PhonePeSdkTestScreen(amount: widget.totalAmount.toString()));
-              print("tarun OrderId: ${result['orderId']}");
-              print("tarun Token: ${result['token']}");
 
               final agentId = SharedPref.agentId;
               final pgCode = pgItem.keyName;

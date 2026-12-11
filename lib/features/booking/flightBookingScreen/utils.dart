@@ -362,11 +362,9 @@ Widget _buildCancellationChargesDisplay(
     // Try different possible data structures
     if (chargesData.containsKey('data')) {
       data = chargesData['data'];
-      print("tarun Using 'data' key: $data");
     } else if (chargesData.containsKey('Response')) {
       var response = chargesData['Response'];
       data = response;
-      print("tarun Raw chargesData:  $data");
     }
 
     // Extract RefundAmount and CancellationCharge
@@ -388,8 +386,6 @@ Widget _buildCancellationChargesDisplay(
     // Show beautiful refund and cancellation charge display
     return _buildBeautifulChargesDisplay(refundAmount, cancellationCharge);
   } catch (e) {
-    print("tarun exception  $e");
-
     return Container(
       padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -647,8 +643,6 @@ class CancellationChargesButton extends StatelessWidget {
                           // Call the API to get cancellation charges
                           final chargesData = await controller
                               .getCancellationCharges(bookingData, requestType);
-
-                          print("tarun chargesData: $chargesData");
                           // Show the charges in a dialog
                           if (chargesData != null) {
                             onChargesLoaded(chargesData);
@@ -1041,8 +1035,6 @@ class CancellationChargesButtonNewBooking extends StatelessWidget {
                           final chargesData =
                               await controller.getCancellationCharges(
                                   bookingResponse, requestType);
-
-                          print("tarun chargesData: $chargesData");
                           // Show the charges in a dialog
                           if (chargesData != null) {
                             onChargesLoaded(chargesData);

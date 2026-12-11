@@ -193,15 +193,12 @@ class PhonePayApi {
   }
 
   static Map<String, dynamic> _response(http.Response response) {
-    print("tarun ${response.statusCode}");
-    print("tarun ${response.body}");
     switch (response.statusCode) {
       case 200:
       case 201:
         final Map<String, dynamic> jsonData = jsonDecode(response.body);
         return jsonData;
       case 400:
-        print("tarun ${response.body.toString()}");
         showErrorToast(response.body.toString());
         throw BadRequestException(response.body.toString());
       case 500:
@@ -210,11 +207,9 @@ class PhonePayApi {
       case 403:
       case 402:
         showErrorToast(response.body.toString());
-        print("tarun ${response.body.toString()}");
         throw UnauthorisedException(response.body.toString());
       default:
         showErrorToast(response.body.toString());
-        print("tarun ${response.body.toString()}");
         throw FetchDataException(
             'Error accured while communicating with server'
             'with status code'

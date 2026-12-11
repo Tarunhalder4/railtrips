@@ -80,7 +80,6 @@ List<ResultModel>? filter(List<ResultModel>? resultModels,
 
       //(airlineCode != "" && result.segments[0].airline.airlineName == airlineCode) ||
 
-      // print("tarun ${result.segments[0].airline.airlineName}");
       //Airline filter
       if (((nonStop) &&
           ((lateDepartures == true && (depHour >= 18 && depHour < 24)) ||
@@ -106,14 +105,11 @@ List<ResultModel>? filter(List<ResultModel>? resultModels,
       var depHour = int.parse(depHourString);
 
       //(airlineCode != "" && result.segments[0].airline.airlineName == airlineCode) ||
-
-      // print("tarun ${result.segments[0].airline.airlineName}");
       //Airline filter
       if ((lateDepartures == true && (depHour >= 18 && depHour < 24)) ||
           (afternoonDepartures == true && (depHour >= 12 && depHour < 18)) ||
           (morningDepartures == true && (depHour >= 6 && depHour < 12)) ||
           (earlyMorningDepartures == true && (depHour >= 0 && depHour < 6))) {
-        // print("tarun 5");
         return true;
       }
 
@@ -132,7 +128,6 @@ List<ResultModel>? filter(List<ResultModel>? resultModels,
   } else if (isRefundable != null) {
     return resultModels.where((result) {
       if (result.isRefundable == isRefundable) {
-        // print("tarun 5");
         return true;
       }
 
@@ -142,7 +137,6 @@ List<ResultModel>? filter(List<ResultModel>? resultModels,
     return resultModels.where((result) {
       bool nonStop = result.segments.length == 1;
       if (nonStop) {
-        // print("tarun 5");
         return true;
       }
 
@@ -173,7 +167,6 @@ SegmentModel getDestination(ResultModel resultModel) {
 //   for(var segment in resultModel.segments){
 //     totalDuration = totalDuration + segment.duration + segment.groundTime;
 //   }
-//   print("tarun ${totalDuration/60}");
 //   return totalDuration;
 // }
 

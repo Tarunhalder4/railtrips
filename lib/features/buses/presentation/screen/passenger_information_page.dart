@@ -48,9 +48,9 @@ class PassengerInformationPage extends StatefulWidget {
 
 class PassengerInformationPageState extends State<PassengerInformationPage> {
   final TextEditingController phoneController =
-      TextEditingController(text: '8700592711');
+      TextEditingController(text: '9098111122');
   final TextEditingController emailController =
-      TextEditingController(text: 'tarunhalder9@gmail.com');
+      TextEditingController(text: 'sumansarma@gmail.com');
   final RxString selectedState = 'Madhya Pradesh'.obs;
 
   // Controllers for each passenger

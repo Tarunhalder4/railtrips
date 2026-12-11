@@ -290,8 +290,6 @@ class FlightApi {
           .timeout(const Duration(seconds: 60));
 
       responseJson = _response(response);
-
-      print("tarun getBookingDetails response: $responseJson");
     } on SocketException {
       throw FetchDataException('No Internet Connection');
     }

@@ -98,10 +98,8 @@ class MultipleWaySearchPage extends StatelessWidget {
                               ),
                             );
                             Airport airport = value as Airport;
-                            print("tarun ${airport.airportCode}");
                             travelItems[index].fromAirport.value =
                                 airport.airportCode ?? "";
-                            print("tarun ${travelItems[index].fromAirport}");
                           },
                           child: Obx(() => FlightDetailRow(
                               icon: Icons.flight_takeoff,

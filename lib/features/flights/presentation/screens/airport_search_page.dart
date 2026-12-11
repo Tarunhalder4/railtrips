@@ -153,7 +153,6 @@ class _AirportSearchScreenState extends State<AirportSearchScreen> {
     airport.terminal = selected.terminal ?? '';
     airport.cityCode = selected.cityCode ?? '';
     airport.countryCode = selected.countryCode ?? '';
-    print("tarun ${airport.cityName}");
     Get.back(result: airport);
   }
 

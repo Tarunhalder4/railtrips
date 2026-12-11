@@ -57,7 +57,6 @@ abstract class BaseBookingReportController extends GetxController {
       // Call the API
       final data = await FlightApi.bookingReport(request);
       final bookingReports = BookingReportModel.fromJson(data).data;
-      print("tarun1 bookingReports ${bookingReports.length}");
 
       // Update total records
       totalRecords = bookingReports.length;

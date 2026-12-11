@@ -110,27 +110,19 @@ class ShowAdultChildInfantTravellerWidget extends StatelessWidget {
               Fluttertoast.showToast(msg: "Only add $travellerCount infant");
               return;
             }
-
-            print("tarun goOn}");
             var result = await Get.to(() => AddTravellerFlightScreen(
                   null,
                   travellerType: travellerType,
                   fareQuoteResults: fareQuoteResults,
                 ));
-            print("tarun calling4");
             if (result != null && result is Passenger) {
-              print("tarun ${result.isBlank}");
               if (travellerType == "adult") {
-                // print("tarun ${result.isBlank}");
-                print("tarun calling1");
                 adults.add(result);
                 adults.refresh();
               } else if (travellerType == "child") {
-                print("tarun calling2");
                 children.add(result);
                 children.refresh();
               } else if (travellerType == "infant") {
-                print("tarun calling3");
                 infants.add(result);
                 infants.refresh();
               }

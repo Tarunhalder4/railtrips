@@ -181,10 +181,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 try {
                                   await _uploadImageOnly();
                                 } catch (e, stackTrace) {
-                                  print("tarun Error in _uploadImageOnly(): $e");
+                                  print("$TAG Error in _uploadImageOnly(): $e");
                                 }
                               } else {
-                                print("tarun No image selected");
+                                print("$TAG No image selected");
                               }
                             },
                             child: ListTile(
@@ -523,10 +523,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               msg: uploadResponse["ErrorMsg"] ?? "Failed to upload image",
               backgroundColor: Colors.red,
             );
-            print("tarun Image upload failed: ${uploadResponse["ErrorMsg"]}");
           }
         } catch (e) {
-          print("Error uploading profile pic: $e");
           Fluttertoast.showToast(
             msg: "Failed to upload profile picture: ${e.toString()}",
             backgroundColor: Colors.red,

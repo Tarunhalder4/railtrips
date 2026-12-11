@@ -219,7 +219,6 @@ class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
       return;
     }
     try {
-      print("tarun payment success call ho rha hai");
       final isPhonePe =
           widget.pgCode!.toLowerCase().contains('phonepe');
       if (isPhonePe) {

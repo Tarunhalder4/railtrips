@@ -275,7 +275,7 @@ void showOtpDialog(BuildContext context, String type, String mobileOrEmail) {
 }
 
 class FileSaver {
-  static const platform = MethodChannel('com.tarun.flutter/save_pdf');
+  static const platform = MethodChannel('com.release.flutter/save_pdf');
 
   static Future<void> savePdfToDownloads(String fileName, Uint8List bytes) async {
     await platform.invokeMethod('savePdfToDownloads', {
