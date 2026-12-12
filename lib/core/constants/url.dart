@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 class Url {
   static final String companyUrl = "https://agents.tripelco.com";
 
@@ -133,7 +135,7 @@ class Url {
   /////// train token generate credentials end
 
 
-  static final bool featureDiable = true;
+  static final bool featureDiable = kDebugMode;
   static int user_account_token_expiry_duration = 20 * 60 * 1000; // 20 min.
 
 }
