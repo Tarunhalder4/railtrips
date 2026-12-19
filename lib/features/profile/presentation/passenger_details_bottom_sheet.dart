@@ -21,7 +21,9 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
   DateTime? _selectedDate;
 
   final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _ageController = TextEditingController();
+  final TextEditingController _mobileController = TextEditingController();
   final TextEditingController _passportController = TextEditingController();
   final TextEditingController _dobController = TextEditingController();
 
@@ -37,7 +39,9 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
 
     if (passenger != null) {
       _nameController.text = passenger.fullName ?? '';
+      _lastNameController.text = passenger.lastName;
       _ageController.text = passenger.age.toString() ?? '';
+      _mobileController.text = passenger.mobileNumber;
       _passportController.text = passenger.passportNumber ?? '';
       _dobController.text = passenger.dateOfBirth ?? '';
 
@@ -49,7 +53,9 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
   @override
   void dispose() {
     _nameController.dispose();
+    _lastNameController.dispose();
     _ageController.dispose();
+    _mobileController.dispose();
     _passportController.dispose();
     _dobController.dispose();
     super.dispose();
@@ -102,20 +108,38 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
                   ),
                   const SizedBox(height: 20),
 
-                  // --- Full Name ---
+                  // --- First Name ---
                   TextFormField(
                     controller: _nameController,
                     decoration: const InputDecoration(
-                      labelText: 'Full Name',
+                      labelText: 'First Name',
                       helperText: 'Name should be the same as on Government ID proof',
                       helperStyle: TextStyle(fontSize: 12, color: Colors.grey),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return "Please enter passenger name";
+                        return "Please enter passenger first name";
                       }
-                      if (value.trim().length < 3) {
-                        return "Name must be at least 3 characters";
+                      if (value.trim().length < 2) {
+                        return "First name must be at least 2 characters";
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 10),
+
+                  // --- Last Name ---
+                  TextFormField(
+                    controller: _lastNameController,
+                    decoration: const InputDecoration(
+                      labelText: 'Last Name',
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Please enter passenger last name";
+                      }
+                      if (value.trim().length < 2) {
+                        return "Last name must be at least 2 characters";
                       }
                       return null;
                     },
@@ -138,6 +162,27 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
 
                       if (age == null || age < 1 || age > 120) {
                         return "Please enter valid age";
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 10),
+
+                  // --- Mobile Number ---
+                  TextFormField(
+                    controller: _mobileController,
+                    keyboardType: TextInputType.phone,
+                    maxLength: 10,
+                    decoration: const InputDecoration(
+                      labelText: 'Mobile Number',
+                      counterText: '',
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Please enter mobile number";
+                      }
+                      if (!RegExp(r'^[0-9]{10}$').hasMatch(value.trim())) {
+                        return "Please enter valid 10-digit mobile number";
                       }
                       return null;
                     },
@@ -241,9 +286,31 @@ class _PassengerDetailsBottomSheetState extends State<PassengerDetailsBottomShee
                             if (_formKey.currentState!.validate()) {
 
                               if (passenger != null) {
-                                SharedPref.updatePassengerData(PassengerModel(id: passenger.id, nationality: _selectedNationality ?? "India", fullName: _nameController.text, age: _ageController.text, dateOfBirth: _dobController.text, gender: _selectedGender));
+                                SharedPref.updatePassengerData(
+                                  PassengerModel(
+                                    id: passenger.id,
+                                    nationality: _selectedNationality ?? "India",
+                                    fullName: _nameController.text.trim(),
+                                    lastName: _lastNameController.text.trim(),
+                                    age: _ageController.text,
+                                    mobileNumber: _mobileController.text.trim(),
+                                    dateOfBirth: _dobController.text,
+                                    gender: _selectedGender,
+                                  ),
+                                );
                               } else {
-                                SharedPref.savePassengerData(PassengerModel(id: DateTime.now().microsecond, nationality: _selectedNationality ?? "India", fullName: _nameController.text, age: _ageController.text, dateOfBirth: _dobController.text, gender: _selectedGender));
+                                SharedPref.savePassengerData(
+                                  PassengerModel(
+                                    id: DateTime.now().microsecond,
+                                    nationality: _selectedNationality ?? "India",
+                                    fullName: _nameController.text.trim(),
+                                    lastName: _lastNameController.text.trim(),
+                                    age: _ageController.text,
+                                    mobileNumber: _mobileController.text.trim(),
+                                    dateOfBirth: _dobController.text,
+                                    gender: _selectedGender,
+                                  ),
+                                );
                               }
                               // Add your save logic here
                               if (context.mounted) {

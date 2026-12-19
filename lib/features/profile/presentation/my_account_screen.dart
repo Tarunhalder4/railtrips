@@ -386,58 +386,334 @@ class MyAccountScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               if (showAddPassenger) ...[
-                GestureDetector(
-                  onTap: () async {
-                    if (context != null) {
-                      openPassengerBottomSheet(context: context);
-                    }
-                  },
-                  child: const Text(
-                    "+ Add Passenger",
-                    style: TextStyle(
-                      color: Colors.green,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
+                 const SizedBox(height: 14),
+                Divider(height: 1, color: Colors.grey.shade200),
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      if (context != null) {
+                        openPassengerBottomSheet(context: context);
+                      }
+                    },
+                    icon: Icon(
+                      Icons.person_add_alt_1_outlined,
+                      size: 18,
+                      color: iconColor,
+                    ),
+                    label: Text(
+                      "Add New Passenger",
+                      style: TextStyle(
+                        color: iconColor,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13.5,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: iconColor.withValues(alpha: 0.06),
+                      side: BorderSide(
+                        color: iconColor.withValues(alpha: 0.45),
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
                   ),
                 ),
+                const SizedBox(height: 12),
                 Obx(() {
-                  return ListView.builder(
+                  if (passengers.isEmpty) {
+                    return Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 20,
+                        horizontal: 16,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF8F9FB),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.grey.shade200),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(
+                            Icons.people_outline,
+                            size: 36,
+                            color: Colors.grey.shade400,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            "No saved passengers yet",
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.grey.shade700,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            "Save travellers for faster booking",
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey.shade500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+
+                  return ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: passengers.length,
-                    itemBuilder: (context, index) {
+                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    itemBuilder: (itemContext, index) {
                       final passenger = passengers[index];
-
-                      return Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              "${passenger.fullName} ${passenger.gender}, ${passenger.age}, ${passenger.nationality}",
-                            ),
-                          ),
-                          IconButton(
-                            onPressed: () {
-                              openPassengerBottomSheet(context: context, passenger: passenger);
-                            },
-                            icon: const Icon(Icons.edit, size: 18),
-                          ),
-                          IconButton(
-                            onPressed: () {
-                              // Delete passenger
-                              SharedPref.removePassenger(index);
-                              loadPassengers();
-                            },
-                            icon: const Icon(Icons.delete, size: 18),
-                          ),
-                        ],
+                      return _buildSavedPassengerCard(
+                        context: itemContext,
+                        passenger: passenger,
+                        index: index,
+                        accentColor: iconColor,
                       );
                     },
                   );
-                })
+                }),
               ]
             ],
           )),
+    );
+  }
+
+  Widget _buildSavedPassengerCard({
+    required BuildContext context,
+    required PassengerModel passenger,
+    required int index,
+    required Color accentColor,
+  }) {
+    final name = passenger.displayName;
+    final nameParts = name.split(RegExp(r'\s+')).where((e) => e.isNotEmpty).toList();
+    final initials = nameParts.isEmpty
+        ? '?'
+        : nameParts.length == 1
+            ? nameParts.first[0].toUpperCase()
+            : '${nameParts.first[0]}${nameParts.last[0]}'.toUpperCase();
+
+    final gender = (passenger.gender ?? '').trim();
+    final genderLower = gender.toLowerCase();
+    final IconData genderIcon = genderLower.contains('female')
+        ? Icons.female
+        : genderLower.contains('trans')
+            ? Icons.transgender
+            : Icons.male;
+
+    final mobile = passenger.mobileNumber.trim();
+    final nationality = passenger.nationality.trim();
+    final dob = passenger.dateOfBirth.trim();
+    final passport = passenger.passportNumber.trim();
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8F9FB),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Top row: Avatar + Name + Edit/Delete
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: accentColor.withValues(alpha: 0.12),
+                child: Text(
+                  initials,
+                  style: TextStyle(
+                    color: accentColor,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.5,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name.isNotEmpty ? name : "Unnamed Passenger",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    if (mobile.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.phone_outlined,
+                            size: 13,
+                            color: Colors.grey.shade600,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            mobile,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey.shade700,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: 4),
+              InkWell(
+                onTap: () {
+                  openPassengerBottomSheet(
+                    context: context,
+                    passenger: passenger,
+                  );
+                },
+                borderRadius: BorderRadius.circular(8),
+                child: Container(
+                  padding: const EdgeInsets.all(7),
+                  decoration: BoxDecoration(
+                    color: accentColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(
+                    Icons.edit_outlined,
+                    size: 17,
+                    color: accentColor,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              InkWell(
+                onTap: () async {
+                  final shouldDelete = await showDialog<bool>(
+                    context: context,
+                    builder: (dialogContext) => AlertDialog(
+                      title: const Text("Delete Passenger"),
+                      content: Text(
+                        "Remove ${name.isNotEmpty ? name : 'this passenger'} from saved list?",
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.of(dialogContext).pop(false),
+                          child: const Text("Cancel"),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.of(dialogContext).pop(true),
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.redAccent,
+                          ),
+                          child: const Text("Delete"),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (shouldDelete == true) {
+                    await SharedPref.removePassenger(index);
+                    await loadPassengers();
+                  }
+                },
+                borderRadius: BorderRadius.circular(8),
+                child: Container(
+                  padding: const EdgeInsets.all(7),
+                  decoration: BoxDecoration(
+                    color: Colors.redAccent.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(
+                    Icons.delete_outline,
+                    size: 17,
+                    color: Colors.redAccent,
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          // Info pills row
+          if (gender.isNotEmpty ||
+              passenger.age.trim().isNotEmpty ||
+              nationality.isNotEmpty ||
+              dob.isNotEmpty ||
+              passport.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                if (gender.isNotEmpty)
+                  _buildPassengerInfoChip(icon: genderIcon, label: gender),
+                if (passenger.age.trim().isNotEmpty)
+                  _buildPassengerInfoChip(
+                    icon: Icons.person_outline,
+                    label: "${passenger.age.trim()} yrs",
+                  ),
+                if (nationality.isNotEmpty)
+                  _buildPassengerInfoChip(
+                    icon: Icons.public,
+                    label: nationality,
+                  ),
+                if (dob.isNotEmpty)
+                  _buildPassengerInfoChip(
+                    icon: Icons.cake_outlined,
+                    label: dob,
+                  ),
+                if (passport.isNotEmpty)
+                  _buildPassengerInfoChip(
+                    icon: Icons.badge_outlined,
+                    label: passport,
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPassengerInfoChip({
+    required IconData icon,
+    required String label,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: Colors.grey.shade600),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11.5,
+              color: Colors.grey.shade800,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

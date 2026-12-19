@@ -11,6 +11,8 @@ import '../../data/models/boarding_dropping_point_model.dart';
  import 'package:makeyourtripapp/features/auth/email_phone_verify.dart';
  import '../../data/models/bus_booking_request.dart' as BookingRequest;
  import 'package:makeyourtripapp/core/storage/shared_pref.dart';
+ import 'package:makeyourtripapp/core/widgets/utils/saved_passenger_dialog.dart';
+ import 'package:makeyourtripapp/features/profile/data/passenger_model.dart';
  import 'package:makeyourtripapp/features/buses/presentation/screen/Seat/bus_seat_layout_response.dart' as SeatLayout;
 
 class PassengerInformationPage extends StatefulWidget {
@@ -334,18 +336,47 @@ class PassengerInformationPageState extends State<PassengerInformationPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CommonTextWidget.PoppinsBold(
-            text: 'Passenger ${index + 1}',
-            fontSize: 16,
-            color: black2E2,
-          ),
-
-          const SizedBox(height: 4),
-
-          CommonTextWidget.PoppinsRegular(
-            text: 'Seat ${passenger.seatNumber}, ${passenger.seatType}',
-            fontSize: 12,
-            color: grey717,
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CommonTextWidget.PoppinsBold(
+                      text: 'Passenger ${index + 1}',
+                      fontSize: 16,
+                      color: black2E2,
+                    ),
+                    const SizedBox(height: 4),
+                    CommonTextWidget.PoppinsRegular(
+                      text: 'Seat ${passenger.seatNumber}, ${passenger.seatType}',
+                      fontSize: 12,
+                      color: grey717,
+                    ),
+                  ],
+                ),
+              ),
+              SavedPassengerPickerButton(
+                accentColor: redCA0,
+                onSelected: (PassengerModel saved) {
+                  final nameParts = resolvePassengerName(saved);
+                  final genderLower = (saved.gender ?? '').trim().toLowerCase();
+                  passenger.firstNameController.text = nameParts.firstName;
+                  passenger.lastNameController.text = nameParts.lastName;
+                  if (saved.age.trim().isNotEmpty) {
+                    passenger.ageController.text = saved.age.trim();
+                  }
+                  if (index == 0 && saved.mobileNumber.trim().isNotEmpty) {
+                    phoneController.text = saved.mobileNumber.trim();
+                  }
+                  if (genderLower.contains('female')) {
+                    passenger.selectedGender.value = 'Female';
+                  } else if (genderLower.contains('male')) {
+                    passenger.selectedGender.value = 'Male';
+                  }
+                },
+              ),
+            ],
           ),
 
           const SizedBox(height: 16),

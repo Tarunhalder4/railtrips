@@ -10,6 +10,7 @@ import 'package:makeyourtripapp/features/payments/booking_type_enum.dart';
 import 'package:makeyourtripapp/features/auth/email_phone_verify.dart';
 import '../../../core/storage/shared_pref.dart';
 import '../../../core/widgets/utils/common_text_widget.dart';
+import '../../../core/widgets/utils/saved_passenger_dialog.dart';
 import '../../flights/presentation/controller/user_profile_data_controller.dart';
 import '../data/models/RequestModel/hotel_book_request.dart';
 import '../data/models/ResponseModel/pre_book.dart' as pre_book_response;
@@ -764,10 +765,39 @@ class _HotelPreBookPageState extends State<HotelPreBookPage> {
           // Passenger Header
           Row(
             children: [
-              CommonTextWidget.PoppinsBold(
-                text: '$passengerType $passengerNumber${isLeadPassenger ? ' (Lead Passenger)' : ''}',
-                fontSize: 18,
-                color: black2E2,
+              Expanded(
+                child: CommonTextWidget.PoppinsBold(
+                  text: '$passengerType $passengerNumber${isLeadPassenger ? ' (Lead Passenger)' : ''}',
+                  fontSize: 18,
+                  color: black2E2,
+                ),
+              ),
+              const SizedBox(width: 8),
+              SavedPassengerPickerButton(
+                accentColor: redCA0,
+                onSelected: (saved) {
+                  final nameParts = resolvePassengerName(saved);
+                  final isFemale =
+                      (saved.gender ?? '').trim().toLowerCase().contains('female');
+                  setState(() {
+                    passenger.titleController.text = passenger.paxType == 1
+                        ? (isFemale ? 'Mrs' : 'Mr')
+                        : (isFemale ? 'Miss' : 'Master');
+                    passenger.firstNameController.text = nameParts.firstName;
+                    passenger.lastNameController.text = nameParts.lastName;
+                    if (saved.age.trim().isNotEmpty) {
+                      passenger.ageController.text = saved.age.trim();
+                    }
+                    if (saved.passportNumber.trim().isNotEmpty) {
+                      passenger.passportNoController.text =
+                          saved.passportNumber.trim();
+                    }
+                    if (isLeadPassenger &&
+                        saved.mobileNumber.trim().isNotEmpty) {
+                      phoneController.text = saved.mobileNumber.trim();
+                    }
+                  });
+                },
               ),
             ],
           ),

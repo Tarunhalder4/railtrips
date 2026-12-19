@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:makeyourtripapp/core/widgets/utils/saved_passenger_dialog.dart';
+import 'package:makeyourtripapp/features/profile/data/passenger_model.dart';
 import 'package:makeyourtripapp/features/railways/presentation/add_passenger_Screen/passenger_controller.dart';
 
 class PassengerCard extends StatelessWidget {
@@ -61,6 +63,27 @@ class PassengerCard extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
+              ),
+
+              SavedPassengerPickerButton(
+                onSelected: (PassengerModel saved) {
+                  passenger.nameController.text = saved.displayName;
+                  if (saved.age.trim().isNotEmpty) {
+                    passenger.ageController.text = saved.age.trim();
+                  }
+                  if (index == 0 && saved.mobileNumber.trim().isNotEmpty) {
+                    controller.mobileController.text =
+                        saved.mobileNumber.trim();
+                  }
+                  final genderLower = (saved.gender ?? '').trim().toLowerCase();
+                  if (genderLower.contains('female')) {
+                    controller.updateGender(index, 'female');
+                  } else if (genderLower.contains('transgender')) {
+                    controller.updateGender(index, 'transgender');
+                  } else if (genderLower.contains('male')) {
+                    controller.updateGender(index, 'male');
+                  }
+                },
               ),
 
               // Remove

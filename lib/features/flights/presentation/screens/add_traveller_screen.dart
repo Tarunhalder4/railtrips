@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:makeyourtripapp/core/utils/function.dart';
 import '../../data/models/RequestModel/book_lcc_request.dart';
 import '../../../../core/widgets/utils/common_button_widget.dart';
+import '../../../../core/widgets/utils/saved_passenger_dialog.dart';
+import '../../../profile/data/passenger_model.dart';
 import '../../data/models/ResponseModel/fare_quote_response.dart' as FareQuote;
 import '../controller/required_information_controller.dart';
 import 'FlightDetail/helper_widget_function.dart';
@@ -57,6 +59,40 @@ class _AddTravellerScreenState extends State<AddTravellerFlightScreen> {
     }
   }
 
+  void _applySavedPassenger(PassengerModel saved) {
+    final nameParts = resolvePassengerName(saved);
+    final genderLower = (saved.gender ?? '').trim().toLowerCase();
+
+    setState(() {
+      _fastNameController.text = nameParts.firstName;
+      _lastNameController.text = nameParts.lastName;
+      selectedGender = genderLower.contains('female') ? '2' : '1';
+      _dateOfBirthController.text = saved.dateOfBirth;
+      if (saved.mobileNumber.trim().isNotEmpty) {
+        _mobileNumberController.text = saved.mobileNumber.trim();
+      }
+    });
+
+    _firstNameError.value = "";
+    _lastNameError.value = "";
+    if (saved.mobileNumber.trim().isNotEmpty) {
+      _mobileNumberError.value = "";
+    }
+
+    final parsedDob = parsePassengerDob(saved.dateOfBirth);
+    if (parsedDob != null) {
+      CommonButtonWidget.selectedDate.value = parsedDob;
+    }
+
+    if (saved.passportNumber.trim().isNotEmpty &&
+        Get.isRegistered<RequiredInformationController>()) {
+      final requiredController = Get.find<RequiredInformationController>();
+      requiredController.passportNumberController.text =
+          saved.passportNumber.trim();
+      requiredController.passportNumber.value = saved.passportNumber.trim();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool showRequiredFieldsForm = widget.fareQuoteResults != null && (widget.travellerType == "adult" || widget.user?.paxType == "1");
@@ -97,6 +133,14 @@ class _AddTravellerScreenState extends State<AddTravellerFlightScreen> {
                       ),
                     ],
                   ),
+                ),
+                SizedBox(height: 16),
+
+                SavedPassengerPickerButton(
+                  label: 'Select Saved Passenger',
+                  accentColor: Colors.blueAccent,
+                  expanded: true,
+                  onSelected: _applySavedPassenger,
                 ),
                 SizedBox(height: 16),
 
