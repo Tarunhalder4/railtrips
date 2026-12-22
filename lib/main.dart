@@ -33,7 +33,7 @@ Future<void> main() async {
       // DevicePreview(
       //   enabled: true,
       //   builder: (context) => MakeYourTripApp(),
-      // ),
+      // )
 
       MakeYourTripApp()));
 }

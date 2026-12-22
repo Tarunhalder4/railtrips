@@ -7,6 +7,7 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:share_plus/share_plus.dart';
 
 bool emailValidation(String email, RxString emailError) {
   if (email.isEmpty) {
@@ -108,7 +109,8 @@ Future<void> openUrl(String url1) async {
   }
 }
 
-String dowShort(int weekday) {
+String intChangeInWeekday(int weekday) {
+  print("tarun $weekday");
   const days = [
     'Mon',
     'Tue',
@@ -142,7 +144,7 @@ String monthShort(int month) {
 }
 
 String formatDate(DateTime d) {
-  return "${d.day} ${monthShort(d.month)} '${d.year % 100}, ${dowShort(d.weekday)}";
+  return "${d.day} ${monthShort(d.month)} '${d.year % 100}, ${intChangeInWeekday(d.weekday)}";
 }
 
 void showSToast(String massage) {
@@ -210,4 +212,18 @@ Future<void> launchPrivacyPolicy(String urls) async {
   )) {
     throw Exception('Could not launch Privacy Policy');
   }
+}
+
+Future<void> shareApp() async {
+  await SharePlus.instance.share(
+    ShareParams(
+      text: '''
+Check out this amazing app!
+
+Download now:
+https://play.google.com/store/apps/details?id=com.railtips.travelapp
+''',
+      subject: 'Download Our App',
+    ),
+  );
 }

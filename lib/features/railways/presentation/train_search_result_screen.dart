@@ -711,6 +711,7 @@ import 'package:makeyourtripapp/features/railways/presentation/show_train_route.
 // import 'package:makeyourtripapp/TrainScreens/show_payment_result.dart';
 // import 'package:makeyourtripapp/features/railways/show_train_route.dart';
 import 'package:makeyourtripapp/features/railways/presentation/train_filter_bottom_sheet.dart';
+import '../../../core/utils/function.dart';
 import '../../flights/presentation/screens/flight_search_screen2.dart';
 //import '../../../../Model/TrainModel/train_station.dart';
 import '../../../core/utils/utills.dart';
@@ -724,7 +725,8 @@ import 'demo_data.dart';
 class TrainSearchResultScreen extends StatefulWidget {
   Rx<TrainStation> from;
   Rx<TrainStation> to;
-  DateTime date;
+  Rx<DateTime> date;
+  RxInt showMonth = DateTime.now().month.obs;
 
   TrainSearchResultScreen({
     super.key,
@@ -747,8 +749,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
   final RxInt selectedIndex = 0.obs;
 
   Map<String, dynamic> filter = {};
-
-  // final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   // bool _showBottomBar = true;
   // double _lastOffset = 0;
@@ -762,6 +763,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
   void initState() {
     super.initState();
     searchTrain();
+    _scrollController.addListener(_onScroll);
   //  bottomBarSetUp();
   }
 
@@ -799,7 +801,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
     trainList.clear();
 
     try {
-      final TrainSearchResponse response = await TrainApi.searchTrain(widget.from.value.code, widget.to.value.code, "${widget.date.month.toString()}/${widget.date.day.toString()}/${widget.date.year.toString()}");
+      final TrainSearchResponse response = await TrainApi.searchTrain(widget.from.value.code, widget.to.value.code, "${widget.date.value.month.toString()}/${widget.date.value.day.toString()}/${widget.date.value.year.toString()}");
 
       searchResponse.value = response;
 
@@ -1089,7 +1091,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        "${widget.date.day.toString()}/${widget.date.month.toString()}/${widget.date.year.toString()}",
+                        "${widget.date.value.day.toString()}/${widget.date.value.month.toString()}/${widget.date.value.year.toString()}",
                         style: const TextStyle(fontSize: 12),
                       ),
                     ],
@@ -1283,14 +1285,15 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
       child: Row(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Transform.rotate(
               angle: 4.7124,
-              child: const Text("Oct"),
+              child: Obx(() => Text(monthShort(widget.showMonth.value))),
             ),
           ),
           Expanded(
             child: ListView.builder(
+              controller: _scrollController,
               scrollDirection: Axis.horizontal,
               itemCount: DemoData.dates.length,
               itemBuilder: (context, index) {
@@ -1310,11 +1313,34 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
     );
   }
 
-  Widget buildDateCard(String date, bool isSelected) {
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+
+    final index = (_scrollController.offset / 70).round();
+
+    if (index >= 0 && index < DemoData.dates.length) {
+      final date = DemoData.dates[index];
+     // final month = DateFormat('MMMM yyyy').format(date);
+
+      if (widget.showMonth.value != date.month) {
+        widget.showMonth.value = date.month;
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  Widget buildDateCard(DateTime date, bool isSelected) {
     return GestureDetector(
       onTap: () {
         selectedIndex.value = DemoData.dates.indexOf(date);
-
+        widget.date.value = date;
+        searchTrain();
         // Note:
         // Actual API date search ke liye selected date ko
         // YYYY-MM-DD mein convert karke API dobara call karein.
@@ -1334,7 +1360,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
         child: Column(
           children: [
             Text(
-              date,
+              "${intChangeInWeekday(date.weekday)}, ${date.day}",
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -1533,7 +1559,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
 
                 if (train.runningDays.isNotEmpty)
                   Text(
-                    'Runs: ${train.runningDays}',
+                    'Runs: ${getSelectedDays(train.runningDays)}',
                     style: TextStyle(
                       fontSize: 11,
                       color: Colors.grey.shade600,
@@ -1575,7 +1601,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
                           trainNumber: train.number,
                           from: train.fromCode,
                           to: train.toCode,
-                          date: "${widget.date.day.toString()}/${widget.date.month.toString()}/${widget.date.year.toString()}",
+                          date: "${widget.date.value.day.toString()}/${widget.date.value.month.toString()}/${widget.date.value.year.toString()}",
                         );
                       },
                     ),
@@ -1890,7 +1916,7 @@ class _TrainSearchResultScreenState extends State<TrainSearchResultScreen> {
             ),
             SizedBox(height: 40),
             GradientButton(
-              onPressed: () => {widget.to.value.code = selectedStationTo.value.code, widget.from.value.code = selectedStationFrom.value.code, widget.date = CommonButtonWidget.selectedDate.value, searchTrain(), isShowSearch.value = false},
+              onPressed: () => {widget.to.value.code = selectedStationTo.value.code, widget.from.value.code = selectedStationFrom.value.code, widget.date.value = CommonButtonWidget.selectedDate.value, searchTrain(), isShowSearch.value = false},
               text: "SEARCH",
             ),
             SizedBox(

@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 class Url {
   static final String companyUrl = "https://agents.tripelco.com";
 

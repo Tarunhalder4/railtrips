@@ -182,7 +182,7 @@ String formatDate(String inputDate) {
 }
 
 String formatDate1(DateTime d) {
-  return "${d.day} ${monthShort(d.month)} '${d.year % 100}, ${dowShort(d.weekday)}";
+  return "${d.day} ${monthShort(d.month)} '${d.year % 100}, ${intChangeInWeekday(d.weekday)}";
 }
 
 /////////////change this time  "9999-12-30T23:55:00" to  10-Jan-2025 11:25 AM
@@ -195,6 +195,15 @@ String formatDateTime(String dateTimeStr) {
   } catch (e) {
     return "Invalid date";
   }
+}
+
+const String days = "MTWTFSS";
+
+String getSelectedDays(String value) {
+return List.generate(
+value.length,
+(index) => value[index] == '1' ? days[index] : '',
+).where((e) => e.isNotEmpty).join();
 }
 
 /////////////format new date format "5/27/2025 12:16:05 PM" to "27-May-2025 12:16 PM"
