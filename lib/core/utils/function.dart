@@ -213,17 +213,3 @@ Future<void> launchPrivacyPolicy(String urls) async {
     throw Exception('Could not launch Privacy Policy');
   }
 }
-
-Future<void> shareApp() async {
-  await SharePlus.instance.share(
-    ShareParams(
-      text: '''
-Check out this amazing app!
-
-Download now:
-https://play.google.com/store/apps/details?id=com.railtips.travelapp
-''',
-      subject: 'Download Our App',
-    ),
-  );
-}
