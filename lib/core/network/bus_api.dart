@@ -10,7 +10,6 @@ import '../../features/buses/data/models/bus_booking_request.dart';
 import '../../features/buses/data/models/bus_city.dart';
 
 class BusApi {
-
   /// ---------------------- BUSES API CALL ----------------------
   static Future<List<BusCity>> getSuggestion(String query) async {
     checkAndSaveFlightToken();
@@ -18,7 +17,8 @@ class BusApi {
     try {
       final baseUri = Uri.parse(Url.bus_suggestion);
       final uri = baseUri.replace(path: "${baseUri.path}/$query");
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       final response = await http.get(uri, headers: {
         'Authorization': 'Bearer ${token.trim()}',
@@ -41,7 +41,8 @@ class BusApi {
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.bus_search);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       final body = {
         "agentId": SharedPref.agentId,
@@ -75,9 +76,15 @@ class BusApi {
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.bus_seat_layout);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
-      final body = {"agentId": SharedPref.agentId, "traceId": traceId, "resultIndex": resultIndex, "responseType": "3"};
+      final body = {
+        "agentId": SharedPref.agentId,
+        "traceId": traceId,
+        "resultIndex": resultIndex,
+        "responseType": "3"
+      };
 
       final response = await http
           .post(uri,
@@ -103,9 +110,15 @@ class BusApi {
     checkAndSaveFlightToken();
     try {
       final uri = Uri.parse(Url.bus_boarding_points);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
-      final body = {"agentId": SharedPref.agentId, "traceId": traceId, "resultIndex": resultIndex, "responseType": "3"};
+      final body = {
+        "agentId": SharedPref.agentId,
+        "traceId": traceId,
+        "resultIndex": resultIndex,
+        "responseType": "3"
+      };
 
       final response = await http
           .post(uri,
@@ -130,13 +143,16 @@ class BusApi {
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.bus_hold_seat);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       // Get customerId from SharedPref
       String customerId = "";
       Map<String, dynamic>? userData = await SharedPref.getUserData();
       if (userData != null) {
-        customerId = userData['customer_id']?.toString() ?? userData['customerId']?.toString() ?? "";
+        customerId = userData['customer_id']?.toString() ??
+            userData['customerId']?.toString() ??
+            "";
       }
 
       // Add customerId to request body
@@ -177,20 +193,24 @@ class BusApi {
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.bus_book_ticket);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       // Get customerId from SharedPref
       String customerId = "";
       Map<String, dynamic>? userData = await SharedPref.getUserData();
       if (userData != null) {
-        customerId = userData['customer_id']?.toString() ?? userData['customerId']?.toString() ?? "";
+        customerId = userData['customer_id']?.toString() ??
+            userData['customerId']?.toString() ??
+            "";
       }
 
       // Add customerId and paymentId to request body
       Map<String, dynamic> requestBody = busBookingRequest.toJson();
       requestBody['customerId'] = customerId;
       requestBody['customer_id'] = customerId;
-      requestBody['paymentId'] = paymentId ?? ""; // Use provided paymentId or blank
+      requestBody['paymentId'] =
+          paymentId ?? ""; // Use provided paymentId or blank
 
       final response = await http
           .post(uri,
@@ -208,7 +228,6 @@ class BusApi {
     return responseJson;
   }
 
-
   /// ---------------------- RESPONSE HANDLER ----------------------
   static List<BusCity> _responseGetSuggestion(http.Response response) {
     switch (response.statusCode) {
@@ -218,12 +237,16 @@ class BusApi {
       case 400:
         throw BadRequestException(response.body.toString());
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 404:
       case 500:
         throw UnauthorisedException(response.body.toString());
       default:
-        throw FetchDataException('Error while communicating with server: ${response.statusCode}');
+        throw FetchDataException(
+            'Error while communicating with server: ${response.statusCode}');
     }
   }
 
@@ -234,16 +257,21 @@ class BusApi {
       case 400:
         throw BadRequestException(response.body.toString());
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 404:
       case 500:
         throw UnauthorisedException(response.body.toString());
       default:
-        throw FetchDataException('Error while communicating with server: ${response.statusCode}');
+        throw FetchDataException(
+            'Error while communicating with server: ${response.statusCode}');
     }
   }
 
-  static GetBusRouteDetailResponse _responseBoardingPoints(http.Response response) {
+  static GetBusRouteDetailResponse _responseBoardingPoints(
+      http.Response response) {
     switch (response.statusCode) {
       case 200:
         Map<String, dynamic> jsonData = jsonDecode(response.body);
@@ -251,12 +279,16 @@ class BusApi {
       case 400:
         throw BadRequestException(response.body.toString());
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 404:
       case 500:
         throw UnauthorisedException(response.body.toString());
       default:
-        throw FetchDataException('Error while communicating with server: ${response.statusCode}');
+        throw FetchDataException(
+            'Error while communicating with server: ${response.statusCode}');
     }
   }
 }

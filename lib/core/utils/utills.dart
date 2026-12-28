@@ -11,6 +11,7 @@ import '../constants/url.dart';
 import '../../features/flights/presentation/screens/traveller_selection_page.dart';
 import 'function.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 Future<bool> isConnected() async {
   var connectivityResult = await Connectivity().checkConnectivity();
@@ -335,4 +336,43 @@ https://play.google.com/store/apps/details?id=com.tripelco.app
       subject: 'Download Our App',
     ),
   );
+}
+
+Future<void> openGoogleMaps(
+    double latitude,
+    double longitude,
+    ) async {
+
+  final Uri googleMapsUrl = Uri.parse(
+    "google.navigation:q=$latitude,$longitude&mode=d",
+  );
+
+  final Uri webUrl = Uri.parse(
+    "https://www.google.com/maps/dir/?api=1&destination=$latitude,$longitude&travelmode=driving",
+  );
+
+  if (await canLaunchUrl(googleMapsUrl)) {
+    await launchUrl(googleMapsUrl);
+  } else {
+    await launchUrl(
+      webUrl,
+      mode: LaunchMode.externalApplication,
+    );
+  }
+}
+
+
+List<double>? getCoordinates(String location) {
+  try {
+    final parts = location.split('|');
+
+    if (parts.length != 2) return null;
+
+    final latitude = double.parse(parts[0].trim());
+    final longitude = double.parse(parts[1].trim());
+
+    return [latitude, longitude];
+  } catch (e) {
+    return null;
+  }
 }

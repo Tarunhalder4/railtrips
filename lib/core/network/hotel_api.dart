@@ -17,7 +17,8 @@ import '../../features/hotels/data/models/ResponseModel/hotel_details_response.d
 import '../../features/hotels/data/models/ResponseModel/hotel_list_response.dart';
 import '../../features/hotels/data/models/ResponseModel/hotel_search_response.dart';
 import '../../features/hotels/data/models/ResponseModel/hotel_suggestion.dart';
-import '../../features/hotels/data/models/ResponseModel/pre_book.dart' as pre_book_response;
+import '../../features/hotels/data/models/ResponseModel/pre_book.dart'
+    as pre_book_response;
 import '../widgets/utils/comman_widget.dart';
 
 class HotelApi {
@@ -48,7 +49,8 @@ class HotelApi {
     try {
       final baseUri = Uri.parse(Url.hotel_suggestion);
       final uri = baseUri.replace(path: "${baseUri.path}/$cityQuery");
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       final response = await http.get(uri, headers: {
         'Authorization': 'Bearer ${token.trim()}',
@@ -68,7 +70,8 @@ class HotelApi {
     try {
       final baseUri = Uri.parse(Url.hotel_list);
       final uri = baseUri.replace(path: "${baseUri.path}/$cityId");
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       final response = await http.get(uri, headers: {
         'Authorization': 'Bearer ${token.trim()}',
@@ -87,15 +90,16 @@ class HotelApi {
     HotelSearchResponse responseModel;
     try {
       final uri = Uri.parse(Url.hotel_search);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       final response = await http
           .post(uri,
-          headers: {
-            'Authorization': 'Bearer ${token.trim()}',
-            'Content-Type': 'application/json',
-          },
-          body: jsonEncode(request.toJson()))
+              headers: {
+                'Authorization': 'Bearer ${token.trim()}',
+                'Content-Type': 'application/json',
+              },
+              body: jsonEncode(request.toJson()))
           .timeout(const Duration(seconds: 120));
 
       responseModel = _responseHotelSearch(response);
@@ -105,20 +109,22 @@ class HotelApi {
     return responseModel;
   }
 
-  static Future<HotelDetailResponse> getHotelDetailsByCodes(HotelDetailsByCodesRequest request) async {
+  static Future<HotelDetailResponse> getHotelDetailsByCodes(
+      HotelDetailsByCodesRequest request) async {
     checkAndSaveFlightToken();
     HotelDetailResponse responseModel;
     try {
       final uri = Uri.parse(Url.hotel_details);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       final response = await http
           .post(uri,
-          headers: {
-            'Authorization': 'Bearer ${token.trim()}',
-            'Content-Type': 'application/json',
-          },
-          body: jsonEncode(request.toJson()))
+              headers: {
+                'Authorization': 'Bearer ${token.trim()}',
+                'Content-Type': 'application/json',
+              },
+              body: jsonEncode(request.toJson()))
           .timeout(const Duration(seconds: 120));
       responseModel = _responseHotelDetailsByCodes(response);
     } on SocketException {
@@ -132,7 +138,8 @@ class HotelApi {
     pre_book_response.PreBook responseModel;
     try {
       final uri = Uri.parse(Url.hotel_pre_book);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       final response = await http
           .post(uri,
@@ -150,24 +157,29 @@ class HotelApi {
     return responseModel;
   }
 
-  static Future<HotelBookResponse> book(HotelBookRequest request, {String? paymentId}) async {
+  static Future<HotelBookResponse> book(HotelBookRequest request,
+      {String? paymentId}) async {
     checkAndSaveFlightToken();
     HotelBookResponse responseModel;
     try {
       final uri = Uri.parse(Url.hotel_book);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       // Get customerId from SharedPref
       String customerId = "";
       Map<String, dynamic>? userData = await SharedPref.getUserData();
       if (userData != null) {
-        customerId = userData['customer_id']?.toString() ?? userData['customerId']?.toString() ?? "";
+        customerId = userData['customer_id']?.toString() ??
+            userData['customerId']?.toString() ??
+            "";
       }
 
       // Add customerId and paymentId to request body
       Map<String, dynamic> requestBody = request.toJson();
       requestBody['customerId'] = customerId;
-      requestBody['paymentId'] = paymentId ?? ""; // Use provided paymentId or blank
+      requestBody['paymentId'] =
+          paymentId ?? ""; // Use provided paymentId or blank
 
       final response = await http
           .post(uri,
@@ -185,18 +197,22 @@ class HotelApi {
     return responseModel;
   }
 
-  static Future<Map<String, dynamic>> hotelBookingReport(BookingReportRequest bookingReportRequest) async {
+  static Future<Map<String, dynamic>> hotelBookingReport(
+      BookingReportRequest bookingReportRequest) async {
     checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       final uri = Uri.parse(Url.hotelBookingReport);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       // Get customerId from SharedPref
       String customerId = "";
       Map<String, dynamic>? userData = await SharedPref.getUserData();
       if (userData != null) {
-        customerId = userData['customer_id']?.toString() ?? userData['customerId']?.toString() ?? "";
+        customerId = userData['customer_id']?.toString() ??
+            userData['customerId']?.toString() ??
+            "";
       }
 
       // Add customerId to request body
@@ -219,19 +235,23 @@ class HotelApi {
     return responseJson;
   }
 
-  static Future<Map<String, dynamic>> getBookingDetails(HotelBookingDetailRequest hotelBookingDetailRequest) async {
+  static Future<Map<String, dynamic>> getBookingDetails(
+      HotelBookingDetailRequest hotelBookingDetailRequest) async {
     checkAndSaveFlightToken();
     Map<String, dynamic> responseJson;
     try {
       // Construct the URL with booking ID and ref number
       final uri = Uri.parse(Url.hotelBookingDetails);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       // Get customerId from SharedPref
       String customerId = "";
       Map<String, dynamic>? userData = await SharedPref.getUserData();
       if (userData != null) {
-        customerId = userData['customer_id']?.toString() ?? userData['customerId']?.toString() ?? "";
+        customerId = userData['customer_id']?.toString() ??
+            userData['customerId']?.toString() ??
+            "";
       }
 
       // Add customerId to request body
@@ -257,18 +277,22 @@ class HotelApi {
     return responseJson;
   }
 
-  static Future<HotelCancelBookingResponse> cancelBooking(HotelCancelBookingRequest request) async {
+  static Future<HotelCancelBookingResponse> cancelBooking(
+      HotelCancelBookingRequest request) async {
     checkAndSaveFlightToken();
     HotelCancelBookingResponse responseModel;
     try {
       final uri = Uri.parse(Url.hotelCancelBooking);
-      String token = await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
+      String token =
+          await SharedPref.getDataString(SharedPref.FLIGHT_TOKEN) ?? "";
 
       // Get customerId from SharedPref
       String customerId = "";
       Map<String, dynamic>? userData = await SharedPref.getUserData();
       if (userData != null) {
-        customerId = userData['customer_id']?.toString() ?? userData['customerId']?.toString() ?? "";
+        customerId = userData['customer_id']?.toString() ??
+            userData['customerId']?.toString() ??
+            "";
       }
 
       // Add customerId to request body
@@ -277,11 +301,11 @@ class HotelApi {
 
       final response = await http
           .post(uri,
-          headers: {
-            'Authorization': 'Bearer ${token.trim()}',
-            'Content-Type': 'application/json',
-          },
-          body: jsonEncode(requestBody))
+              headers: {
+                'Authorization': 'Bearer ${token.trim()}',
+                'Content-Type': 'application/json',
+              },
+              body: jsonEncode(requestBody))
           .timeout(const Duration(seconds: 120));
 
       responseModel = _responseHotelCancelBooking(response);
@@ -290,8 +314,6 @@ class HotelApi {
     }
     return responseModel;
   }
-
-
 
   /// ---------------------- RESPONSE HANDLERS ----------------------
   static List<Data> _responseCityList(http.Response response) {
@@ -303,12 +325,16 @@ class HotelApi {
       case 400:
         throw BadRequestException(response.body.toString());
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 404:
       case 500:
         throw UnauthorisedException(response.body.toString());
       default:
-        throw FetchDataException('Error while communicating with server: ${response.statusCode}');
+        throw FetchDataException(
+            'Error while communicating with server: ${response.statusCode}');
     }
   }
 
@@ -322,13 +348,19 @@ class HotelApi {
       case 500:
       case 404:
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 402:
         showErrorToast(response.body.toString());
         throw UnauthorisedException(response.body.toString());
       default:
         showErrorToast(response.body.toString());
-        throw FetchDataException('Error accured while communicating with server' + 'with status code' + response.statusCode.toString());
+        throw FetchDataException(
+            'Error accured while communicating with server' +
+                'with status code' +
+                response.statusCode.toString());
     }
   }
 
@@ -348,22 +380,31 @@ class HotelApi {
       case 500:
       case 404:
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 402:
         showErrorToast(response.body.toString());
         throw UnauthorisedException(response.body.toString());
       default:
         showErrorToast(response.body.toString());
-        throw FetchDataException('Error accured while communicating with server' + 'with status code' + response.statusCode.toString());
+        throw FetchDataException(
+            'Error accured while communicating with server' +
+                'with status code' +
+                response.statusCode.toString());
     }
   }
 
-  static HotelDetailResponse _responseHotelDetailsByCodes(http.Response response) {
+  static HotelDetailResponse _responseHotelDetailsByCodes(
+      http.Response response) {
     switch (response.statusCode) {
-      case 200:{
-        HotelDetailResponse hotelDetailResponse = HotelDetailResponse.fromJson(jsonDecode(response.body));
-        return hotelDetailResponse;
-      }
+      case 200:
+        {
+          HotelDetailResponse hotelDetailResponse =
+              HotelDetailResponse.fromJson(jsonDecode(response.body));
+          return hotelDetailResponse;
+        }
       case 400:
         showErrorToast(response.body.toString());
         throw BadRequestException(response.body.toString());
@@ -376,7 +417,10 @@ class HotelApi {
         throw UnauthorisedException(response.body.toString());
       default:
         showErrorToast(response.body.toString());
-        throw FetchDataException('Error accured while communicating with server' + 'with status code' + response.statusCode.toString());
+        throw FetchDataException(
+            'Error accured while communicating with server' +
+                'with status code' +
+                response.statusCode.toString());
     }
   }
 
@@ -387,12 +431,16 @@ class HotelApi {
       case 400:
         throw BadRequestException(response.body.toString());
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 404:
       case 500:
         throw UnauthorisedException(response.body.toString());
       default:
-        throw FetchDataException('Error while communicating with server: ${response.statusCode}');
+        throw FetchDataException(
+            'Error while communicating with server: ${response.statusCode}');
     }
   }
 
@@ -403,16 +451,21 @@ class HotelApi {
       case 400:
         throw BadRequestException(response.body.toString());
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 404:
       case 500:
         throw UnauthorisedException(response.body.toString());
       default:
-        throw FetchDataException('Error while communicating with server: ${response.statusCode}');
+        throw FetchDataException(
+            'Error while communicating with server: ${response.statusCode}');
     }
   }
 
-  static Map<String, dynamic> _responseHotelBookingReport(http.Response response) {
+  static Map<String, dynamic> _responseHotelBookingReport(
+      http.Response response) {
     switch (response.statusCode) {
       case 200:
         final Map<String, dynamic> jsonData = jsonDecode(response.body);
@@ -422,14 +475,21 @@ class HotelApi {
       case 500:
       case 404:
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
         throw UnauthorisedException(response.body.toString());
       default:
-        throw FetchDataException('Error accured while communicating with server' + 'with status code' + response.statusCode.toString());
+        throw FetchDataException(
+            'Error accured while communicating with server' +
+                'with status code' +
+                response.statusCode.toString());
     }
   }
 
-  static Map<String, dynamic> _getBookingDetailsResponse(http.Response response) {
+  static Map<String, dynamic> _getBookingDetailsResponse(
+      http.Response response) {
     switch (response.statusCode) {
       case 200:
         final Map<String, dynamic> jsonData = jsonDecode(response.body);
@@ -447,6 +507,9 @@ class HotelApi {
       case 500:
       case 404:
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 402:
         showErrorToast(response.body.toString());
@@ -457,11 +520,15 @@ class HotelApi {
         showErrorToast(response.body.toString());
         // Fluttertoast.showToast(
         //     msg: response.body.toString(), toastLength: Toast.LENGTH_SHORT);
-        throw FetchDataException('Error accured while communicating with server' + 'with status code' + response.statusCode.toString());
+        throw FetchDataException(
+            'Error accured while communicating with server' +
+                'with status code' +
+                response.statusCode.toString());
     }
   }
 
-  static HotelCancelBookingResponse _responseHotelCancelBooking(http.Response response) {
+  static HotelCancelBookingResponse _responseHotelCancelBooking(
+      http.Response response) {
     switch (response.statusCode) {
       case 200:
         return HotelCancelBookingResponse.fromJson(jsonDecode(response.body));
@@ -471,15 +538,19 @@ class HotelApi {
       case 500:
       case 404:
       case 401:
+        SharedPref.saveDataInt(SharedPref.FLIGHT_TOKEN_TIME, 0);
+        checkAndSaveFlightToken();
+        throw UnauthorisedException(response.body.toString());
       case 403:
       case 402:
         showErrorToast(response.body.toString());
         throw UnauthorisedException(response.body.toString());
       default:
         showErrorToast(response.body.toString());
-        throw FetchDataException('Error accured while communicating with server' + 'with status code' + response.statusCode.toString());
+        throw FetchDataException(
+            'Error accured while communicating with server' +
+                'with status code' +
+                response.statusCode.toString());
     }
   }
-
-
 }

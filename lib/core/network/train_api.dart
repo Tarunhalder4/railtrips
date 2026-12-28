@@ -33,7 +33,8 @@ class TrainApi {
       final response = await http
           .post(uri,
               headers: {
-                'Content-Type': 'application/json', // Set the content type to JSON
+                'Content-Type':
+                    'application/json', // Set the content type to JSON
               },
               body: jsonEncode(payload))
           .timeout(const Duration(seconds: 20));
@@ -63,11 +64,15 @@ class TrainApi {
       case 401:
         throw UnauthorisedException(response.body.toString());
       default:
-        throw FetchDataException('Error accured while communicating with server' + 'with status code' + response.statusCode.toString());
+        throw FetchDataException(
+            'Error accured while communicating with server' +
+                'with status code' +
+                response.statusCode.toString());
     }
   }
 
-  static Future<LoginOrSignupResponse> loginOrSignup(String email, String name) async {
+  static Future<LoginOrSignupResponse> loginOrSignup(
+      String email, String name) async {
     await checkAndSaveTrainToken();
 
     try {
@@ -132,7 +137,8 @@ class TrainApi {
       if (response.statusCode == 200) {
         final json = jsonDecode(response.body);
         var otpVerifyResponse = OtpVerifyResponse.fromJson(json);
-        SharedPref.saveDataInString(SharedPref.TRAIN_AUTH_TOKEN, otpVerifyResponse.token ?? "");
+        SharedPref.saveDataInString(
+            SharedPref.TRAIN_AUTH_TOKEN, otpVerifyResponse.token ?? "");
         return otpVerifyResponse;
       } else {
         final responseBody = jsonDecode(response.body);
@@ -168,7 +174,8 @@ class TrainApi {
         },
       );
 
-      final token = await SharedPref.getDataString(SharedPref.TRAIN_AUTH_TOKEN) ?? '';
+      final token =
+          await SharedPref.getDataString(SharedPref.TRAIN_AUTH_TOKEN) ?? '';
 
       final response = await http.get(
         uri,
@@ -216,7 +223,8 @@ class TrainApi {
         },
       );
 
-      final token = await SharedPref.getDataString(SharedPref.TRAIN_AUTH_TOKEN) ?? '';
+      final token =
+          await SharedPref.getDataString(SharedPref.TRAIN_AUTH_TOKEN) ?? '';
 
       final response = await http.get(
         uri,
@@ -263,7 +271,8 @@ class TrainApi {
         },
       );
 
-      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+      final token =
+          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
 
       final response = await http.get(
         uri,
@@ -317,7 +326,8 @@ class TrainApi {
         },
       );
 
-      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+      final token =
+          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
 
       final response = await http.get(
         uri,
@@ -372,7 +382,8 @@ class TrainApi {
         },
       );
 
-      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+      final token =
+          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
 
       final response = await http.get(
         uri,
@@ -414,7 +425,8 @@ class TrainApi {
     await checkAndSaveTrainToken();
 
     try {
-      final token = await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
+      final token =
+          await SharedPref.getDataString(SharedPref.TRAIN_TOKEN) ?? '';
 
       final uri = Uri.parse(
         Url.trainBook,

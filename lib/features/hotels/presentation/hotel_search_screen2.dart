@@ -217,202 +217,202 @@ class HotelSearchScreen extends GetView<HotelSearchController> {
   }
 }
 
-class _LocationField extends StatelessWidget {
-  final HotelSearchController controller;
+// class _LocationField extends StatelessWidget {
+//   final HotelSearchController controller;
+//
+//   const _LocationField({required this.controller});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Obx(() {
+//       return InkWell(
+//         onTap: () async {
+//           var result = await Get.to(() => const HotelSearchCityScreen());
+//           if (result != null && result is Data) {
+//             controller.updateCity(result);
+//             if(result.type == "hotel") {
+//               HotelSearchController.searchHotelCode = result.hotelCode ?? "";
+//             }else{
+//               HotelSearchController.searchHotelCode = "";
+//             }
+//           }
+//         },
+//         child: Container(
+//           padding: const EdgeInsets.all(12),
+//           decoration: BoxDecoration(
+//             borderRadius: BorderRadius.circular(12),
+//             border: Border.all(color: Colors.black12),
+//           ),
+//           child: Row(
+//             children: [
+//               const Icon(Icons.search),
+//               const SizedBox(width: 12),
+//               Expanded(
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     Text(
+//                       controller.city.value.isEmpty
+//                           ? 'City'
+//                           : controller.city.value,
+//                       style: TextStyle(
+//                         fontWeight: controller.city.value.isEmpty
+//                             ? FontWeight.normal
+//                             : FontWeight.w600,
+//                         fontSize: controller.city.value.isEmpty ? 14 : 16,
+//                         color: controller.city.value.isEmpty
+//                             ? Colors.grey
+//                             : Colors.black,
+//                       ),
+//                     ),
+//                     if (controller.city.value.isNotEmpty)
+//                       Text(
+//                         'India',
+//                         style: TextStyle(
+//                           fontSize: 12,
+//                           color: Colors.grey[600],
+//                         ),
+//                       ),
+//                   ],
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       );
+//     });
+//   }
+// }
 
-  const _LocationField({required this.controller});
+// class _DateRangeCard extends StatelessWidget {
+//   final HotelSearchController controller;
+//
+//   const _DateRangeCard({required this.controller});
+//
+//   Future<void> _pickDates(BuildContext context) async {
+//     final DateTime now = DateTime.now();
+//     final DateTimeRange? range = await showDateRangePicker(
+//       context: context,
+//       firstDate: DateTime(now.year, now.month, now.day),
+//       lastDate: DateTime(now.year + 2),
+//       initialDateRange: DateTimeRange(
+//         start: controller.checkIn.value,
+//         end: controller.checkOut.value,
+//       ),
+//     );
+//     if (range != null) {
+//       controller.updateDates(range.start, range.end);
+//     }
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Obx(() {
+//       final DateTime inDate = controller.checkIn.value;
+//       final DateTime outDate = controller.checkOut.value;
+//       return InkWell(
+//         onTap: () => _pickDates(context),
+//         child: Container(
+//           padding: const EdgeInsets.all(12),
+//           decoration: BoxDecoration(
+//             borderRadius: BorderRadius.circular(12),
+//             border: Border.all(color: Colors.black12),
+//           ),
+//           child: Row(
+//             children: [
+//               const Icon(Icons.calendar_today_outlined),
+//               const SizedBox(width: 12),
+//               Expanded(
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     Text(
+//                       _formatDate(inDate),
+//                       style: const TextStyle(fontWeight: FontWeight.w600),
+//                     ),
+//                     Text('${controller.nights} NIGHTS',
+//                         style: const TextStyle(color: Colors.black54)),
+//                   ],
+//                 ),
+//               ),
+//               const SizedBox(width: 12),
+//               Text(
+//                 _formatDate(outDate),
+//                 style: const TextStyle(fontWeight: FontWeight.w600),
+//               ),
+//             ],
+//           ),
+//         ),
+//       );
+//     });
+//   }
+//
+//   String _dowShort(int weekday) {
+//     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+//     return days[(weekday + 5) % 7];
+//   }
+//
+//   String _monthShort(int month) {
+//     const months = [
+//       'Jan',
+//       'Feb',
+//       'Mar',
+//       'Apr',
+//       'May',
+//       'Jun',
+//       'Jul',
+//       'Aug',
+//       'Sep',
+//       'Oct',
+//       'Nov',
+//       'Dec'
+//     ];
+//     return months[month - 1];
+//   }
+//
+//   String _formatDate(DateTime d) {
+//     return '${d.day} ${_monthShort(d.month)} \'${d.year % 100}, ${_dowShort(d.weekday)}';
+//   }
+// }
 
-  @override
-  Widget build(BuildContext context) {
-    return Obx(() {
-      return InkWell(
-        onTap: () async {
-          var result = await Get.to(() => const HotelSearchCityScreen());
-          if (result != null && result is Data) {
-            controller.updateCity(result);
-            if(result.type == "hotel") {
-              HotelSearchController.searchHotelCode = result.hotelCode ?? "";
-            }else{
-              HotelSearchController.searchHotelCode = "";
-            }
-          }
-        },
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.black12),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.search),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      controller.city.value.isEmpty
-                          ? 'City'
-                          : controller.city.value,
-                      style: TextStyle(
-                        fontWeight: controller.city.value.isEmpty
-                            ? FontWeight.normal
-                            : FontWeight.w600,
-                        fontSize: controller.city.value.isEmpty ? 14 : 16,
-                        color: controller.city.value.isEmpty
-                            ? Colors.grey
-                            : Colors.black,
-                      ),
-                    ),
-                    if (controller.city.value.isNotEmpty)
-                      Text(
-                        'India',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey[600],
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    });
-  }
-}
-
-class _DateRangeCard extends StatelessWidget {
-  final HotelSearchController controller;
-
-  const _DateRangeCard({required this.controller});
-
-  Future<void> _pickDates(BuildContext context) async {
-    final DateTime now = DateTime.now();
-    final DateTimeRange? range = await showDateRangePicker(
-      context: context,
-      firstDate: DateTime(now.year, now.month, now.day),
-      lastDate: DateTime(now.year + 2),
-      initialDateRange: DateTimeRange(
-        start: controller.checkIn.value,
-        end: controller.checkOut.value,
-      ),
-    );
-    if (range != null) {
-      controller.updateDates(range.start, range.end);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Obx(() {
-      final DateTime inDate = controller.checkIn.value;
-      final DateTime outDate = controller.checkOut.value;
-      return InkWell(
-        onTap: () => _pickDates(context),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.black12),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.calendar_today_outlined),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _formatDate(inDate),
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    Text('${controller.nights} NIGHTS',
-                        style: const TextStyle(color: Colors.black54)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                _formatDate(outDate),
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-            ],
-          ),
-        ),
-      );
-    });
-  }
-
-  String _dowShort(int weekday) {
-    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    return days[(weekday + 5) % 7];
-  }
-
-  String _monthShort(int month) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec'
-    ];
-    return months[month - 1];
-  }
-
-  String _formatDate(DateTime d) {
-    return '${d.day} ${_monthShort(d.month)} \'${d.year % 100}, ${_dowShort(d.weekday)}';
-  }
-}
-
-class _GuestCard extends StatelessWidget {
-  final HotelSearchController controller;
-
-  const _GuestCard({required this.controller});
-
-  @override
-  Widget build(BuildContext context) {
-    return Obx(() {
-      return InkWell(
-        onTap: () async {
-          await showModalBottomSheet(
-            context: context,
-            builder: (_) => _GuestPicker(controller: controller),
-          );
-        },
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.black12),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.person_outline),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  '${controller.rooms.value} Room, ${controller.adults.value} Adults & ${controller.children.value} Children',
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    });
-  }
-}
+// class _GuestCard extends StatelessWidget {
+//   final HotelSearchController controller;
+//
+//   const _GuestCard({required this.controller});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Obx(() {
+//       return InkWell(
+//         onTap: () async {
+//           await showModalBottomSheet(
+//             context: context,
+//             builder: (_) => _GuestPicker(controller: controller),
+//           );
+//         },
+//         child: Container(
+//           padding: const EdgeInsets.all(12),
+//           decoration: BoxDecoration(
+//             borderRadius: BorderRadius.circular(12),
+//             border: Border.all(color: Colors.black12),
+//           ),
+//           child: Row(
+//             children: [
+//               const Icon(Icons.person_outline),
+//               const SizedBox(width: 12),
+//               Expanded(
+//                 child: Text(
+//                   '${controller.rooms.value} Room, ${controller.adults.value} Adults & ${controller.children.value} Children',
+//                   style: const TextStyle(fontWeight: FontWeight.w600),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       );
+//     });
+//   }
+// }
 
 class _GuestPicker extends StatelessWidget {
   final HotelSearchController controller;

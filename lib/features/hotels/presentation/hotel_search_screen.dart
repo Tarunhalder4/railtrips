@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+//import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../data/models/ResponseModel/hotel_suggestion.dart';
-import 'hotel_search_city_screen.dart';
-import '../../../core/utils/function.dart';
+// import 'hotel_search_city_screen.dart';
+// import '../../../core/utils/function.dart';
 
 class HotelSearchController extends GetxController {
   final RxString city = 'Delhi NRC'.obs;
@@ -115,235 +115,235 @@ class HotelSearchController extends GetxController {
 //   }
 // }
 
-class _LocationField extends StatelessWidget {
-  final HotelSearchController controller;
+// class _LocationField extends StatelessWidget {
+//   final HotelSearchController controller;
+//
+//   const _LocationField({required this.controller});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Obx(() {
+//       return InkWell(
+//         onTap: () async {
+//           var result = await Get.to(() => const HotelSearchCityScreen());
+//           if (result != null && result is Data) {
+//             controller.updateCity(result);
+//             if (result.type == "hotel") {
+//               HotelSearchController.searchHotelCode = result.hotelCode ?? "";
+//             } else {
+//               HotelSearchController.searchHotelCode = "";
+//             }
+//           }
+//         },
+//         child: Container(
+//           padding: const EdgeInsets.all(12),
+//           decoration: BoxDecoration(
+//             borderRadius: BorderRadius.circular(12),
+//             border: Border.all(color: Colors.black12),
+//           ),
+//           child: Row(
+//             children: [
+//               const Icon(Icons.search),
+//               const SizedBox(width: 12),
+//               Expanded(
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     Text(
+//                       controller.city.value.isEmpty ? 'City' : controller.city.value,
+//                       style: TextStyle(
+//                         fontWeight: controller.city.value.isEmpty ? FontWeight.normal : FontWeight.w600,
+//                         fontSize: controller.city.value.isEmpty ? 14 : 16,
+//                         color: controller.city.value.isEmpty ? Colors.grey : Colors.black,
+//                       ),
+//                     ),
+//                     if (controller.city.value.isNotEmpty)
+//                       Text(
+//                         'India',
+//                         style: TextStyle(
+//                           fontSize: 12,
+//                           color: Colors.grey[600],
+//                         ),
+//                       ),
+//                   ],
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       );
+//     });
+//   }
+// }
 
-  const _LocationField({required this.controller});
+// class _DateRangeCard extends StatelessWidget {
+//   final HotelSearchController controller;
+//
+//   const _DateRangeCard({required this.controller});
+//
+//   Future<void> _pickDates(BuildContext context) async {
+//     final DateTime now = DateTime.now();
+//     final DateTimeRange? range = await showDateRangePicker(
+//       context: context,
+//       firstDate: DateTime(now.year, now.month, now.day),
+//       lastDate: DateTime(now.year + 2),
+//       initialDateRange: DateTimeRange(
+//         start: controller.checkIn.value,
+//         end: controller.checkOut.value,
+//       ),
+//     );
+//     if (range != null) {
+//       controller.updateDates(range.start, range.end);
+//     }
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return InkWell(
+//       onTap: () => _pickDates(context),
+//       child: Container(
+//           padding: const EdgeInsets.all(12),
+//           decoration: BoxDecoration(
+//             borderRadius: BorderRadius.circular(12),
+//             border: Border.all(color: Colors.black12),
+//           ),
+//           child: Obx(
+//             () => Row(
+//               children: [
+//                 const Icon(Icons.calendar_today_outlined),
+//                 const SizedBox(width: 12),
+//                 Expanded(
+//                   child: Column(
+//                     crossAxisAlignment: CrossAxisAlignment.start,
+//                     children: [
+//                       Text(
+//                         formatDate(controller.checkIn.value),
+//                         style: const TextStyle(fontWeight: FontWeight.w600),
+//                       ),
+//                       Text('${controller.nights} NIGHTS', style: const TextStyle(color: Colors.black54)),
+//                     ],
+//                   ),
+//                 ),
+//                 const SizedBox(width: 12),
+//                 Text(
+//                   formatDate(controller.checkOut.value),
+//                   style: const TextStyle(fontWeight: FontWeight.w600),
+//                 ),
+//               ],
+//             ),
+//           )),
+//     );
+//   }
+// }
+//
+// class _GuestCard extends StatelessWidget {
+//   final HotelSearchController controller;
+//
+//   const _GuestCard({required this.controller});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Obx(() {
+//       return InkWell(
+//         onTap: () async {
+//           await showModalBottomSheet(
+//             context: context,
+//             builder: (_) => _GuestPicker(controller: controller),
+//           );
+//         },
+//         child: Container(
+//           padding: const EdgeInsets.all(12),
+//           decoration: BoxDecoration(
+//             borderRadius: BorderRadius.circular(12),
+//             border: Border.all(color: Colors.black12),
+//           ),
+//           child: Row(
+//             children: [
+//               const Icon(Icons.person_outline),
+//               const SizedBox(width: 12),
+//               Expanded(
+//                 child: Text(
+//                   '${controller.rooms.value} Room, ${controller.adults.value} Adults & ${controller.children.value} Children',
+//                   style: const TextStyle(fontWeight: FontWeight.w600),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       );
+//     });
+//   }
+// }
+//
+// class _GuestPicker extends StatelessWidget {
+//   final HotelSearchController controller;
+//
+//   const _GuestPicker({required this.controller});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return SafeArea(
+//       child: Padding(
+//         padding: const EdgeInsets.all(16),
+//         child: Column(
+//           mainAxisSize: MainAxisSize.min,
+//           children: [
+//             _StepperRow(
+//               title: 'Rooms',
+//               value: controller.rooms,
+//               minValue: 1,
+//             ),
+//             const SizedBox(height: 8),
+//             _StepperRow(
+//               title: 'Adults',
+//               value: controller.adults,
+//               minValue: 1,
+//             ),
+//             const SizedBox(height: 8),
+//             _StepperRow(
+//               title: 'Children',
+//               value: controller.children,
+//               minValue: 0,
+//             ),
+//             const SizedBox(height: 16),
+//             SizedBox(
+//               width: double.infinity,
+//               child: ElevatedButton(
+//                 onPressed: () => Get.back(),
+//                 child: const Text('Done'),
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
 
-  @override
-  Widget build(BuildContext context) {
-    return Obx(() {
-      return InkWell(
-        onTap: () async {
-          var result = await Get.to(() => const HotelSearchCityScreen());
-          if (result != null && result is Data) {
-            controller.updateCity(result);
-            if (result.type == "hotel") {
-              HotelSearchController.searchHotelCode = result.hotelCode ?? "";
-            } else {
-              HotelSearchController.searchHotelCode = "";
-            }
-          }
-        },
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.black12),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.search),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      controller.city.value.isEmpty ? 'City' : controller.city.value,
-                      style: TextStyle(
-                        fontWeight: controller.city.value.isEmpty ? FontWeight.normal : FontWeight.w600,
-                        fontSize: controller.city.value.isEmpty ? 14 : 16,
-                        color: controller.city.value.isEmpty ? Colors.grey : Colors.black,
-                      ),
-                    ),
-                    if (controller.city.value.isNotEmpty)
-                      Text(
-                        'India',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey[600],
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    });
-  }
-}
-
-class _DateRangeCard extends StatelessWidget {
-  final HotelSearchController controller;
-
-  const _DateRangeCard({required this.controller});
-
-  Future<void> _pickDates(BuildContext context) async {
-    final DateTime now = DateTime.now();
-    final DateTimeRange? range = await showDateRangePicker(
-      context: context,
-      firstDate: DateTime(now.year, now.month, now.day),
-      lastDate: DateTime(now.year + 2),
-      initialDateRange: DateTimeRange(
-        start: controller.checkIn.value,
-        end: controller.checkOut.value,
-      ),
-    );
-    if (range != null) {
-      controller.updateDates(range.start, range.end);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => _pickDates(context),
-      child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.black12),
-          ),
-          child: Obx(
-            () => Row(
-              children: [
-                const Icon(Icons.calendar_today_outlined),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        formatDate(controller.checkIn.value),
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      Text('${controller.nights} NIGHTS', style: const TextStyle(color: Colors.black54)),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  formatDate(controller.checkOut.value),
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-              ],
-            ),
-          )),
-    );
-  }
-}
-
-class _GuestCard extends StatelessWidget {
-  final HotelSearchController controller;
-
-  const _GuestCard({required this.controller});
-
-  @override
-  Widget build(BuildContext context) {
-    return Obx(() {
-      return InkWell(
-        onTap: () async {
-          await showModalBottomSheet(
-            context: context,
-            builder: (_) => _GuestPicker(controller: controller),
-          );
-        },
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.black12),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.person_outline),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  '${controller.rooms.value} Room, ${controller.adults.value} Adults & ${controller.children.value} Children',
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    });
-  }
-}
-
-class _GuestPicker extends StatelessWidget {
-  final HotelSearchController controller;
-
-  const _GuestPicker({required this.controller});
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _StepperRow(
-              title: 'Rooms',
-              value: controller.rooms,
-              minValue: 1,
-            ),
-            const SizedBox(height: 8),
-            _StepperRow(
-              title: 'Adults',
-              value: controller.adults,
-              minValue: 1,
-            ),
-            const SizedBox(height: 8),
-            _StepperRow(
-              title: 'Children',
-              value: controller.children,
-              minValue: 0,
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () => Get.back(),
-                child: const Text('Done'),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _StepperRow extends StatelessWidget {
-  final String title;
-  final RxInt value;
-  final int minValue;
-
-  const _StepperRow({required this.title, required this.value, required this.minValue});
-
-  @override
-  Widget build(BuildContext context) {
-    return Obx(() {
-      return Row(
-        children: [
-          Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.w600))),
-          IconButton(
-            onPressed: value.value > minValue ? () => value.value-- : null,
-            icon: const Icon(Icons.remove_circle_outline),
-          ),
-          Text('${value.value}'),
-          IconButton(
-            onPressed: () => value.value++,
-            icon: const Icon(Icons.add_circle_outline),
-          ),
-        ],
-      );
-    });
-  }
-}
+// class _StepperRow extends StatelessWidget {
+//   final String title;
+//   final RxInt value;
+//   final int minValue;
+//
+//   const _StepperRow({required this.title, required this.value, required this.minValue});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Obx(() {
+//       return Row(
+//         children: [
+//           Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.w600))),
+//           IconButton(
+//             onPressed: value.value > minValue ? () => value.value-- : null,
+//             icon: const Icon(Icons.remove_circle_outline),
+//           ),
+//           Text('${value.value}'),
+//           IconButton(
+//             onPressed: () => value.value++,
+//             icon: const Icon(Icons.add_circle_outline),
+//           ),
+//         ],
+//       );
+//     });
+//   }
+// }

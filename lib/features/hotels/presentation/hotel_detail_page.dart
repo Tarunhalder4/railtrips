@@ -301,10 +301,31 @@ class HotelDetailPage extends StatelessWidget {
                                 hotel.pinCode!.isNotEmpty)
                               _buildInfoItem(
                                   Icons.pin, 'Pin Code', hotel.pinCode!),
-                            if (hotel.latitude != null &&
-                                hotel.longitude != null)
-                              _buildInfoItem(Icons.map, 'Coordinates',
-                                  '${hotel.latitude!.toStringAsFixed(4)}, ${hotel.longitude!.toStringAsFixed(4)}'),
+
+                            // Location
+                            InkWell(
+                              onTap: () {
+                                if (hotel.map != null && hotel.map!.isNotEmpty) {
+                                  final coordinates = getCoordinates(hotel.map!);
+
+                                  if (coordinates != null) {
+                                    final double latitude = coordinates[0];
+                                    final double longitude = coordinates[1];
+
+                                    print("tarun callme $latitude");
+                                    print("tarun callme $longitude");
+
+                                    openGoogleMaps(latitude, longitude);
+                                  }
+                                }
+                              },
+                              child: _buildInfoItem(
+                                Icons.map,
+                                'Find the Best root',
+                                  'In Google Map'
+                              )
+                            )
+
                           ],
                         ),
                       ),
