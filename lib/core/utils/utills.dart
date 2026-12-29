@@ -7,11 +7,14 @@ import 'package:intl/intl.dart';
 import 'package:makeyourtripapp/core/network/train_api.dart';
 import 'package:makeyourtripapp/core/network/user_account_api.dart';
 import 'package:makeyourtripapp/core/storage/shared_pref.dart';
+import '../../features/hotels/data/combined_hotel_data.dart';
+import '../../features/hotels/data/models/ResponseModel/hotel_details_response.dart';
 import '../constants/url.dart';
 import '../../features/flights/presentation/screens/traveller_selection_page.dart';
 import 'function.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:geolocator/geolocator.dart';
 
 Future<bool> isConnected() async {
   var connectivityResult = await Connectivity().checkConnectivity();
@@ -39,46 +42,53 @@ Future<Map<String, dynamic>> readJsonPnrDetailsFromAssets() async {
 }
 
 Future<Map<String, dynamic>> readJsonQuoteFromAssets() async {
-  String jsonString = await rootBundle.loadString('assets/json/fare_quote_response1.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/fare_quote_response1.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonSsrFromAssets() async {
-  String jsonString = await rootBundle.loadString('assets/json/ssr_response.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/ssr_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonHotelBookingDetailFromAssets() async {
-  String jsonString = await rootBundle.loadString('assets/json/hotel_booking_details.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/hotel_booking_details.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readSeatLayoutUpperLowerJsonFromAssets() async {
-  String jsonString = await rootBundle.loadString('assets/json/bus_seat_layout1.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/bus_seat_layout1.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 //// mumbai hotel list response
 Future<Map<String, dynamic>> readJsonFromNewHotelList() async {
-  String jsonString = await rootBundle.loadString('assets/json/new_hotel_list_response.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/new_hotel_list_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 ///// mumbai search response
 Future<Map<String, dynamic>> readJsonFromNewHotelSearch() async {
-  String jsonString = await rootBundle.loadString('assets/json/new_hotel_search_response.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/new_hotel_search_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 ///// mumbai detail search response
 Future<Map<String, dynamic>> readJsonFromNewHotelDetail() async {
-  String jsonString = await rootBundle.loadString('assets/json/new_hotel_detail_response.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/new_hotel_detail_response.json');
   Map<String, dynamic> jsonData = jsonDecode(jsonString);
   return jsonData;
 }
@@ -90,19 +100,22 @@ Future<Map<String, dynamic>> readJsonFromAssetsSeats() async {
 }
 
 Future<Map<String, dynamic>> readJsonFromAssetsBookingReport() async {
-  String jsonString = await rootBundle.loadString('assets/json/booking_report.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/booking_report.json');
   dynamic jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonFromAssetsBookingDetail() async {
-  String jsonString = await rootBundle.loadString('assets/json/booking_detail.json');
+  String jsonString =
+      await rootBundle.loadString('assets/json/booking_detail.json');
   dynamic jsonData = jsonDecode(jsonString);
   return jsonData;
 }
 
 Future<Map<String, dynamic>> readJsonFromAssetsCancellationCharges() async {
-  String jsonString = await rootBundle.loadString('assets/json/CancellationReissueCharges.json');
+  String jsonString = await rootBundle
+      .loadString('assets/json/CancellationReissueCharges.json');
   dynamic jsonData = jsonDecode(jsonString);
   return jsonData;
 }
@@ -146,7 +159,77 @@ String formatDuration(int minutes) {
 }
 
 List<String> getList() {
-  List<String> files = ["6E.gif", "9H.gif", "9W.gif", "aa.png", "AA1.gif", "AA2.png", "AF.gif", "AI.gif", "AK.gif", "AY.jpg", "AZ.gif", "B3.jpg", "BA.gif", "CO.gif", "CX.gif", "CZ.jpg", "D7.gif", "DL.gif", "DN.gif", "EK.gif", "ET.gif", "EY.gif", "FD.gif", "FR.jpg", "FZ.gif", "G8.gif", "G9.gif", "GF.gif", "I5.png", "I7.gif", "IC.gif", "IT.gif", "IX.JPG", "JL.png", "KL.gif", "KU.gif", "LB.gif", "LB.jpg", "LH.gif", "LX.gif", "MH.gif", "multi.gif", "NH.png", "nologo.gif", "Nologo.jpg", "OS.gif", "PG.jpg", "PR.png", "QF.gif", "QP.png", "QZ.gif", "RA.gif", "S2.gif", "s2.jpg", "SG.gif", "SN.jpg", "SQ.gif", "SU.gif", "SV.gif", "TG.gif", "TK.gif", "U2.jpg", "UA.gif", "UK.png", "UL.gif", "VS.gif", "wordspan.gif", "Z5.png", "ZS.jpg"];
+  List<String> files = [
+    "6E.gif",
+    "9H.gif",
+    "9W.gif",
+    "aa.png",
+    "AA1.gif",
+    "AA2.png",
+    "AF.gif",
+    "AI.gif",
+    "AK.gif",
+    "AY.jpg",
+    "AZ.gif",
+    "B3.jpg",
+    "BA.gif",
+    "CO.gif",
+    "CX.gif",
+    "CZ.jpg",
+    "D7.gif",
+    "DL.gif",
+    "DN.gif",
+    "EK.gif",
+    "ET.gif",
+    "EY.gif",
+    "FD.gif",
+    "FR.jpg",
+    "FZ.gif",
+    "G8.gif",
+    "G9.gif",
+    "GF.gif",
+    "I5.png",
+    "I7.gif",
+    "IC.gif",
+    "IT.gif",
+    "IX.JPG",
+    "JL.png",
+    "KL.gif",
+    "KU.gif",
+    "LB.gif",
+    "LB.jpg",
+    "LH.gif",
+    "LX.gif",
+    "MH.gif",
+    "multi.gif",
+    "NH.png",
+    "nologo.gif",
+    "Nologo.jpg",
+    "OS.gif",
+    "PG.jpg",
+    "PR.png",
+    "QF.gif",
+    "QP.png",
+    "QZ.gif",
+    "RA.gif",
+    "S2.gif",
+    "s2.jpg",
+    "SG.gif",
+    "SN.jpg",
+    "SQ.gif",
+    "SU.gif",
+    "SV.gif",
+    "TG.gif",
+    "TK.gif",
+    "U2.jpg",
+    "UA.gif",
+    "UK.png",
+    "UL.gif",
+    "VS.gif",
+    "wordspan.gif",
+    "Z5.png",
+    "ZS.jpg"
+  ];
 
   return files;
 }
@@ -201,10 +284,10 @@ String formatDateTime(String dateTimeStr) {
 const String days = "MTWTFSS";
 
 String getSelectedDays(String value) {
-return List.generate(
-value.length,
-(index) => value[index] == '1' ? days[index] : '',
-).where((e) => e.isNotEmpty).join();
+  return List.generate(
+    value.length,
+    (index) => value[index] == '1' ? days[index] : '',
+  ).where((e) => e.isNotEmpty).join();
 }
 
 /////////////format new date format "5/27/2025 12:16:05 PM" to "27-May-2025 12:16 PM"
@@ -261,7 +344,20 @@ String formatDateWithMonthName(String dateString) {
 
     if (date != null) {
       // Format as "27/Aug/2025"
-      List<String> months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      List<String> months = [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
+      ];
 
       String day = date.day.toString().padLeft(2, '0');
       String month = months[date.month - 1];
@@ -279,7 +375,8 @@ String formatDateWithMonthName(String dateString) {
 String formatFullDate(String dateString) {
   try {
     final dateTime = DateTime.parse(dateString);
-    return DateFormat('EEEE, MMMM dd, yyyy').format(dateTime); // Tuesday, February 04, 2025
+    return DateFormat('EEEE, MMMM dd, yyyy')
+        .format(dateTime); // Tuesday, February 04, 2025
   } catch (e) {
     return dateString;
   }
@@ -339,10 +436,9 @@ https://play.google.com/store/apps/details?id=com.tripelco.app
 }
 
 Future<void> openGoogleMaps(
-    double latitude,
-    double longitude,
-    ) async {
-
+  double latitude,
+  double longitude,
+) async {
   final Uri googleMapsUrl = Uri.parse(
     "google.navigation:q=$latitude,$longitude&mode=d",
   );
@@ -361,7 +457,6 @@ Future<void> openGoogleMaps(
   }
 }
 
-
 List<double>? getCoordinates(String location) {
   try {
     final parts = location.split('|');
@@ -375,4 +470,133 @@ List<double>? getCoordinates(String location) {
   } catch (e) {
     return null;
   }
+}
+
+Future<Position> getCurrentLocation() async {
+  bool serviceEnabled;
+  LocationPermission permission;
+
+  // Check location service
+  serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
+  if (!serviceEnabled) {
+    throw Exception('Please enable location services');
+  }
+
+  // Check permission
+  permission = await Geolocator.checkPermission();
+
+  if (permission == LocationPermission.denied) {
+    permission = await Geolocator.requestPermission();
+
+    if (permission == LocationPermission.denied) {
+      throw Exception('Location permission denied');
+    }
+  }
+
+  if (permission == LocationPermission.deniedForever) {
+    throw Exception('Location permission permanently denied');
+  }
+
+  // Get current location
+  return await Geolocator.getCurrentPosition(
+    locationSettings: const LocationSettings(
+      accuracy: LocationAccuracy.high,
+    ),
+  );
+}
+
+// List<CombinedHotelData> sortHotelsByDistance(
+//     List<CombinedHotelData> hotels,
+//     Position currentPosition,
+//     ) {
+//   for (var item in hotels) {
+//     final hotel = item.hotelDetails;
+//
+//     if (hotel?.map == null) {
+//       continue;
+//     }
+//
+//     final location = getCoordinates(hotel!.map!);
+//
+//     if (location == null || location.length < 2) {
+//       continue;
+//     }
+//
+//     final latitude = location[0];
+//     final longitude = location[1];
+//
+//     if (latitude < -90 ||
+//         latitude > 90 ||
+//         longitude < -180 ||
+//         longitude > 180) {
+//       continue;
+//     }
+//
+//     final distanceInMeters = Geolocator.distanceBetween(
+//       currentPosition.latitude,
+//       currentPosition.longitude,
+//       latitude,
+//       longitude,
+//     );
+//
+//     item.distanceKm = distanceInMeters / 1000;
+//   }
+//
+//   hotels.sort((a, b) {
+//     final distanceA = a.distanceKm;
+//     final distanceB = b.distanceKm;
+//
+//     if (distanceA == null) return 1;
+//     if (distanceB == null) return -1;
+//
+//     return distanceA.compareTo(distanceB);
+//   });
+//
+//   return hotels;
+// }
+
+
+void sortHotelsByDistance(
+    List<CombinedHotelData> hotels,
+    Position currentPosition,
+    ) {
+  for (var item in hotels) {
+    final hotel = item.hotelDetails;
+
+    if (hotel?.map == null) continue;
+
+    final location = getCoordinates(hotel!.map!);
+
+    if (location == null || location.length < 2) continue;
+
+    final latitude = location[0];
+    final longitude = location[1];
+
+    if (latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180) {
+      continue;
+    }
+
+    final distanceInMeters = Geolocator.distanceBetween(
+      currentPosition.latitude,
+      currentPosition.longitude,
+      latitude,
+      longitude,
+    );
+
+    item.distanceKm = distanceInMeters / 1000;
+  }
+
+  hotels.sort((a, b) {
+    final distanceA = a.distanceKm;
+    final distanceB = b.distanceKm;
+
+    if (distanceA == null) return 1;
+    if (distanceB == null) return -1;
+
+    return distanceA.compareTo(distanceB);
+  });
 }

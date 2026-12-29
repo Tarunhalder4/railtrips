@@ -311,10 +311,6 @@ class HotelDetailPage extends StatelessWidget {
                                   if (coordinates != null) {
                                     final double latitude = coordinates[0];
                                     final double longitude = coordinates[1];
-
-                                    print("tarun callme $latitude");
-                                    print("tarun callme $longitude");
-
                                     openGoogleMaps(latitude, longitude);
                                   }
                                 }

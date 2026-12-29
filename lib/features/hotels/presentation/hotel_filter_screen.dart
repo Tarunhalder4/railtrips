@@ -531,49 +531,51 @@ class _HotelFilterScreenState extends State<HotelFilterScreen> {
   Widget _buildPriceFilter() {
     return Padding(
       padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CommonTextWidget.PoppinsSemiBold(
-            text: 'PRICE PER NIGHT',
-            fontSize: 14,
-            color: black2E2,
-          ),
-          const SizedBox(height: 24),
-          RangeSlider(
-            values: RangeValues(minPrice, maxPrice),
-            min: 0,
-            max: 50000,
-            divisions: 50,
-            labels: RangeLabels(
-              '₹${minPrice.toInt()}',
-              '₹${maxPrice.toInt()}',
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CommonTextWidget.PoppinsSemiBold(
+              text: 'PRICE PER NIGHT',
+              fontSize: 14,
+              color: black2E2,
             ),
-            onChanged: (RangeValues values) {
-              setState(() {
-                minPrice = values.start;
-                maxPrice = values.end;
-                // Only clear selected price ranges when slider is manually adjusted by user
-                // Don't clear if slider is being updated programmatically
-                if (!_isUpdatingSliderProgrammatically) {
-                  selectedPriceRanges.clear();
-                }
-              });
-            },
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('₹0'),
-              Text('₹50,000'),
-            ],
-          ),
-          const SizedBox(height: 24),
-          Divider(color: greyE9E),
-          const SizedBox(height: 16),
-          ..._buildPriceRangeOptions(),
-        ],
+            const SizedBox(height: 24),
+            RangeSlider(
+              values: RangeValues(minPrice, maxPrice),
+              min: 0,
+              max: 50000,
+              divisions: 50,
+              labels: RangeLabels(
+                '₹${minPrice.toInt()}',
+                '₹${maxPrice.toInt()}',
+              ),
+              onChanged: (RangeValues values) {
+                setState(() {
+                  minPrice = values.start;
+                  maxPrice = values.end;
+                  // Only clear selected price ranges when slider is manually adjusted by user
+                  // Don't clear if slider is being updated programmatically
+                  if (!_isUpdatingSliderProgrammatically) {
+                    selectedPriceRanges.clear();
+                  }
+                });
+              },
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('₹0'),
+                Text('₹50,000'),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Divider(color: greyE9E),
+            const SizedBox(height: 16),
+            ..._buildPriceRangeOptions(),
+          ],
+        ),
       ),
     );
   }

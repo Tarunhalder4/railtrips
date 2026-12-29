@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:makeyourtripapp/core/network/hotel_api.dart';
 import 'package:makeyourtripapp/app/theme/colors.dart';
 import 'package:makeyourtripapp/core/storage/shared_pref.dart';
 import 'package:makeyourtripapp/features/hotels/presentation/hotel_detail_page.dart';
 import 'package:makeyourtripapp/features/hotels/presentation/hotel_filter_screen.dart';
+import '../../../core/utils/utills.dart';
 import '../../../core/widgets/utils/common_text_widget.dart';
 import '../data/combined_hotel_data.dart';
 import '../data/models/RequestModel/hotel_details_by_codes_request.dart';
@@ -17,8 +19,10 @@ import 'hotel_search_screen.dart';
 class HotelSearchResultController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxList<CombinedHotelData> hotels = <CombinedHotelData>[].obs;
-  final RxList<CombinedHotelData> allHotels = <CombinedHotelData>[].obs; // Store all hotels
+  final RxList<CombinedHotelData> allHotels =
+      <CombinedHotelData>[].obs; // Store all hotels
   final RxString errorMessage = ''.obs;
+  late Position currentPosition;
 
   // Filter values
   double minPriceFilter = 0;
@@ -54,24 +58,30 @@ class HotelSearchResultController extends GetxController {
     'Parking': ['parking', 'car park'],
     'Room Service': ['room service', 'roomservice'],
     'Bonfire': ['bonfire', 'campfire'],
-    'Transfers': ['transfer', 'shuttle', 'airport transfer', 'railway transfer'],
+    'Transfers': [
+      'transfer',
+      'shuttle',
+      'airport transfer',
+      'railway transfer'
+    ],
     'Spa': ['spa', 'massage', 'wellness'],
     'Bar': ['bar', 'pub', 'lounge'],
     'Cafe': ['cafe', 'coffee', 'café'],
     'Smoking': ['smoking', 'smoke'],
     'Alcohol Allowed': ['alcohol', 'liquor', 'wine', 'beer', 'drink'],
   };
-  
+
   // Helper function to check if facility matches filter
   bool _facilityMatchesFilter(String facility, String filterName) {
     final facilityLower = facility.toLowerCase().trim();
     final filterLower = filterName.toLowerCase().trim();
-    
+
     // Check if facility contains filter name
-    if (facilityLower.contains(filterLower) || filterLower.contains(facilityLower)) {
+    if (facilityLower.contains(filterLower) ||
+        filterLower.contains(facilityLower)) {
       return true;
     }
-    
+
     // Check if facility contains any of the keywords
     final keywords = _amenityKeywords[filterName];
     if (keywords != null) {
@@ -81,7 +91,7 @@ class HotelSearchResultController extends GetxController {
         }
       }
     }
-    
+
     return false;
   }
 
@@ -98,18 +108,21 @@ class HotelSearchResultController extends GetxController {
 
     try {
       // Step 1: Get hotel list
-      final hotelListResponse = await HotelApi.getHotelList(cityCode);  ///////////////////////////// demo data
+      final hotelListResponse = await HotelApi.getHotelList(
+          cityCode); ///////////////////////////// demo data
       //final hotelListResponse = HotelListResponse.fromJson(await readJsonFromNewHotelList());  ///////////////////////////// live data
 
-      if (hotelListResponse.hotels == null || hotelListResponse.hotels!.isEmpty) {
+      if (hotelListResponse.hotels == null ||
+          hotelListResponse.hotels!.isEmpty) {
         errorMessage.value = 'No hotels found in this city';
         return;
       }
 
       // Get hotel codes - take all available or maximum
       final hotelItems = hotelListResponse.hotels!;
-      final codes = hotelItems.map((item) => item.hotelCode.toString())
-         // .take(10)
+      final codes = hotelItems
+          .map((item) => item.hotelCode.toString())
+          // .take(10)
           .join(',');
 
       // final codes = hotelItems
@@ -119,7 +132,7 @@ class HotelSearchResultController extends GetxController {
       final hotelCodes = HotelSearchController.searchHotelCode.isNotEmpty
           ? '$codes,${HotelSearchController.searchHotelCode}'
           : codes;
-      
+
       // Create PaxRoom for each room
       int adultsPerRoom = adults ~/ rooms;
       int remainingAdults = adults % rooms;
@@ -150,9 +163,9 @@ class HotelSearchResultController extends GetxController {
         filters: null,
       );
 
-      print("hotel codes ${HotelSearchController.searchHotelCode}");
-      final search1Response = await HotelApi.search(search1Request);  //// demo data
-     // final search1Response = HotelSearch1Response.fromJson(await readJsonFromNewHotelSearch());  /// live data
+      final search1Response =
+          await HotelApi.search(search1Request); //// demo data
+      // final search1Response = HotelSearch1Response.fromJson(await readJsonFromNewHotelSearch());  /// live data
 
       // Step 3: Get hotel details with images - use hotel codes from search1Response
       // String detailsHotelCodes = '';
@@ -165,18 +178,19 @@ class HotelSearchResultController extends GetxController {
       //   // Fallback to all hotel codes if search1Response is empty
       //   detailsHotelCodes = hotelCodes;
       // }
-      
+
       final detailsRequest = HotelDetailsByCodesRequest(
-       // hotelCodes: detailsHotelCodes,
+        // hotelCodes: detailsHotelCodes,
         hotelCodes: hotelCodes,
       );
 
-      final detailsResponse = await HotelApi.getHotelDetailsByCodes(detailsRequest);           ///// live data
-     // final detailsResponse = HotelDetailResponse.fromJson(await readJsonFromNewHotelDetail());  /////// demo data
+      final detailsResponse =
+          await HotelApi.getHotelDetailsByCodes(detailsRequest); ///// live data
+      // final detailsResponse = HotelDetailResponse.fromJson(await readJsonFromNewHotelDetail());  /////// demo data
 
       // Step 4: Combine the data - Only add hotels that have search1Result (price data)
       final List<CombinedHotelData> combinedData = [];
-      
+
       // Create a set of hotel codes that have search1Result for quick lookup
       final Set<String> hotelsWithPrice = {};
       if (search1Response.hotelResult != null) {
@@ -186,16 +200,16 @@ class HotelSearchResultController extends GetxController {
           }
         }
       }
-      
+
       // Only process hotels that have price data from search1
       for (var hotelItem in hotelItems) {
         final hotelCodeStr = hotelItem.hotelCode.toString();
-        
+
         // Skip hotels that don't have price data
         if (!hotelsWithPrice.contains(hotelCodeStr)) {
           continue;
         }
-        
+
         // Find corresponding search1 result
         HotelResult? search1Result;
         if (search1Response.hotelResult != null) {
@@ -234,8 +248,10 @@ class HotelSearchResultController extends GetxController {
       combinedData.sort((a, b) {
         double? priceA;
         double? priceB;
-        
-        if (a.search1Result != null && a.search1Result!.rooms != null && a.search1Result!.rooms!.isNotEmpty) {
+
+        if (a.search1Result != null &&
+            a.search1Result!.rooms != null &&
+            a.search1Result!.rooms!.isNotEmpty) {
           final validRooms = a.search1Result!.rooms!
               .where((room) => room.totalFare != null && room.totalFare! > 0)
               .map((room) => room.totalFare!)
@@ -244,8 +260,10 @@ class HotelSearchResultController extends GetxController {
             priceA = validRooms.reduce((x, y) => x < y ? x : y);
           }
         }
-        
-        if (b.search1Result != null && b.search1Result!.rooms != null && b.search1Result!.rooms!.isNotEmpty) {
+
+        if (b.search1Result != null &&
+            b.search1Result!.rooms != null &&
+            b.search1Result!.rooms!.isNotEmpty) {
           final validRooms = b.search1Result!.rooms!
               .where((room) => room.totalFare != null && room.totalFare! > 0)
               .map((room) => room.totalFare!)
@@ -254,15 +272,21 @@ class HotelSearchResultController extends GetxController {
             priceB = validRooms.reduce((x, y) => x < y ? x : y);
           }
         }
-        
+
         // Hotels with no price go to the end
         if (priceA == null && priceB == null) return 0;
         if (priceA == null) return 1;
         if (priceB == null) return -1;
-        
+
         return priceA.compareTo(priceB);
       });
-      
+
+      currentPosition = await getCurrentLocation();
+
+      if(currentPosition != null){
+        sortHotelsByDistance(combinedData,currentPosition);
+      }
+
       allHotels.value = combinedData;
       hotels.value = combinedData;
     } catch (e) {
@@ -329,13 +353,16 @@ class HotelSearchResultController extends GetxController {
           }
         } else {
           // Use slider range if no checkboxes selected
-          if (hotelMinPrice! < minPriceFilter || hotelMinPrice! > maxPriceFilter) {
+          if (hotelMinPrice! < minPriceFilter ||
+              hotelMinPrice! > maxPriceFilter) {
             return false;
           }
         }
       } else {
         // If no price available, skip if price filter is applied
-        if (selectedPriceRangesFilter.isNotEmpty || minPriceFilter > 0 || maxPriceFilter < 50000) {
+        if (selectedPriceRangesFilter.isNotEmpty ||
+            minPriceFilter > 0 ||
+            maxPriceFilter < 50000) {
           return false;
         }
       }
@@ -349,13 +376,17 @@ class HotelSearchResultController extends GetxController {
         } else if (hotel.hotelItem.hotelRating != null) {
           // Convert string rating to int (e.g., "FiveStar" -> 5, "FourStar" -> 4)
           final ratingStr = hotel.hotelItem.hotelRating!.toLowerCase();
-          if (ratingStr.contains('five')) hotelStarRating = 5;
-          else if (ratingStr.contains('four')) hotelStarRating = 4;
-          else if (ratingStr.contains('three')) hotelStarRating = 3;
-          else if (ratingStr.contains('two')) hotelStarRating = 2;
+          if (ratingStr.contains('five'))
+            hotelStarRating = 5;
+          else if (ratingStr.contains('four'))
+            hotelStarRating = 4;
+          else if (ratingStr.contains('three'))
+            hotelStarRating = 3;
+          else if (ratingStr.contains('two'))
+            hotelStarRating = 2;
           else if (ratingStr.contains('one')) hotelStarRating = 1;
         }
-        
+
         if (hotelStarRating != starRatingFilter) {
           return false;
         }
@@ -364,40 +395,40 @@ class HotelSearchResultController extends GetxController {
       // Meal options filter
       if (selectedMealOptionsFilter.isNotEmpty) {
         bool hasMatchingMeal = false;
-        
+
         if (hotel.search1Result != null &&
             hotel.search1Result!.rooms != null &&
             hotel.search1Result!.rooms!.isNotEmpty) {
           for (var room in hotel.search1Result!.rooms!) {
             final mealType = room.mealType.toString();
             final mealTypeName = mealType.replaceAll('MealType.', '');
-            
+
             // Map filter screen meal options to actual meal types
             for (var selectedMeal in selectedMealOptionsFilter) {
               bool matches = false;
-              
+
               if (selectedMeal == 'Breakfast Included') {
-                matches = mealTypeName == 'BREAK_FAST' || 
-                         mealTypeName == 'BREAKFAST_FOR_2';
+                matches = mealTypeName == 'BREAK_FAST' ||
+                    mealTypeName == 'BREAKFAST_FOR_2';
               } else if (selectedMeal == 'Breakfast + Lunch/Dinner Included') {
-                matches = mealTypeName == 'BREAKFAST_FOR_2' || 
-                         mealTypeName == 'DINNER';
+                matches = mealTypeName == 'BREAKFAST_FOR_2' ||
+                    mealTypeName == 'DINNER';
               } else if (selectedMeal == 'All Meals Included') {
-                matches = mealTypeName == 'BREAKFAST_FOR_2' || 
-                         mealTypeName == 'BREAK_FAST' || 
-                         mealTypeName == 'DINNER';
+                matches = mealTypeName == 'BREAKFAST_FOR_2' ||
+                    mealTypeName == 'BREAK_FAST' ||
+                    mealTypeName == 'DINNER';
               }
-              
+
               if (matches) {
                 hasMatchingMeal = true;
                 break;
               }
             }
-            
+
             if (hasMatchingMeal) break;
           }
         }
-        
+
         if (!hasMatchingMeal) {
           return false;
         }
@@ -406,7 +437,7 @@ class HotelSearchResultController extends GetxController {
       // Room Amenities filter
       if (selectedRoomAmenitiesFilter.isNotEmpty) {
         bool hasMatchingRoomAmenity = false;
-        
+
         if (hotel.search1Result != null &&
             hotel.search1Result!.rooms != null &&
             hotel.search1Result!.rooms!.isNotEmpty) {
@@ -423,7 +454,7 @@ class HotelSearchResultController extends GetxController {
             }
           }
         }
-        
+
         if (!hasMatchingRoomAmenity) {
           return false;
         }
@@ -431,19 +462,19 @@ class HotelSearchResultController extends GetxController {
 
       // Amenities filter - ALL selected amenities must be present (AND logic)
       if (selectedAmenitiesFilter.isNotEmpty) {
-        if (hotel.hotelDetails?.hotelFacilities == null || 
+        if (hotel.hotelDetails?.hotelFacilities == null ||
             hotel.hotelDetails!.hotelFacilities!.isEmpty) {
           return false; // Skip if hotel has no facilities
         }
-        
+
         final facilities = hotel.hotelDetails!.hotelFacilities!;
-        
+
         // Check if hotel has ALL selected amenities
         for (var selectedAmenity in selectedAmenitiesFilter) {
           // Check if any facility matches this filter
-          bool found = facilities.any((facility) => 
-            _facilityMatchesFilter(facility, selectedAmenity));
-          
+          bool found = facilities.any(
+              (facility) => _facilityMatchesFilter(facility, selectedAmenity));
+
           if (!found) {
             return false; // Hotel doesn't have this amenity
           }
@@ -453,32 +484,35 @@ class HotelSearchResultController extends GetxController {
       // House Rules filter
       if (selectedHouseRulesFilter.isNotEmpty) {
         bool hasMatchingHouseRule = false;
-        
+
         if (hotel.hotelDetails?.description != null) {
           final description = hotel.hotelDetails!.description!.toLowerCase();
           for (var rule in selectedHouseRulesFilter) {
             final ruleLower = rule.toLowerCase();
-            if (description.contains(ruleLower.replaceAll('allowed', '').trim()) ||
+            if (description
+                    .contains(ruleLower.replaceAll('allowed', '').trim()) ||
                 description.contains(ruleLower)) {
               hasMatchingHouseRule = true;
               break;
             }
           }
         }
-        
-        if (!hasMatchingHouseRule && hotel.hotelDetails?.hotelFacilities != null) {
+
+        if (!hasMatchingHouseRule &&
+            hotel.hotelDetails?.hotelFacilities != null) {
           final facilities = hotel.hotelDetails!.hotelFacilities!
               .map((f) => f.toLowerCase())
               .toList();
           for (var rule in selectedHouseRulesFilter) {
             final ruleLower = rule.toLowerCase();
-            if (facilities.any((f) => f.contains(ruleLower.replaceAll('allowed', '').trim()))) {
+            if (facilities.any((f) =>
+                f.contains(ruleLower.replaceAll('allowed', '').trim()))) {
               hasMatchingHouseRule = true;
               break;
             }
           }
         }
-        
+
         if (!hasMatchingHouseRule) {
           return false;
         }
@@ -487,7 +521,7 @@ class HotelSearchResultController extends GetxController {
       // Brands filter
       if (selectedBrandsFilter.isNotEmpty) {
         bool hasMatchingBrand = false;
-        
+
         final hotelName = hotel.hotelItem.hotelName?.toLowerCase() ?? '';
         for (var brand in selectedBrandsFilter) {
           final brandLower = brand.toLowerCase();
@@ -496,7 +530,7 @@ class HotelSearchResultController extends GetxController {
             break;
           }
         }
-        
+
         if (!hasMatchingBrand) {
           return false;
         }
@@ -509,8 +543,10 @@ class HotelSearchResultController extends GetxController {
     filtered.sort((a, b) {
       double? priceA;
       double? priceB;
-      
-      if (a.search1Result != null && a.search1Result!.rooms != null && a.search1Result!.rooms!.isNotEmpty) {
+
+      if (a.search1Result != null &&
+          a.search1Result!.rooms != null &&
+          a.search1Result!.rooms!.isNotEmpty) {
         final validRooms = a.search1Result!.rooms!
             .where((room) => room.totalFare != null && room.totalFare! > 0)
             .map((room) => room.totalFare!)
@@ -519,8 +555,10 @@ class HotelSearchResultController extends GetxController {
           priceA = validRooms.reduce((x, y) => x < y ? x : y);
         }
       }
-      
-      if (b.search1Result != null && b.search1Result!.rooms != null && b.search1Result!.rooms!.isNotEmpty) {
+
+      if (b.search1Result != null &&
+          b.search1Result!.rooms != null &&
+          b.search1Result!.rooms!.isNotEmpty) {
         final validRooms = b.search1Result!.rooms!
             .where((room) => room.totalFare != null && room.totalFare! > 0)
             .map((room) => room.totalFare!)
@@ -529,12 +567,12 @@ class HotelSearchResultController extends GetxController {
           priceB = validRooms.reduce((x, y) => x < y ? x : y);
         }
       }
-      
+
       // Hotels with no price go to the end
       if (priceA == null && priceB == null) return 0;
       if (priceA == null) return 1;
       if (priceB == null) return -1;
-      
+
       return priceA.compareTo(priceB);
     });
 
@@ -605,12 +643,21 @@ class HotelSearchResult extends StatelessWidget {
           minPrice: filterData['minPrice'] as double,
           maxPrice: filterData['maxPrice'] as double,
           starRating: filterData['starRating'] as int?,
-          selectedPriceRanges: (filterData['selectedPriceRanges'] as List?)?.cast<String>() ?? [],
-          selectedMealOptions: (filterData['selectedMealOptions'] as List?)?.cast<String>() ?? [],
-          selectedRoomAmenities: (filterData['selectedRoomAmenities'] as List?)?.cast<String>() ?? [],
-          selectedAmenities: (filterData['selectedAmenities'] as List?)?.cast<String>() ?? [],
-          selectedHouseRules: (filterData['selectedHouseRules'] as List?)?.cast<String>() ?? [],
-          selectedBrands: (filterData['selectedBrands'] as List?)?.cast<String>() ?? [],
+          selectedPriceRanges:
+              (filterData['selectedPriceRanges'] as List?)?.cast<String>() ??
+                  [],
+          selectedMealOptions:
+              (filterData['selectedMealOptions'] as List?)?.cast<String>() ??
+                  [],
+          selectedRoomAmenities:
+              (filterData['selectedRoomAmenities'] as List?)?.cast<String>() ??
+                  [],
+          selectedAmenities:
+              (filterData['selectedAmenities'] as List?)?.cast<String>() ?? [],
+          selectedHouseRules:
+              (filterData['selectedHouseRules'] as List?)?.cast<String>() ?? [],
+          selectedBrands:
+              (filterData['selectedBrands'] as List?)?.cast<String>() ?? [],
         );
       }
     });
@@ -633,7 +680,9 @@ class HotelSearchResult extends StatelessWidget {
           appBar: AppBar(
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back,),
+              icon: const Icon(
+                Icons.arrow_back,
+              ),
               onPressed: () => Get.back(),
             ),
             title: CommonTextWidget.PoppinsBold(
@@ -726,7 +775,7 @@ class HotelSearchResult extends StatelessWidget {
 
             if (searchCode.isNotEmpty) {
               final index = controller.hotels.indexWhere(
-                    (hotel) => hotel.hotelItem.hotelCode.toString() == searchCode,
+                (hotel) => hotel.hotelItem.hotelCode.toString() == searchCode,
               );
 
               if (index != -1) {
@@ -787,17 +836,17 @@ class _HotelCardState extends State<_HotelCard> {
 
   void _initPageController() {
     List<String> images = [];
-    if (widget.combinedData.hotelDetails?.images != null && 
+    if (widget.combinedData.hotelDetails?.images != null &&
         widget.combinedData.hotelDetails!.images!.isNotEmpty) {
       images = List<String>.from(widget.combinedData.hotelDetails!.images!);
     }
-    if (widget.combinedData.hotelItem.image != null && 
+    if (widget.combinedData.hotelItem.image != null &&
         widget.combinedData.hotelItem.image!.isNotEmpty) {
       if (!images.contains(widget.combinedData.hotelItem.image!)) {
         images.add(widget.combinedData.hotelItem.image!);
       }
     }
-    
+
     if (images.isNotEmpty && _pageController == null) {
       _pageController = PageController();
       _pageController!.addListener(() {
@@ -831,10 +880,10 @@ class _HotelCardState extends State<_HotelCard> {
     final hotel = widget.combinedData.hotelItem;
     final search1Result = widget.combinedData.search1Result;
     final hotelDetails = widget.combinedData.hotelDetails;
-    
-    final minPrice = search1Result != null && 
-                     search1Result.rooms != null && 
-                     search1Result.rooms!.isNotEmpty
+
+    final minPrice = search1Result != null &&
+            search1Result.rooms != null &&
+            search1Result.rooms!.isNotEmpty
         ? search1Result.rooms!
             .where((room) => room.totalFare != null)
             .map((room) => room.totalFare!)
@@ -870,7 +919,8 @@ class _HotelCardState extends State<_HotelCard> {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: greyE9E,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(12)),
                 ),
                 child: hasImages && _pageController != null
                     ? PageView.builder(
@@ -878,26 +928,33 @@ class _HotelCardState extends State<_HotelCard> {
                         itemCount: images.length,
                         itemBuilder: (context, index) {
                           return ClipRRect(
-                            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                            borderRadius: const BorderRadius.vertical(
+                                top: Radius.circular(12)),
                             child: Image.network(
                               images[index],
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) {
                                 return Container(
                                   color: greyE9E,
-                                  child: Icon(Icons.hotel, size: 64, color: grey717),
+                                  child: Icon(Icons.hotel,
+                                      size: 64, color: grey717),
                                 );
                               },
-                              loadingBuilder: (context, child, loadingProgress) {
+                              loadingBuilder:
+                                  (context, child, loadingProgress) {
                                 if (loadingProgress == null) return child;
                                 return Container(
                                   color: greyE9E,
                                   child: Center(
                                     child: CircularProgressIndicator(
-                                      value: loadingProgress.expectedTotalBytes != null
-                                          ? loadingProgress.cumulativeBytesLoaded /
-                                              loadingProgress.expectedTotalBytes!
-                                          : null,
+                                      value:
+                                          loadingProgress.expectedTotalBytes !=
+                                                  null
+                                              ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                              : null,
                                       color: redCA0,
                                     ),
                                   ),
@@ -916,12 +973,15 @@ class _HotelCardState extends State<_HotelCard> {
                   left: 0,
                   right: 0,
                   child: Container(
-                    constraints: const BoxConstraints(maxWidth: double.infinity),
+                    constraints:
+                        const BoxConstraints(maxWidth: double.infinity),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: List.generate(
-                        images.length > 20 ? 20 : images.length, // Limit to 20 dots max
+                        images.length > 20
+                            ? 20
+                            : images.length, // Limit to 20 dots max
                         (index) => Container(
                           margin: const EdgeInsets.symmetric(horizontal: 2),
                           width: _currentPage == index ? 8 : 6,
@@ -977,7 +1037,8 @@ class _HotelCardState extends State<_HotelCard> {
                   children: [
                     Flexible(
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
                           color: Colors.blue.shade100,
                           borderRadius: BorderRadius.circular(4),
@@ -998,11 +1059,13 @@ class _HotelCardState extends State<_HotelCard> {
                             ),
                             const Text(
                               ' Good',
-                              style: TextStyle(fontSize: 12, color: Colors.blue),
+                              style:
+                                  TextStyle(fontSize: 12, color: Colors.blue),
                             ),
                             const Text(
                               ' (105)',
-                              style: TextStyle(fontSize: 11, color: Colors.blue),
+                              style:
+                                  TextStyle(fontSize: 11, color: Colors.blue),
                             ),
                           ],
                         ),
@@ -1010,7 +1073,8 @@ class _HotelCardState extends State<_HotelCard> {
                     ),
                     const SizedBox(width: 8),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         color: Colors.grey.shade300,
                         borderRadius: BorderRadius.circular(4),
@@ -1023,7 +1087,8 @@ class _HotelCardState extends State<_HotelCard> {
                             style: TextStyle(fontSize: 10, color: Colors.grey),
                           ),
                           SizedBox(width: 4),
-                          Icon(Icons.arrow_forward, size: 12, color: Colors.grey),
+                          Icon(Icons.arrow_forward,
+                              size: 12, color: Colors.grey),
                         ],
                       ),
                     ),
@@ -1061,7 +1126,9 @@ class _HotelCardState extends State<_HotelCard> {
                     const SizedBox(width: 4),
                     Expanded(
                       child: CommonTextWidget.PoppinsRegular(
-                        text: hotel.address ?? hotel.cityName ?? 'Location not available',
+                        text: hotel.address ??
+                            hotel.cityName ??
+                            'Location not available',
                         fontSize: 12,
                         color: grey717,
                       ),
@@ -1070,22 +1137,44 @@ class _HotelCardState extends State<_HotelCard> {
                 ),
                 const SizedBox(height: 12),
 
-                // Limited Time Offer Tag
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.purple),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Text(
-                    'Limited Time Offer',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Colors.purple,
-                      fontWeight: FontWeight.w500,
+                Row(children: [
+                  Container(
+                    padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.purple),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Text(
+                      'Limited Time Offer',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: Colors.purple,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Container(
+                    padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.green),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                    "${widget.combinedData.distanceKm?.toStringAsFixed(1)} Km",
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Colors.green,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+
+                ],),
+                // Limited Time Offer Tag
+
                 const SizedBox(height: 12),
 
                 // Divider
@@ -1151,13 +1240,14 @@ class _HotelCardState extends State<_HotelCard> {
                         onPressed: () {
                           // Navigate to hotel details
                           Get.to(() => HotelDetailPage(
-                            hotelCode: hotel.hotelCode.toString(),
-                            hotelResult: search1Result, // You may need to adapt this
-                            adults: widget.adults,
-                            children: widget.children,
-                            checkIn: widget.checkIn,
-                            checkOut: widget.checkOut,
-                          ));
+                                hotelCode: hotel.hotelCode.toString(),
+                                hotelResult:
+                                    search1Result, // You may need to adapt this
+                                adults: widget.adults,
+                                children: widget.children,
+                                checkIn: widget.checkIn,
+                                checkOut: widget.checkOut,
+                              ));
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: redCA0,
@@ -1176,7 +1266,11 @@ class _HotelCardState extends State<_HotelCard> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.auto_awesome, size: 16, color: Colors.blue,),
+                        Icon(
+                          Icons.auto_awesome,
+                          size: 16,
+                          color: Colors.blue,
+                        ),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
