@@ -5,61 +5,11 @@ import 'package:makeyourtripapp/app/theme/colors.dart';
 import 'package:makeyourtripapp/app/theme/font_family.dart';
 import 'package:makeyourtripapp/core/utils/utills.dart';
 import 'package:makeyourtripapp/core/widgets/utils/common_button_widget.dart';
-import 'package:makeyourtripapp/core/network/hotel_api.dart';
-import 'package:makeyourtripapp/core/utils/app_exception.dart';
 import 'package:makeyourtripapp/features/hotels/presentation/select_room_page.dart';
 import '../../../core/widgets/utils/common_text_widget.dart';
-import '../data/models/RequestModel/hotel_details_by_codes_request.dart';
 import '../data/models/ResponseModel/hotel_details_response.dart';
 import '../data/models/ResponseModel/hotel_search_response.dart' as hotel_search_response;
-
-class HotelDetailController extends GetxController {
-  final RxBool isLoading = false.obs;
-  final Rx<HotelDetailResponse?> hotelDetailResponse =
-      Rx<HotelDetailResponse?>(null);
-  final RxString errorMessage = ''.obs;
-
-  final String hotelCode;
-
-  HotelDetailController({required this.hotelCode});
-
-  @override
-  void onInit() {
-    super.onInit();
-    fetchHotelDetails();
-  }
-
-  Future<void> fetchHotelDetails() async {
-    isLoading.value = true;
-    errorMessage.value = '';
-
-    try {
-     // final response = await HotelApi.getHotelDetails(hotelCode: hotelCode);
-      final response = await HotelApi.getHotelDetailsByCodes(HotelDetailsByCodesRequest(hotelCodes: hotelCode));
-      print('Hotel Details Response: ${response.hotelDetails?.first.hotelCode}');
-      hotelDetailResponse.value = response;
-    } catch (e) {
-      String errorMsg = '';
-      if (e is FetchDataException) {
-        errorMsg = e.toString().replaceAll('FetchDataException: ', '');
-      } else if (e is BadRequestException) {
-        errorMsg = e.toString().replaceAll('BadRequestException: ', '');
-      } else if (e is UnauthorisedException) {
-        errorMsg = e.toString().replaceAll('UnauthorisedException: ', '');
-      } else {
-        errorMsg = e.toString();
-      }
-      errorMessage.value = errorMsg;
-      print('Error fetching hotel details: $e');
-    } finally {
-      isLoading.value = false;
-    }
-  }
-
-  void retry() {
-    fetchHotelDetails();
-  }
-}
+import 'controller/hotel_detail_controller.dart';
 
 class HotelDetailPage extends StatelessWidget {
   final String hotelCode;

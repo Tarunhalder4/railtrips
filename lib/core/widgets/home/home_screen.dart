@@ -3,7 +3,7 @@ import 'package:makeyourtripapp/app/theme/colors.dart';
 import 'package:makeyourtripapp/core/constants/images.dart';
 import '../../../features/buses/presentation/screen/bus_search_screen2.dart';
 import '../../../features/flights/presentation/screens/flight_search_screen2.dart';
-import '../../../features/hotels/presentation/hotel_search_screen2.dart';
+import '../../../features/hotels/presentation/hotel_search_screen.dart';
 import '../../../features/railways/presentation/train_search_screen.dart';
 import '../utils/common_text_widget.dart';
 

@@ -362,7 +362,6 @@ class InfoRowCard extends StatelessWidget {
   }
 }
 
-
 class GradientButton extends StatelessWidget {
   final String? text;
   final IconData? icon;

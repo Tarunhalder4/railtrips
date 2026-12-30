@@ -7,14 +7,15 @@ import 'package:intl/intl.dart';
 import 'package:makeyourtripapp/core/network/train_api.dart';
 import 'package:makeyourtripapp/core/network/user_account_api.dart';
 import 'package:makeyourtripapp/core/storage/shared_pref.dart';
+import 'package:makeyourtripapp/core/utils/utilsModels/location_details.dart';
 import '../../features/hotels/data/combined_hotel_data.dart';
-import '../../features/hotels/data/models/ResponseModel/hotel_details_response.dart';
 import '../constants/url.dart';
 import '../../features/flights/presentation/screens/traveller_selection_page.dart';
 import 'function.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart';
 
 Future<bool> isConnected() async {
   var connectivityResult = await Connectivity().checkConnectivity();
@@ -599,4 +600,31 @@ void sortHotelsByDistance(
 
     return distanceA.compareTo(distanceB);
   });
+}
+
+Future<LocationDetails?> getCityFromPosition(
+    Position position) async {
+  try {
+    List<Placemark> placemarks =
+    await placemarkFromCoordinates(
+      position.latitude,
+      position.longitude,
+    );
+
+    if (placemarks.isNotEmpty) {
+      Placemark place = placemarks.first;
+
+      return LocationDetails(
+        city: place.locality,
+        state: place.administrativeArea,
+        country: place.country,
+        pinCode: place.postalCode,
+      );
+    }
+
+    return null;
+  } catch (e) {
+    print("Location Error: $e");
+    return null;
+  }
 }

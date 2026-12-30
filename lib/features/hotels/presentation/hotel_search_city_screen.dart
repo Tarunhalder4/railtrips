@@ -4,7 +4,7 @@ import 'package:makeyourtripapp/core/network/hotel_api.dart';
 import 'package:makeyourtripapp/app/theme/colors.dart';
 import '../../../core/widgets/utils/common_text_widget.dart';
 import '../data/models/ResponseModel/hotel_suggestion.dart';
-import 'hotel_search_screen.dart';
+import 'controller/hotel_search_controller.dart';
 
 class HotelSearchCityScreen extends StatefulWidget {
   const HotelSearchCityScreen({Key? key}) : super(key: key);
