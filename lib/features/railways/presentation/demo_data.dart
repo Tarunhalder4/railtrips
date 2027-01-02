@@ -1,156 +1,10 @@
 import '../data/train_search_response.dart';
 
 class DemoData {
-  // static final List<TrainData> trains = [
-  //   TrainData(
-  //     number: "13052",
-  //     name: "Netaji Express",
-  //     departure: "16:30",
-  //     departureStation: "NDLS",
-  //     arrival: "08:15",
-  //     arrivalStation: "HWH",
-  //     duration: "15h 45m",
-  //     rating: "4.5",
-  //     classes: [
-  //       TrainClass(seatClass: "SL", type: "Tatkal", price: "₹840", waiting: "WL 78", chance: "38% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "General", price: "₹1,450", waiting: "RAC 12", chance: "72% Chance", delay: "1 day ago"),
-  //       TrainClass(seatClass: "2A", type: "Tatkal", price: "₹2,150", waiting: "WL 18", chance: "85% Chance", delay: "5 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "14 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 day ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 day ago"),
-  //     ],
-  //   ),
-  //   TrainData(
-  //     number: "12302",
-  //     name: "Kolkata Rajdhani",
-  //     departure: "17:00",
-  //     departureStation: "NDLS",
-  //     arrival: "10:00",
-  //     arrivalStation: "HWH",
-  //     duration: "17h 00m",
-  //     rating: "4.7",
-  //     classes: [
-  //       TrainClass(seatClass: "3A", type: "General", price: "₹1,850", waiting: "AVL 24", chance: "Confirmed", delay: "1 min ago"),
-  //       TrainClass(seatClass: "2A", type: "Tatkal", price: "₹2,750", waiting: "RAC 04", chance: "92% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 min ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //     ],
-  //   ),
-  //   TrainData(
-  //     number: "12260",
-  //     name: "Sealdah Duronto",
-  //     departure: "19:40",
-  //     departureStation: "NDLS",
-  //     arrival: "11:50",
-  //     arrivalStation: "SDAH",
-  //     duration: "16h 10m",
-  //     rating: "4.4",
-  //     classes: [
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 day ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 min ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 sec ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //     ],
-  //   ),
-  //   TrainData(
-  //     number: "13052",
-  //     name: "Netaji Express",
-  //     departure: "16:30",
-  //     departureStation: "NDLS",
-  //     arrival: "08:15",
-  //     arrivalStation: "HWH",
-  //     duration: "15h 45m",
-  //     rating: "4.5",
-  //     classes: [
-  //       TrainClass(seatClass: "SL", type: "Tatkal", price: "₹840", waiting: "WL 78", chance: "38% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "General", price: "₹1,450", waiting: "RAC 12", chance: "72% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "2A", type: "Tatkal", price: "₹2,150", waiting: "WL 18", chance: "85% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //     ],
-  //   ),
-  //   TrainData(
-  //     number: "12302",
-  //     name: "Kolkata Rajdhani",
-  //     departure: "17:00",
-  //     departureStation: "NDLS",
-  //     arrival: "10:00",
-  //     arrivalStation: "HWH",
-  //     duration: "17h 00m",
-  //     rating: "4.7",
-  //     classes: [
-  //       TrainClass(seatClass: "3A", type: "General", price: "₹1,850", waiting: "AVL 24", chance: "Confirmed", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "2A", type: "Tatkal", price: "₹2,750", waiting: "RAC 04", chance: "92% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //     ],
-  //   ),
-  //   TrainData(
-  //     number: "12260",
-  //     name: "Sealdah Duronto",
-  //     departure: "19:40",
-  //     departureStation: "NDLS",
-  //     arrival: "11:50",
-  //     arrivalStation: "SDAH",
-  //     duration: "16h 10m",
-  //     rating: "4.4",
-  //     classes: [
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 day ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //     ],
-  //   ),
-  //   TrainData(
-  //     number: "13052",
-  //     name: "Netaji Express",
-  //     departure: "16:30",
-  //     departureStation: "NDLS",
-  //     arrival: "08:15",
-  //     arrivalStation: "HWH",
-  //     duration: "15h 45m",
-  //     rating: "4.5",
-  //     classes: [
-  //       TrainClass(seatClass: "SL", type: "Tatkal", price: "₹840", waiting: "WL 78", chance: "38% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "General", price: "₹1,450", waiting: "RAC 12", chance: "72% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "2A", type: "Tatkal", price: "₹2,150", waiting: "WL 18", chance: "85% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "SL", type: "General", price: "₹780", waiting: "WL 32", chance: "64% Chance", delay: "1 hour ago"),
-  //       TrainClass(seatClass: "3A", type: "Tatkal", price: "₹1,620", waiting: "WL 08", chance: "89% Chance", delay: "1 hour ago"),
-  //     ],
-  //   ),
-  // ];
-
   static List<DateTime> get dates {
     final today = DateTime.now();
     return List.generate(
-      15,
+      45,
           (index) => DateTime(
         today.year,
         today.month,
@@ -158,8 +12,6 @@ class DemoData {
       ),
     );
   }
-
-
 }
 
 class TrainData {

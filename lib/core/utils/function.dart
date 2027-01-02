@@ -7,7 +7,6 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:share_plus/share_plus.dart';
 
 bool emailValidation(String email, RxString emailError) {
   if (email.isEmpty) {
@@ -110,7 +109,6 @@ Future<void> openUrl(String url1) async {
 }
 
 String intChangeInWeekday(int weekday) {
-  print("tarun $weekday");
   const days = [
     'Mon',
     'Tue',

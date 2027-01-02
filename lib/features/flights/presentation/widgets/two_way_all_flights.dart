@@ -168,12 +168,12 @@ class TwoWayAllFlights extends StatelessWidget {
               Column(
                 children: [
                   Text(
-                    "Departure Date ${travellerDetail.dateTime.day}-${travellerDetail.dateTime.month}-${travellerDetail.dateTime.year}",
+                    "Departure Date ${travellerDetail.dateTime.value.day}-${travellerDetail.dateTime.value.month}-${travellerDetail.dateTime.value.year}",
                     style: TextStyle(fontSize: isTablet ? 14 : 12),
                   ),
-                  if(travellerDetail.returnDateTime?.day != null)
+                  if(travellerDetail.returnDateTime?.value.day != null)
                     Text(
-                      "Return Date ${travellerDetail.returnDateTime?.day}-${travellerDetail.returnDateTime?.month}-${travellerDetail.returnDateTime?.year}",
+                      "Return Date ${travellerDetail.returnDateTime?.value.day}-${travellerDetail.returnDateTime?.value.month}-${travellerDetail.returnDateTime?.value.year}",
                       style: TextStyle(fontSize: isTablet ? 14 : 12),
                     )
                 ],
@@ -205,9 +205,9 @@ class TwoWayAllFlights extends StatelessWidget {
                         flightCabinClass: 1,
                         // Use departure date for departure segment
                         preferredDepartureTime:
-                            "${travellerDetail.dateTime.year % 10000}-${travellerDetail.dateTime.month.toString().padLeft(2, '0')}-${travellerDetail.dateTime.day.toString().padLeft(2, '0')}",
+                            "${travellerDetail.dateTime.value.year % 10000}-${travellerDetail.dateTime.value.month.toString().padLeft(2, '0')}-${travellerDetail.dateTime.value.day.toString().padLeft(2, '0')}",
                         preferredArrivalTime:
-                            "${travellerDetail.dateTime.year % 10000}-${travellerDetail.dateTime.month.toString().padLeft(2, '0')}-${travellerDetail.dateTime.day.toString().padLeft(2, '0')}"),
+                            "${travellerDetail.dateTime.value.year % 10000}-${travellerDetail.dateTime.value.month.toString().padLeft(2, '0')}-${travellerDetail.dateTime.value.day.toString().padLeft(2, '0')}"),
                     FlightSegment(
                         origin: "${travellerDetail.arrAirport.airportCode}",
                         destination:
@@ -215,9 +215,9 @@ class TwoWayAllFlights extends StatelessWidget {
                         flightCabinClass: 1,
                         // Use return date for return segment (fallback to departure date if return date not provided)
                         preferredDepartureTime:
-                            "${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).year % 10000}-${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).month.toString().padLeft(2, '0')}-${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).day.toString().padLeft(2, '0')}",
+                            "${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).value.year % 10000}-${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).value.month.toString().padLeft(2, '0')}-${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).value.day.toString().padLeft(2, '0')}",
                         preferredArrivalTime:
-                            "${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).year % 10000}-${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).month.toString().padLeft(2, '0')}-${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).day.toString().padLeft(2, '0')}"),
+                            "${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).value.year % 10000}-${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).value.month.toString().padLeft(2, '0')}-${(travellerDetail.returnDateTime ?? travellerDetail.dateTime).value.day.toString().padLeft(2, '0')}"),
                   ],
                   resultFareType: 0,
                 ))

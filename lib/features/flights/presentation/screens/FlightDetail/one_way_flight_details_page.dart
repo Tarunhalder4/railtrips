@@ -6,7 +6,6 @@ import 'package:makeyourtripapp/core/network/flight_api.dart';
 import 'package:makeyourtripapp/features/payments/main_payment_screen.dart';
 import 'package:makeyourtripapp/features/payments/booking_type_enum.dart';
 import 'package:makeyourtripapp/features/auth/email_phone_verify.dart';
-import '../../../../../core/constants/url.dart';
 import '../../../../../core/widgets/utils/common_text_widget.dart';
 import '../../controller/one_way_flight_controller.dart';
 import '../../controller/user_profile_data_controller.dart';
@@ -253,7 +252,7 @@ class _FlightDetailsPageState extends State<FlightDetailsPage> {
         centerTitle: true,
         title: CommonTextWidget.PoppinsBold(
             text:
-                'Trip to ${resultModel.segments[0].destination.airport.cityName ?? ""}',
+                'Trip to ${resultModel.segments.last.destination.airport.cityName ?? ""}',
             color: Colors.white,
             fontSize: 15),
         //Text('Trip to New Delhi',),
@@ -308,10 +307,8 @@ class _FlightDetailsPageState extends State<FlightDetailsPage> {
                   RxDouble totalMealsPrice = 0.0.obs;
                   final originTimes = getDataTimeSeparated(
                       resultModel.segments[0].origin.depTime ?? "");
-                  final destinationTimes = getDataTimeSeparated(
-                      resultModel.segments[0].destination.arrTime);
                   final departureTimelineText =
-                      '${_safeTime(originTimes, 0)} | ${_safeTime(originTimes, 1)} - ${_safeTime(destinationTimes, 1)} | ${formatDuration(resultModel.segments[0].duration)}';
+                      '${_safeTime(originTimes, 0)} | ${_safeTime(originTimes, 1)}';
 
                   return Stack(children: [
                     Padding(
@@ -319,9 +316,6 @@ class _FlightDetailsPageState extends State<FlightDetailsPage> {
                       child: SingleChildScrollView(
                         child: Column(
                           children: [
-                            // // Dynamic Required Fields Form
-                            // _buildDynamicRequiredFieldsForm(context, results),
-
                             // Flight Details Section
                             Container(
                               width: screenWidth(context),
@@ -333,7 +327,7 @@ class _FlightDetailsPageState extends State<FlightDetailsPage> {
                                 children: [
                                   Text(
                                     // 'IDR - DEL',
-                                    '${resultModel.segments[0].origin.airport.airportCode ?? ""} - ${resultModel.segments[0].destination.airport.airportCode ?? ""}',
+                                    '${resultModel.segments[0].origin.airport.airportCode ?? ""} - ${resultModel.segments.last.destination.airport.airportCode ?? ""}',
                                     style: TextStyle(
                                         color: Colors.white,
                                         fontSize: 18,
@@ -347,11 +341,6 @@ class _FlightDetailsPageState extends State<FlightDetailsPage> {
                                         fontSize: 14),
                                   ),
                                   SizedBox(height: 8),
-                                  // Text(
-                                  //   'Economy > SAVER',
-                                  //   style: TextStyle(
-                                  //       color: Colors.white70, fontSize: 14),
-                                  // ),
                                 ],
                               ),
                             ),

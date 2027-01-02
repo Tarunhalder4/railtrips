@@ -192,14 +192,14 @@ class OneAndTwoWaySearchPage extends StatelessWidget {
                 FlightConstant.one_way = journeyType == 1;
                 checkAndSaveFlightToken();
                 Get.to(() => journeyType == 1
-                    ? AnimatedPage(child: OneWayAllFlights(travellerDetail: TravellerDetail(arrAirport: rxAirportArr.value, depAirport: rxAirportDep.value, dateTime: CommonButtonWidget.selectedDate.value, travellerAndCabinClass: rxTravellerAndCabinClass.value, journeyType: journeyType)))
+                    ? AnimatedPage(child: OneWayAllFlights(travellerDetail: TravellerDetail(arrAirport: rxAirportArr.value, depAirport: rxAirportDep.value, dateTime: CommonButtonWidget.selectedDate, travellerAndCabinClass: rxTravellerAndCabinClass.value, journeyType: journeyType)))
                     : AnimatedPage(
                         child: TwoWayAllFlights(
                             travellerDetail: TravellerDetail(
                                 arrAirport: rxAirportArr.value,
                                 depAirport: rxAirportDep.value,
-                                dateTime: CommonButtonWidget.selectedDate.value,
-                                returnDateTime: CommonButtonWidget.returnDate.value,
+                                dateTime: CommonButtonWidget.selectedDate,
+                                returnDateTime: CommonButtonWidget.returnDate,
                                 // Add return date for two-way flights
                                 travellerAndCabinClass: rxTravellerAndCabinClass.value,
                                 journeyType: journeyType))));
@@ -265,8 +265,8 @@ class DateRow extends StatelessWidget {
 class TravellerDetail {
   Airport depAirport;
   Airport arrAirport;
-  DateTime dateTime;
-  DateTime? returnDateTime; // Optional return date for two-way flights
+  Rx<DateTime> dateTime;
+  Rx<DateTime>? returnDateTime; // Optional return date for two-way flights
   TravellerAndCabinClass travellerAndCabinClass;
   int journeyType;
 

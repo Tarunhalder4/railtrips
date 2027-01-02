@@ -507,57 +507,6 @@ Future<Position> getCurrentLocation() async {
   );
 }
 
-// List<CombinedHotelData> sortHotelsByDistance(
-//     List<CombinedHotelData> hotels,
-//     Position currentPosition,
-//     ) {
-//   for (var item in hotels) {
-//     final hotel = item.hotelDetails;
-//
-//     if (hotel?.map == null) {
-//       continue;
-//     }
-//
-//     final location = getCoordinates(hotel!.map!);
-//
-//     if (location == null || location.length < 2) {
-//       continue;
-//     }
-//
-//     final latitude = location[0];
-//     final longitude = location[1];
-//
-//     if (latitude < -90 ||
-//         latitude > 90 ||
-//         longitude < -180 ||
-//         longitude > 180) {
-//       continue;
-//     }
-//
-//     final distanceInMeters = Geolocator.distanceBetween(
-//       currentPosition.latitude,
-//       currentPosition.longitude,
-//       latitude,
-//       longitude,
-//     );
-//
-//     item.distanceKm = distanceInMeters / 1000;
-//   }
-//
-//   hotels.sort((a, b) {
-//     final distanceA = a.distanceKm;
-//     final distanceB = b.distanceKm;
-//
-//     if (distanceA == null) return 1;
-//     if (distanceB == null) return -1;
-//
-//     return distanceA.compareTo(distanceB);
-//   });
-//
-//   return hotels;
-// }
-
-
 void sortHotelsByDistance(
     List<CombinedHotelData> hotels,
     Position currentPosition,
@@ -626,5 +575,39 @@ Future<LocationDetails?> getCityFromPosition(
   } catch (e) {
     print("Location Error: $e");
     return null;
+  }
+}
+
+int timeToMinutes(String time) {
+  final parts = time.trim().split(':');
+
+  if (parts.length < 2) return 0;
+
+  final hour = int.tryParse(parts[0]) ?? 0;
+  final minute = int.tryParse(parts[1]) ?? 0;
+
+  return hour * 60 + minute;
+}
+
+bool matchesTimeFilter(String time, String filter) {
+  if (filter == 'Any Time') return true;
+
+  final minutes = timeToMinutes(time);
+
+  switch (filter) {
+    case 'Early Morning (00-06)':
+      return minutes >= 0 && minutes < 360;
+
+    case 'Morning (06-12)':
+      return minutes >= 360 && minutes < 720;
+
+    case 'Afternoon (12-18)':
+      return minutes >= 720 && minutes < 1080;
+
+    case 'Night (18-24)':
+      return minutes >= 1080 && minutes < 1440;
+
+    default:
+      return true;
   }
 }

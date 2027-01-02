@@ -174,7 +174,7 @@ class OneWayFlightDetail extends StatelessWidget {
                         getDataTimeSeparated(segment.origin.depTime ?? "")?[0] ??
                             ""),
                     segment.origin.airport.cityName ?? "",
-                    segment.origin.airport.airportName ?? "",
+                    "${segment.origin.airport.airportName} Airport",
                     true),
               ),
               SizedBox(
@@ -193,7 +193,7 @@ class OneWayFlightDetail extends StatelessWidget {
                         getDataTimeSeparated(segment.destination.arrTime)?[0] ??
                             ""),
                     segment.destination.airport.cityName ?? "",
-                    segment.destination.airport.airportName ?? "",
+                    "${segment.destination.airport.airportName} Airport",
                     false),
               )
             ],
